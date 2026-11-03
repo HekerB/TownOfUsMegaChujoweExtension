@@ -157,7 +157,7 @@ public static class PerfectCommsIntegration
         if (MiraAPI.LocalSettings.LocalSettingsTabSingleton<TouExtensionLocalSettings>.Instance?.MuteAliveWhenGhost.Value ?? true)
         {
             var localPlayer = PlayerControl.LocalPlayer;
-            if (localPlayer != null && IsDead(localPlayer))
+            if (localPlayer != null && IsPlayerDead(localPlayer))
             {
                 return bridge!.Mute("Dead");
             }
@@ -211,7 +211,12 @@ public static class PerfectCommsIntegration
 
     private static bool IsVoodooMutedForVoice(VoiceContext ctx)
     {
-        bool hasActiveCurse = ctx.Player!.HasModifier<VoodooMutedModifier>();
+        if (ctx.Player == null)
+        {
+            return false;
+        }
+
+        bool hasActiveCurse = ctx.Player.HasModifier<VoodooMutedModifier>();
         if (ctx.Phase == VoicePhase.Meeting)
         {
             if (hasActiveCurse)
@@ -293,7 +298,7 @@ public static class PerfectCommsIntegration
     private static object? ResolveSpiritMasterChannelObject(object context)
     {
         var ctx = new VoiceContext(context);
-        if (!IsLiveVoicePhase(ctx))
+        if (!IsLiveVoicePhase(ctx) || ctx.Player == null)
         {
             return null;
         }
@@ -304,12 +309,12 @@ public static class PerfectCommsIntegration
             return null;
         }
 
-        if (!ctx.IsDead && ctx.Player!.GetRole<SpiritMasterRole>() is { MediatedPlayers.Count: > 0 })
+        if (!ctx.IsDead && ctx.Player.GetRole<SpiritMasterRole>() is { MediatedPlayers.Count: > 0 })
         {
             return Radio($"spirit-master:{ctx.Player.PlayerId}");
         }
 
-        if (ctx.Player!.TryGetModifier<SpiritMasterMediatedModifier>(out var mediated))
+        if (ctx.Player.TryGetModifier<SpiritMasterMediatedModifier>(out var mediated))
         {
             return Radio($"spirit-master:{mediated.SpiritMasterId}");
         }
@@ -320,12 +325,12 @@ public static class PerfectCommsIntegration
     private static object? ResolveLawyerChannelObject(object context)
     {
         var ctx = new VoiceContext(context);
-        if (!ctx.GetOption(LawyerClientVoice) || !IsLiveVoicePhase(ctx) || ctx.IsDead)
+        if (!ctx.GetOption(LawyerClientVoice) || !IsLiveVoicePhase(ctx) || ctx.IsDead || ctx.Player == null)
         {
             return null;
         }
 
-        if (ctx.Player!.IsRole<LawyerRole>() && LawyerUtils.GetClientForLawyer(ctx.Player) != null)
+        if (ctx.Player.IsRole<LawyerRole>() && LawyerUtils.GetClientForLawyer(ctx.Player) != null)
         {
             return Radio($"lawyer:{ctx.Player.PlayerId}");
         }
@@ -337,12 +342,12 @@ public static class PerfectCommsIntegration
     private static object? ResolveRecruitChannelObject(object context)
     {
         var ctx = new VoiceContext(context);
-        if (!ctx.GetOption(RecruitVoice) || !IsLiveVoicePhase(ctx) || ctx.IsDead)
+        if (!ctx.GetOption(RecruitVoice) || !IsLiveVoicePhase(ctx) || ctx.IsDead || ctx.Player == null)
         {
             return null;
         }
 
-        if (ctx.Player!.IsRole<JackalRole>())
+        if (ctx.Player.IsRole<JackalRole>())
         {
             return Radio($"jackal:{ctx.Player.PlayerId}");
         }
@@ -367,7 +372,7 @@ public static class PerfectCommsIntegration
     private static bool ShouldMuffleLocalListener(PlayerControl local)
     {
         return local != null &&
-               !IsDead(local) &&
+               !IsPlayerDead(local) &&
                ((evokerMufflesHearing && local.HasModifier<EvokerBlindedModifier>()) ||
                 (doctorInjectorMufflesHearing && HasDoctorInjectorNegativeEffect(local)));
     }
@@ -426,7 +431,7 @@ public static class PerfectCommsIntegration
         return ctx.Phase is VoicePhase.Tasks or VoicePhase.Meeting;
     }
 
-    private static bool IsDead(PlayerControl? player)
+    private static bool IsPlayerDead(PlayerControl? player)
     {
         return player?.Data == null || player.HasDied();
     }

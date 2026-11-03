@@ -88,11 +88,6 @@ public sealed class ShroudKillButton : TownOfUsKillRoleButton<ShroudRole, Player
         return player.GetClosestLivingPlayer(true, Distance);
     }
 
-    public override bool CanUse()
-    {
-        return base.CanUse();
-    }
-
     public static void SyncInternalTimer(float timer)
     {
         var instance = CustomButtonSingleton<ShroudKillButton>.Instance;
@@ -109,21 +104,11 @@ public sealed class ShroudAbilityButton : TownOfUsKillRoleButton<ShroudRole, Pla
     public override float Cooldown => OptionGroupSingleton<ShroudOptions>.Instance.ShroudCooldown;
     public override LoadableAsset<Sprite> Sprite => TouExtensionNeuAssets.ShroudAbilitySprite;
 
-    public override void CreateButton(Transform parent)
-    {
-        base.CreateButton(parent);
-    }
-
     public override PlayerControl? GetTarget()
     {
         var player = PlayerControl.LocalPlayer;
         if (player == null) return null;
         return player.GetClosestLivingPlayer(true, Distance);
-    }
-
-    public override bool CanUse()
-    {
-        return base.CanUse();
     }
 
     public override bool IsTargetValid(PlayerControl? target)

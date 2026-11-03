@@ -21,7 +21,7 @@ public sealed class MirageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
     public DoomableType DoomHintType => DoomableType.Insight;
     internal static readonly Dictionary<byte, List<string>> TriggeredRoles = [];
 
-    public string LocaleKey => "Mirage";
+    public static string LocaleKey => "Mirage";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");

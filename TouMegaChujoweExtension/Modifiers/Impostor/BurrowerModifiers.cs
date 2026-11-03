@@ -19,12 +19,33 @@ public sealed class BurrowerInvisibleModifier : ConcealedModifier, IVisualAppear
         var isLocal = Player == PlayerControl.LocalPlayer;
         var isImpostor = PlayerControl.LocalPlayer != null && PlayerControl.LocalPlayer.IsImpostorAligned();
 
-        var playerColor = isLocal
-            ? new Color(1f, 1f, 1f, 0.5f)
-            : isImpostor
-                ? new Color(1f, 0f, 0f, 0.25f)
-                : Color.clear;
-        var nameColor = isLocal || isImpostor ? new Color(1f, 0f, 0f, isLocal ? 0.5f : 0.25f) : Color.clear;
+        Color playerColor;
+        if (isLocal)
+        {
+            playerColor = new Color(1f, 1f, 1f, 0.5f);
+        }
+        else if (isImpostor)
+        {
+            playerColor = new Color(1f, 0f, 0f, 0.25f);
+        }
+        else
+        {
+            playerColor = Color.clear;
+        }
+
+        Color nameColor;
+        if (isLocal)
+        {
+            nameColor = new Color(1f, 0f, 0f, 0.5f);
+        }
+        else if (isImpostor)
+        {
+            nameColor = new Color(1f, 0f, 0f, 0.25f);
+        }
+        else
+        {
+            nameColor = Color.clear;
+        }
 
         return new VisualAppearance(Player.GetDefaultModifiedAppearance(), TownOfUsAppearances.Swooper)
         {

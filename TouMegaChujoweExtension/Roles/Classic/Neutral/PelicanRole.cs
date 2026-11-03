@@ -25,7 +25,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 public sealed class PelicanRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Fearmonger;
-    public string LocaleKey => "Pelican";
+    public static string LocaleKey => "Pelican";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Pelican");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -118,7 +118,7 @@ public sealed class PelicanRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
 
     public void OffsetButtons()
     {
-        var canVent = OptionGroupSingleton<PelicanOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = OptionGroupSingleton<PelicanOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var swallow = MiraAPI.Hud.CustomButtonSingleton<PelicanSwallowButton>.Instance;
         Reactor.Utilities.Coroutines.Start(MiscUtils.CoMoveButtonIndex(swallow, !canVent));
     }

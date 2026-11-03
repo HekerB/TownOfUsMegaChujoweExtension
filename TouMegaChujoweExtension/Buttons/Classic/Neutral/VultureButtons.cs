@@ -23,14 +23,10 @@ public sealed class VultureEatButton : TownOfUsRoleButton<VultureRole, DeadBody>
     public override float EffectDuration => 0f;
     public override LoadableAsset<Sprite> Sprite => TouExtensionNeuAssets.VultureEatButtonSprite;
 
-    public override void CreateButton(Transform parent)
-    {
-        base.CreateButton(parent);
-    }
     public override float Distance => 1.5f;
 
-    private static DeadBody[]? _allBodiesCache;
-    private static float _lastCacheTime;
+    private DeadBody[]? _allBodiesCache;
+    private float _lastCacheTime;
 
     public override DeadBody? GetTarget()
     {

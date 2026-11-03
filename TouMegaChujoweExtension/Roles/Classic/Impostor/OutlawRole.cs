@@ -14,7 +14,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 public sealed class OutlawRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Death;
-    public string LocaleKey => "Outlaw";
+    public static string LocaleKey => "Outlaw";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Outlaw");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb", "Double the trouble");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription", "Kill two players in quick succession");

@@ -15,6 +15,11 @@ public sealed class InverterCameraBehaviour(IntPtr cppPtr) : MonoBehaviour(cppPt
 
     public static void Apply()
     {
+        if (MeetingHud.Instance != null || ExileController.Instance != null)
+        {
+            return;
+        }
+
         var camera = Camera.main;
         if (camera == null)
         {
@@ -31,6 +36,12 @@ public sealed class InverterCameraBehaviour(IntPtr cppPtr) : MonoBehaviour(cppPt
 
     public static void ResetCamera()
     {
+        if (MeetingHud.Instance != null || ExileController.Instance != null)
+        {
+            ResetCameraImmediate();
+            return;
+        }
+
         var camera = Camera.main;
         if (camera == null)
         {
@@ -49,8 +60,32 @@ public sealed class InverterCameraBehaviour(IntPtr cppPtr) : MonoBehaviour(cppPt
         active.resetting = true;
     }
 
+    public static void ResetCameraImmediate()
+    {
+        var camera = Camera.main;
+        if (camera != null)
+        {
+            var euler = camera.transform.localEulerAngles;
+            camera.transform.localEulerAngles = new Vector3(euler.x, euler.y, 0f);
+            active ??= camera.GetComponent<InverterCameraBehaviour>();
+        }
+
+        if (active != null)
+        {
+            var instance = active;
+            active = null;
+            Object.Destroy(instance);
+        }
+    }
+
     private void Update()
     {
+        if (MeetingHud.Instance != null || ExileController.Instance != null)
+        {
+            ResetCameraImmediate();
+            return;
+        }
+
         var euler = transform.localEulerAngles;
         var z = Mathf.LerpAngle(euler.z, targetZ, Time.deltaTime * RotateSpeed);
         transform.localEulerAngles = new Vector3(euler.x, euler.y, z);
@@ -61,16 +96,21 @@ public sealed class InverterCameraBehaviour(IntPtr cppPtr) : MonoBehaviour(cppPt
         }
 
         transform.localEulerAngles = new Vector3(euler.x, euler.y, 0f);
-        active = null;
+        ClearActive(this);
         Object.Destroy(this);
+    }
+
+    private static void ClearActive(InverterCameraBehaviour instance)
+    {
+        if (active == instance)
+        {
+            active = null;
+        }
     }
 
     private void OnDestroy()
     {
-        if (active == this)
-        {
-            active = null;
-        }
+        ClearActive(this);
 
         var camera = Camera.main;
         if (camera == null)

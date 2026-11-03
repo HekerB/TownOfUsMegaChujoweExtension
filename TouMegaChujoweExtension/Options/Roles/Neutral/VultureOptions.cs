@@ -38,5 +38,5 @@ public sealed class VultureOptions : AbstractOptionGroup<VultureRole>
 
     public ModdedEnumOption OnLoseBecomes { get; } =
         new("ExtensionOptionVultureOnLoseBecomes", (int)BecomeOptions.Crew, typeof(BecomeOptions),
-            ["CrewmateKeyword", "TouRoleAmnesiac", "TouRoleSurvivor", "TouRoleMercenary", "TouRoleJester"]);
+            ["CrewmateKeyword", "TownOfUsMira.Role.Amnesiac", "TownOfUsMira.Role.Survivor", "TownOfUsMira.Role.Mercenary", "TownOfUsMira.Role.Jester"]);
 }

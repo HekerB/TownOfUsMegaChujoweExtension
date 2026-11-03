@@ -62,7 +62,6 @@ public sealed class ShifterShiftButton : TownOfUsKillRoleButton<ShifterRole, Pla
         if (player.Data?.Role is not ShifterRole)
             return;
 
-        // Block shift against protective shields (Warden, FirstDead, Cleric)
         if (Target.HasModifier<WardenFortifiedModifier>() ||
             Target.HasModifier<FirstDeadShield>() ||
             Target.HasModifier<ClericBarrierModifier>())

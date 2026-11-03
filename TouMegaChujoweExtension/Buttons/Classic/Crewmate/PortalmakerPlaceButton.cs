@@ -91,7 +91,7 @@ public sealed class PortalmakerPlaceButton : TownOfUsRoleButton<PortalmakerRole>
         SavedPos = null;
     }
 
-    private System.Collections.IEnumerator ShowNotificationCoroutine(float delay)
+    private static System.Collections.IEnumerator ShowNotificationCoroutine(float delay)
     {
         var player = PlayerControl.LocalPlayer;
         var notif = Helpers.CreateAndShowNotification(

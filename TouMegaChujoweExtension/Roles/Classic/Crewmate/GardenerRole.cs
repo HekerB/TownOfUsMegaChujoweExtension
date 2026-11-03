@@ -24,7 +24,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 public sealed class GardenerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Insight;
-    public string LocaleKey => "Gardener";
+    public static string LocaleKey => "Gardener";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Gardener");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");

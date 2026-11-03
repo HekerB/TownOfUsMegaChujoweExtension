@@ -1,1 +1,2 @@
-namespace TouMegaChujoweExtension.Patches.Roles.Pelican;
+// Pelican RPC patches moved / not needed.
+

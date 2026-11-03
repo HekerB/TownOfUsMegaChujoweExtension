@@ -338,11 +338,9 @@ public static class MirageDecoySystem
                 continue;
             }
 
-            // 1. Check expiration (Only Mirage owner deletes their expired decoy)
             if (mirage.AmOwner && now >= decoy.ExpiresAt)
             {
                 Roles.Classic.Crewmate.MirageRole.RpcMirageDestroyDecoy(mirage);
-                continue;
             }
         }
     }

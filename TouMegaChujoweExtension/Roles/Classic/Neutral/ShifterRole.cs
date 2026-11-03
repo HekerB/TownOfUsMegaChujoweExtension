@@ -13,7 +13,6 @@ using System;
 using TownOfUs.Assets;
 using TownOfUs.Extensions;
 using TownOfUs.Modifiers.Game.Alliance;
-using TownOfUs.Modifiers.Game.Neutral;
 using TownOfUs.Modifiers.Game;
 using TownOfUs.Modifiers;
 using TownOfUs.Modules.Localization;
@@ -33,7 +32,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 public sealed class ShifterRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Trickster;
-    public string LocaleKey => "Shifter";
+    public static string LocaleKey => "Shifter";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -55,8 +54,14 @@ public sealed class ShifterRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
     public Color RoleColor => TouExtensionColors.Shifter;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
     public RoleAlignment RoleAlignment => RoleAlignment.NeutralBenign;
+
+    [HideFromIl2Cpp]
     public byte PendingTargetId { get; set; } = byte.MaxValue;
+
+    [HideFromIl2Cpp]
     public ushort PendingStolenRoleId { get; set; } = ushort.MaxValue;
+
+    [HideFromIl2Cpp]
     public bool ShiftUsed { get; set; }
 
     public CustomRoleConfiguration Configuration => new(this)
@@ -96,7 +101,7 @@ public sealed class ShifterRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
 
     public void OffsetButtons()
     {
-        var canVent = LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var shift = MiraAPI.Hud.CustomButtonSingleton<ShifterShiftButton>.Instance;
         Reactor.Utilities.Coroutines.Start(MiscUtils.CoMoveButtonIndex(shift, !canVent));
     }
@@ -153,20 +158,24 @@ public sealed class ShifterRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
 
         var target = MiscUtils.PlayerById(PendingTargetId);
 
-        if (target == null || target.HasDied())
+        if (target == null || target.HasDied() || target.Data?.Role == null)
         {
             RpcCancelShift(Player);
             return;
         }
         if (target.HasModifier<TownOfUs.Modifiers.Crewmate.WardenFortifiedModifier>() ||
             target.HasModifier<TownOfUs.Modifiers.FirstDeadShield>() ||
-            target.HasModifier<TownOfUs.Modifiers.Crewmate.ClericBarrierModifier>())
+            target.HasModifier<TownOfUs.Modifiers.Crewmate.ClericBarrierModifier>() ||
+            !IsValidShiftTarget(target))
         {
             RpcCancelShift(Player);
             return;
         }
 
-        ushort stolenRoleId = PendingStolenRoleId;
+        ushort stolenRoleId = target.Data.Role is ICustomRole customRole
+            ? RoleId.Get(customRole.GetType())
+            : (ushort)target.Data.Role.Role;
+
         if (stolenRoleId == ushort.MaxValue)
         {
             RpcCancelShift(Player);
@@ -232,29 +241,36 @@ public sealed class ShifterRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
     [MethodRpc((uint)Networking.ExtensionRpc.ShifterExecuteShift)]
     public static void RpcExecuteShift(PlayerControl shifter, PlayerControl target, ushort becomeRoleId, ushort stolenRoleId)
     {
-        var wasShifterRole = shifter.Data?.Role as ShifterRole;
-        if (wasShifterRole == null)
+        if (shifter == null || target == null || shifter.Data?.Role is not ShifterRole wasShifterRole)
         {
             return;
         }
+
+        wasShifterRole.ShiftUsed = true;
+        wasShifterRole.PendingTargetId = byte.MaxValue;
+        wasShifterRole.PendingStolenRoleId = ushort.MaxValue;
+
         var options = OptionGroupSingleton<ShifterOptions>.Instance;
-        var targetModifiers = target.GetModifiers<BaseModifier>();
+        var targetModifiers = target.GetModifiers<BaseModifier>().ToList();
+        var stolenModifierTypes = new List<Type>();
 
         if (options.StealModifiers)
         {
-            foreach (var modifier in targetModifiers.Where(modifier => modifier is not DeathHandlerModifier && modifier is not LoverModifier))
+            foreach (var modifier in targetModifiers)
             {
-                shifter.AddModifier(modifier.GetType());
-                target.RemoveModifier(modifier.GetType());
+                if (modifier == null) continue;
+                if (modifier is AllianceGameModifier) continue;
+                if (modifier is not (UniversalGameModifier or TouGameModifier)) continue;
+
+                var modType = modifier.GetType();
+                stolenModifierTypes.Add(modType);
+                target.RemoveModifier(modType);
             }
         }
-        if (target.Data?.Role != null && target.Data.Role is ICustomRole)
-        {
-            target.Data.Role.Role = (RoleTypes)byte.MaxValue;
-        }
+
         target.ChangeRole(becomeRoleId);
 
-        foreach (var modifier in targetModifiers)
+        foreach (var modifier in target.GetModifiers<BaseModifier>().ToList())
         {
             if (modifier == null) continue;
             var type = modifier.GetType();
@@ -270,7 +286,7 @@ public sealed class ShifterRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
 
             if (!shouldRemove)
             {
-                var mn = modifier?.ModifierName ?? string.Empty;
+                var mn = modifier.ModifierName ?? string.Empty;
                 if (mn.Contains("Assassin", StringComparison.OrdinalIgnoreCase) ||
                     mn.Contains("Imitator", StringComparison.OrdinalIgnoreCase))
                 {
@@ -284,17 +300,19 @@ public sealed class ShifterRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
             }
         }
 
-        if (target.Data?.Role is not ICustomRole && !target.HasModifier<DeathHandlerModifier>())
-            target.AddModifier<DeathHandlerModifier>();
-
         shifter.ChangeRole(stolenRoleId);
 
-        if (shifter.Data?.Role is not ICustomRole && !shifter.HasModifier<DeathHandlerModifier>())
-            shifter.AddModifier<DeathHandlerModifier>();
+        foreach (var modType in stolenModifierTypes.Where(modType => !shifter.HasModifier(modType)))
+        {
+            shifter.AddModifier(modType);
+        }
 
-        wasShifterRole.ShiftUsed = true;
-        wasShifterRole.PendingTargetId = byte.MaxValue;
-        wasShifterRole.PendingStolenRoleId = ushort.MaxValue;
+        if (shifter.Data?.Role is ShifterRole newShifterRole)
+        {
+            newShifterRole.ShiftUsed = true;
+            newShifterRole.PendingTargetId = byte.MaxValue;
+            newShifterRole.PendingStolenRoleId = ushort.MaxValue;
+        }
 
         if (target.AmOwner)
         {
@@ -316,7 +334,7 @@ public sealed class ShifterRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
         shifterRole.PendingTargetId = byte.MaxValue;
         shifterRole.PendingStolenRoleId = ushort.MaxValue;
         if (shifter.AmOwner)
-            ShowShifterNotification("Your target died. Shift cancelled.");
+            ShowShifterNotification("Shift cancelled.");
     }
 
     [MethodRpc((uint)Networking.ExtensionRpc.ShifterDie)]

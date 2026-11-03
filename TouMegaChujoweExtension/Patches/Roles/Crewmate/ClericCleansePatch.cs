@@ -83,7 +83,7 @@ public static class ClericCleansePatch
 [HarmonyPatch(typeof(ClericCleanseModifier), nameof(ClericCleanseModifier.OnMeetingStart))]
 public static class ClericCleanseOnMeetingStartPatch
 {
-    public static readonly Dictionary<byte, string> CleansedPoisonPlayers = new();
+    public static Dictionary<byte, string> CleansedPoisonPlayers { get; } = new();
 
     [HarmonyPrefix]
     public static bool Prefix(ClericCleanseModifier __instance)
@@ -97,7 +97,7 @@ public static class ClericCleanseOnMeetingStartPatch
                 text.Append(TownOfUs.TownOfUsPlugin.Culture, $" {effect.ToString()},");
             }
 
-            text.Append($" {effectType},");
+            text.Append(TownOfUs.TownOfUsPlugin.Culture, $" {effectType},");
             text = text.Remove(text.Length - 1, 1);
 
             var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TownOfUs.TownOfUsColors.Cleric)}>Cleric Feedback</color>";

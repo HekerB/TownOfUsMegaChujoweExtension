@@ -31,7 +31,7 @@ namespace TouMegaChujoweExtension.Roles.Impostor;
 public sealed class DetonatorRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Relentless;
-    public string LocaleKey => "Detonator";
+    public static string LocaleKey => "Detonator";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Detonator");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");

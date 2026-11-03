@@ -21,7 +21,7 @@ public static class BlockFirstRoundEmergencyPatch
     [RegisterEvent]
     public static void RoundStartEventHandler(RoundStartEvent @event)
     {
-        firstRoundStartedAt = DeathEventHandlers.CurrentRound <= 1 ? Time.time : -1f;
+        firstRoundStartedAt = TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound <= 1 ? Time.time : -1f;
         appliedCooldown = false;
     }
 
@@ -33,7 +33,7 @@ public static class BlockFirstRoundEmergencyPatch
             return;
         }
 
-        if (DeathEventHandlers.CurrentRound != 1)
+        if (TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound != 1)
         {
             Reset();
             return;
@@ -67,7 +67,7 @@ public static class BlockFirstRoundEmergencyPatch
 
     private static void SetCooldown(EmergencyMinigame minigame, float remaining)
     {
-        var seconds = Mathf.CeilToInt(remaining).ToString();
+        var seconds = Mathf.CeilToInt(remaining).ToString(System.Globalization.CultureInfo.InvariantCulture);
         minigame.StatusText.text = TouLocale.GetParsed(
             "ExtensionFirstRoundEmergencyCooldownStatus",
             "Emergency meeting cooldown: <time>s").Replace("<time>", seconds);

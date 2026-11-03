@@ -20,7 +20,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 public sealed class BodyguardRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Protective;
-    public string LocaleKey => "Bodyguard";
+    public static string LocaleKey => "Bodyguard";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");

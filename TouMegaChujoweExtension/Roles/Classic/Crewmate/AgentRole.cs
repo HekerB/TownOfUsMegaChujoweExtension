@@ -21,7 +21,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Crewmate
     public sealed class AgentRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
     {
         public DoomableType DoomHintType => DoomableType.Insight;
-        public string LocaleKey => "Agent";
+        public static string LocaleKey => "Agent";
         public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
         public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
         public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");

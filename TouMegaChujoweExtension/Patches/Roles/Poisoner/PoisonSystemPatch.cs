@@ -62,7 +62,7 @@ public static class PoisonerStasisCanMovePatch
 [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.FixedUpdate))]
 public static class PoisonerStasisFixedUpdatePatch
 {
-    public static readonly System.Collections.Generic.HashSet<byte> FrozenPlayers = new();
+    public static System.Collections.Generic.HashSet<byte> FrozenPlayers { get; } = new();
 
     [HarmonyPostfix]
     public static void Postfix(PlayerControl __instance)

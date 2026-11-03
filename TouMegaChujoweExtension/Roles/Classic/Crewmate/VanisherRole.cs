@@ -17,7 +17,7 @@ public sealed class VanisherRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfU
 {
     public DoomableType DoomHintType => DoomableType.Insight;
     public override bool IsAffectedByComms => false;
-    public string LocaleKey => "Vanisher";
+    public static string LocaleKey => "Vanisher";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -52,9 +52,6 @@ public sealed class VanisherRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfU
         IntroSound = TouAudio.PhantomIntroSound,
         OptionsScreenshot = TouExtensionBanners.VanisherBanner,
     };
-
-    public bool IsGuessable => true;
-    public RoleBehaviour AppearAs => this;
 
     public override void Initialize(PlayerControl player)
     {

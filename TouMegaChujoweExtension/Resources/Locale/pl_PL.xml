@@ -42,6 +42,17 @@
   <string name="TouRoleRevealerNotEnoughPLayers">Zbyt malo graczy dalo sie zlapac.</string>
   <string name="TouRoleRevealerRolesCaught">Wykryte role:</string>
   <string name="TouRoleRevealerMessageTitle">Raport z pulapek</string>
+  <string name="TownOfUsMira.Role.Revealer">Wykrywacz</string>
+  <string name="TownOfUsMira.Role.Revealer.IntroBlurb">Rozstawiaj pulapki, aby poznac role innych graczy.</string>
+  <string name="TownOfUsMira.Role.Revealer.MedDescription">Rozstawiaj pulapki, aby sprawdzic jakie role sa w grze.</string>
+  <string name="TownOfUsMira.Role.Revealer.TabDescription">Zastawiaj pulapki na mapie.\%nl\%Gracze, ktorzy w nie wpadna, ujawnia swoje role na naradzie.</string>
+  <string name="TownOfUsMira.Role.Revealer.WikiDescription">Wykrywacz to rola Zalogi, ktora moze rozstawiac pulapki. \%nl\%Jesli gracz postoi w pulapce wystarczajaco dlugo, \%nl\%jego rola zostanie ujawniona Wykrywaczowi podczas nastepnego spotkania.</string>
+  <string name="TownOfUsMira.Role.RevealerTrap">Pulapka</string>
+  <string name="TownOfUsMira.Role.RevealerTrap.WikiDescription">Postaw pulapke w miejscu, w ktorym stoisz. Gracze przebywajacy w niej zostana zdemaskowani.</string>
+  <string name="TownOfUsMira.Role.RevealerNoPlayers">Nikt nie wpadl w Twoje pulapki.</string>
+  <string name="TownOfUsMira.Role.RevealerNotEnoughPLayers">Zbyt malo graczy dalo sie zlapac.</string>
+  <string name="TownOfUsMira.Role.RevealerRolesCaught">Wykryte role:</string>
+  <string name="TownOfUsMira.Role.RevealerMessageTitle">Raport z pulapek</string>
 
   <!-- Trapper Role -->
   <string name="ExtensionRoleTrapper">Sidlarz</string>
@@ -1164,7 +1175,7 @@
 
   <!-- Kamikaze Role -->
   <string name="ExtensionRoleKamikaze">Kamikaze</string>
-  <string name="ExtensionRoleKamikazeIntroBlurb">Wysadz sie w powietrze i zabierz wrogow do grobu!</string>
+  <string name="ExtensionRoleKamikazeIntroBlurb">Wysadz sie w powietrze\%nl\%i zabierz wrogow do grobu!</string>
   <string name="ExtensionRoleKamikazeTabDescription">Zdetonuj sie w tlumie.\%nl\%Wszyscy w zasiegu wybuchu zgina.</string>
   <string name="ExtensionRoleKamikazeWikiDescription">Moze dokonac samobojczego ataku obszarowego.</string>
   <string name="ExtensionRoleKamikazeSuicide">Samobojstwo</string>
@@ -1642,6 +1653,10 @@
   <string name="TouOptionDoomsayerWin">Wygrana Wrozbity</string>
   <string name="TouOptionDoomsayerContinuesGame">Gra po wygranej</string>
   <string name="TouRoleDoomsayerMessageTitle">Raport Wrozbity</string>
+  <string name="TownOfUsMira.Role.Doomsayer">Wrozbita</string>
+  <string name="TownOfUsMira.Role.Doomsayer.WikiDescription">Wygrywa po poprawnym wytypowaniu ról [guessCount] graczy.</string>
+  <string name="TownOfUsMira.Role.DoomsayerWikiDescriptionIfCanObserve">Typuje role i moze szpiegowac graczy dla podpowiedzi.</string>
+  <string name="TownOfUsMira.Role.DoomsayerMessageTitle">Raport Wrozbity</string>
 
   <!-- Spellslinger Override -->
   <string name="TouRoleSpellslinger">Mistrz Klatw</string>
@@ -1649,6 +1664,11 @@
   <string name="TouRoleSpellslingerMessageTitle">ALARM: KLATWA</string>
   <string name="TouRoleSpellslingerGlobalWarning">\%role\% aktywuje Bombe! Zostalo \%time\% s!</string>
   <string name="TouRoleSpellslingerWarningNotif">Detonacja za \%time\% s!</string>
+  <string name="TownOfUsMira.Role.Spellslinger">Mistrz Klatw</string>
+  <string name="TownOfUsMira.Role.Spellslinger.WikiDescription">Przygotowuje Bombe Klatwy, ktora detonuje po oznaczeniu wszystkich.</string>
+  <string name="TownOfUsMira.Role.SpellslingerMessageTitle">ALARM: KLATWA</string>
+  <string name="TownOfUsMira.Role.SpellslingerGlobalWarning">[role] aktywuje Bombe! Zostalo [time] s!</string>
+  <string name="TownOfUsMira.Role.SpellslingerWarningNotif">Detonacja za [time] s!</string>
 
   <!-- Grim Reaper (Soul Collector Override) -->
   <string name="TouRoleSoulCollector">Zniwiarz</string>

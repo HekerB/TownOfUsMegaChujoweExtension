@@ -20,15 +20,9 @@ public static class ParasiteBugFixPatches
     [HarmonyPrefix]
     public static void RawSetAppearancePrefix(PlayerControl player, VisualAppearance appearance)
     {
-        // If the appearance doesn't specify a color and the player is impostor-aligned,
-        // the original method would set it to red for EVERYONE.
-        // We override this by setting a default white color if the local player shouldn't see red.
-        if (appearance.NameColor == null && player.IsImpostorAligned())
+        if (appearance.NameColor == null && player.IsImpostorAligned() && (PlayerControl.LocalPlayer == null || !PlayerControl.LocalPlayer.IsImpostorAligned()))
         {
-            if (PlayerControl.LocalPlayer == null || !PlayerControl.LocalPlayer.IsImpostorAligned())
-            {
-                appearance.NameColor = Color.white;
-            }
+            appearance.NameColor = Color.white;
         }
     }
 

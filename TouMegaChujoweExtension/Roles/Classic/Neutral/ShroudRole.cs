@@ -36,7 +36,7 @@ public sealed class ShroudRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
     }
 
     public DoomableType DoomHintType => DoomableType.Relentless;
-    public string LocaleKey => "Shroud";
+    public static string LocaleKey => "Shroud";
     public string RoleName => TouLocale.GetParsed("ExtensionRoleShroud");
     public string RoleDescription => TouLocale.GetParsed("ExtensionRoleShroudIntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed("ExtensionRoleShroudTabDescription");
@@ -88,8 +88,8 @@ public sealed class ShroudRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
         var shrouded = GetCurrentShroudedPlayer();
         if (shrouded != null)
         {
-            sb.Append($"\n<b>{TouLocale.GetParsed("ExtensionRoleShroudShroudedPlayer")}:</b>");
-            sb.Append($"\n{Color.white.ToTextColor()}{shrouded.Data.PlayerName}</color>");
+            sb.Append(TownOfUsPlugin.Culture, $"\n<b>{TouLocale.GetParsed("ExtensionRoleShroudShroudedPlayer")}:</b>");
+            sb.Append(TownOfUsPlugin.Culture, $"\n{Color.white.ToTextColor()}{shrouded.Data.PlayerName}</color>");
         }
         return sb;
     }
@@ -106,7 +106,7 @@ public bool WinConditionMet()
 
     public void OffsetButtons()
     {
-        var canVent = OptionGroupSingleton<ShroudOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = OptionGroupSingleton<ShroudOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var ability = MiraAPI.Hud.CustomButtonSingleton<ShroudAbilityButton>.Instance;
         var kill = MiraAPI.Hud.CustomButtonSingleton<ShroudKillButton>.Instance;
         

@@ -22,67 +22,57 @@ public static class SniperSystem
     {
         var localPlayer = PlayerControl.LocalPlayer;
 
-        if (IsAiming)
+        if (IsAiming && (localPlayer == null || localPlayer.Data.IsDead || MeetingHud.Instance != null))
         {
-            if (localPlayer == null || localPlayer.Data.IsDead || MeetingHud.Instance != null)
+            var btn = CustomButtonSingleton<SniperShootButton>.Instance;
+            if (btn != null)
             {
-                var btn = CustomButtonSingleton<SniperShootButton>.Instance;
-                if (btn != null)
-                {
-                    btn.ResetCooldownAndOrEffect();
-                }
-                else
-                {
-                    IsAiming = false;
-                }
+                btn.ResetCooldownAndOrEffect();
+            }
+            else
+            {
+                IsAiming = false;
             }
         }
 
-        if (IsAiming && localPlayer != null && !localPlayer.Data.IsDead)
+        if (IsAiming && localPlayer != null && !localPlayer.Data.IsDead && Time.frameCount > StartAimingFrame && Input.GetMouseButtonDown(0) && Camera.main != null)
         {
-            if (Time.frameCount > StartAimingFrame && Input.GetMouseButtonDown(0))
+            var mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            PlayerControl? clickedTarget = null;
+            var minClickDist = 0.8f;
+            var btn = CustomButtonSingleton<SniperShootButton>.Instance;
+
+            if (JokerCloneSystem.TryTriggerClosestClone(localPlayer, mouseWorldPos, minClickDist))
             {
-                if (Camera.main != null)
+                btn?.EndAiming(true);
+                return;
+            }
+
+            foreach (var pc in PlayerControl.AllPlayerControls)
+            {
+                if (pc == null || pc.Data.IsDead || pc.PlayerId == localPlayer.PlayerId) continue;
+                if (pc.IsImpostorAligned()) continue;
+                if (PelicanSystem.IsSwallowed(pc.PlayerId)) continue;
+
+                var distToClick = Vector2.Distance(mouseWorldPos, pc.transform.position);
+                if (distToClick < minClickDist)
                 {
-                    var mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-                    PlayerControl? clickedTarget = null;
-                    var minClickDist = 0.8f;
-                    var btn = CustomButtonSingleton<SniperShootButton>.Instance;
+                    clickedTarget = pc;
+                    break;
+                }
+            }
 
-                    if (JokerCloneSystem.TryTriggerClosestClone(localPlayer, mouseWorldPos, minClickDist))
-                    {
-                        btn?.EndAiming(true);
-                        return;
-                    }
-
-                    foreach (var pc in PlayerControl.AllPlayerControls)
-                    {
-                        if (pc == null || pc.Data.IsDead || pc.PlayerId == localPlayer.PlayerId) continue;
-                        if (pc.IsImpostorAligned()) continue;
-                        if (PelicanSystem.IsSwallowed(pc.PlayerId)) continue;
-
-                        var distToClick = Vector2.Distance(mouseWorldPos, pc.transform.position);
-                        if (distToClick < minClickDist)
-                        {
-                            clickedTarget = pc;
-                            break;
-                        }
-                    }
-
-                    if (clickedTarget != null)
-                    {
-                        if (PoisonSystem.CheckAndTriggerShields(localPlayer, clickedTarget))
-                        {
-
-                            btn?.EndAiming(true);
-                        }
-                        else
-                        {
-                            SniperRole.RpcSniperShoot(localPlayer, clickedTarget.PlayerId);
-                            SniperRole.RpcSniperPlaySound(localPlayer, clickedTarget.PlayerId);
-                            btn?.EndAiming(true);
-                        }
-                    }
+            if (clickedTarget != null)
+            {
+                if (PoisonSystem.CheckAndTriggerShields(localPlayer, clickedTarget))
+                {
+                    btn?.EndAiming(true);
+                }
+                else
+                {
+                    SniperRole.RpcSniperShoot(localPlayer, clickedTarget.PlayerId);
+                    SniperRole.RpcSniperPlaySound(localPlayer, clickedTarget.PlayerId);
+                    btn?.EndAiming(true);
                 }
             }
         }

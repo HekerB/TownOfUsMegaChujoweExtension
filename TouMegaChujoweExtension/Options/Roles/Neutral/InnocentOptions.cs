@@ -22,10 +22,10 @@ public sealed class InnocentOptions : AbstractOptionGroup<InnocentRole>
 
     public ModdedEnumOption TransformAfterTauntsInto { get; } =
         new("ExtensionOptionInnocentTransformAfterTauntsInto", (int)InnocentTransformRole.Amnesiac, typeof(InnocentTransformRole),
-            ["TouRoleAmnesiac",
-             "TouRoleSurvivor",
-             "TouRoleMercenary",
-             "TouRoleJester"]);
+            ["TownOfUsMira.Role.Amnesiac",
+             "TownOfUsMira.Role.Survivor",
+             "TownOfUsMira.Role.Mercenary",
+             "TownOfUsMira.Role.Jester"]);
 
     [ModdedToggleOption("ExtensionOptionInnocentCanTauntFirstRound")]
     public bool CanTauntFirstRound { get; set; } = true;

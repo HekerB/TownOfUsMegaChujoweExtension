@@ -27,7 +27,7 @@ public sealed class FalconZoomButton : TownOfUsRoleButton<FalconRole>
     public override LoadableAsset<Sprite> Sprite => TouExtensionCrewAssets.ZoomOutButtonSprite;
     public override bool ZeroIsInfinite { get; set; } = true;
 
-    private float ZoomDuration => OptionGroupSingleton<FalconOptions>.Instance.ZoomDuration;
+    private static float ZoomDuration => OptionGroupSingleton<FalconOptions>.Instance.ZoomDuration;
 
     public override bool CanUse() => _isZoomed || CanActivate();
     public override bool CanClick() => _isZoomed || CanActivate();
@@ -92,7 +92,7 @@ public sealed class FalconZoomButton : TownOfUsRoleButton<FalconRole>
         Coroutines.Start(_activeCoroutine);
     }
 
-    private bool IsLightsSabotaged()
+    private static bool IsLightsSabotaged()
     {
         if (ShipStatus.Instance == null || ShipStatus.Instance.Systems == null) return false;
         if (ShipStatus.Instance.Systems.ContainsKey(SystemTypes.Electrical))
@@ -128,7 +128,7 @@ public sealed class FalconZoomButton : TownOfUsRoleButton<FalconRole>
                 {
                     Button.SetEnabled();
                     Button.SetFillUp(_zoomTimer, ZoomDuration);
-                    Button.cooldownTimerText.text = Mathf.CeilToInt(_zoomTimer).ToString();
+                    Button.cooldownTimerText.text = Mathf.CeilToInt(_zoomTimer).ToString(System.Globalization.CultureInfo.InvariantCulture);
                     Button.cooldownTimerText.gameObject.SetActive(true);
                 }
             }

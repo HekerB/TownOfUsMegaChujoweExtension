@@ -148,7 +148,7 @@ public sealed class PoisonerVineButton : TownOfUsRoleButton<PoisonerRole>, IDise
                 {
                     Button.SetEnabled();
                     Button.SetFillUp(_vineTimer, _vineDuration);
-                    var format = _vineTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                    var format = _vineTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                         ? "0.0"
                         : "0";
                     Button.cooldownTimerText.text = _vineTimer.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);
@@ -188,7 +188,7 @@ public sealed class PoisonerVineButton : TownOfUsRoleButton<PoisonerRole>, IDise
                         Button.SetDisabled();
                     }
                     Button.SetFillUp(_seekingTimer, _seekingDuration);
-                    var format = _seekingTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                    var format = _seekingTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                         ? "0.0"
                         : "0";
                     Button.cooldownTimerText.text = _seekingTimer.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);

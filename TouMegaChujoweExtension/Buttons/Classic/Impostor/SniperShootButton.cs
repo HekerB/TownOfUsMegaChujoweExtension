@@ -134,7 +134,7 @@ public sealed class SniperShootButton : TownOfUsRoleButton<SniperRole>, IDisease
                         Button.SetDisabled();
                     }
                     Button.SetFillUp(_aimTimer, _aimDuration);
-                    var format = _aimTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                    var format = _aimTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                         ? "0.0"
                         : "0";
                     Button.cooldownTimerText.text = _aimTimer.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);
@@ -353,6 +353,4 @@ public sealed class SniperShootButton : TownOfUsRoleButton<SniperRole>, IDisease
         EndAiming(false);
         base.ResetCooldownAndOrEffect();
     }
-
-    public override void OnEffectEnd() { }
 }

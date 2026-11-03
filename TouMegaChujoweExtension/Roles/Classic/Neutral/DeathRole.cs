@@ -29,7 +29,7 @@ public sealed class DeathRole(IntPtr cppPtr)
         set => SoulCollectorRole.DeathAnnounced = value;
     }
 
-    public string LocaleKey => "Death";
+    public static string LocaleKey => "Death";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Death");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -84,7 +84,7 @@ public sealed class DeathRole(IntPtr cppPtr)
             return;
         }
 
-        var msg = TouLocale.GetParsed("ExtensionRoleSoulCollectorDeathAnnouncement", "The final soul has been claimed.\\%nl\\%\\%color=#202020FF\\%Death\\%/color\\%, Horseman of the Apocalypse, has emerged!");
+        var msg = TouLocale.GetParsed("ExtensionRoleSoulCollectorDeathAnnouncement", "The final soul has been claimed.\n<color=#202020FF>Death</color>, Horseman of the Apocalypse, has emerged!");
         var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TownOfUsColors.SoulCollector)}>{TouLocale.Get("ExtensionRoleSoulCollectorDeathAnnouncementTitle", "Death Warning")}</color>";
 
         try
@@ -147,9 +147,6 @@ public sealed class DeathRole(IntPtr cppPtr)
             Announced = true;
             TriggerDeathAnnouncement();
         }
-
-
-
     }
 
     public override void Deinitialize(PlayerControl targetPlayer)

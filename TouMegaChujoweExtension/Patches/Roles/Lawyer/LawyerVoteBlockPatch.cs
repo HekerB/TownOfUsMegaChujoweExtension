@@ -46,30 +46,22 @@ public static class LawyerVoteBlockPatch
         }
 
         var localPlayerId = PlayerControl.LocalPlayer.PlayerId;
-        var targetPlayerId = __instance.TargetPlayerId;
+        var targetPlayerId = __instance.PlayerId;
 
         var isObjected = LawyerEvents.IsObjectedVoter(localPlayerId);
         
-        if (isObjected)
+        if (isObjected && LawyerEvents.TryGetOriginalVote(localPlayerId, out var originalVote) && originalVote == targetPlayerId)
         {
-            if (LawyerEvents.TryGetOriginalVote(localPlayerId, out var originalVote))
-            {
-                
-                if (originalVote == targetPlayerId)
-                {
-                    var msg = TouLocale.Get("ExtensionLawyerCannotVoteSamePerson");
+            var msg = TouLocale.Get("ExtensionLawyerCannotVoteSamePerson");
 
-                    var notif = Helpers.CreateAndShowNotification(
-                        $"<b>{Color.white.ToTextColor()}{msg}</color></b>",
-                        Color.white,
-                        new Vector3(0f, 1f, -20f),
-                        spr: TownOfUs.Assets.TouRoleIcons.Lawyer.LoadAsset());
-                    notif.AdjustNotification();
+            var notif = Helpers.CreateAndShowNotification(
+                $"<b>{Color.white.ToTextColor()}{msg}</color></b>",
+                Color.white,
+                new Vector3(0f, 1f, -20f),
+                spr: TownOfUs.Assets.TouRoleIcons.Lawyer.LoadAsset());
+            notif.AdjustNotification();
 
-                    return false;
-                }
-            }
-
+            return false;
         }
 
         CurrentVotes[localPlayerId] = targetPlayerId;

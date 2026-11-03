@@ -29,13 +29,10 @@ public static class ModifierCleanupPatch
                     if (ClearedPlayers.Contains(player.PlayerId)) continue;
 
                     var component = player.GetComponent<ModifierComponent>();
-                    if (component != null)
+                    if (component != null && component.ActiveModifiers.Count > 0)
                     {
-                        if (component.ActiveModifiers.Count > 0)
-                        {
-                            player.ClearModifiers();
-                            ClearedPlayers.Add(player.PlayerId);
-                        }
+                        player.ClearModifiers();
+                        ClearedPlayers.Add(player.PlayerId);
                     }
                 }
             }

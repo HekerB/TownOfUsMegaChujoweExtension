@@ -18,12 +18,9 @@ public static class VampireHunterReportPatch
     {
         if (player == null || player.Data.IsDead || !GameManager.Instance.CanReportBodies() || Minigame.Instance) return null;
 
-        if (Time.time - _lastBodyCacheTime < 0.1f)
+        if (Time.time - _lastBodyCacheTime < 0.1f && _cachedClosestBody != null && !_cachedClosestBody.Reported)
         {
-            if (_cachedClosestBody != null && !_cachedClosestBody.Reported)
-            {
-                return _cachedClosestBody;
-            }
+            return _cachedClosestBody;
         }
         _lastBodyCacheTime = Time.time;
         

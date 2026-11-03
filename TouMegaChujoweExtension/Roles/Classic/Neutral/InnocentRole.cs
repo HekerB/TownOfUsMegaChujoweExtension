@@ -39,7 +39,7 @@ public sealed class InnocentRole(IntPtr cppPtr)
     public DoomableType DoomHintType => DoomableType.Trickster;
     public RoleBehaviour CrewVariant => RoleManager.Instance.GetRole((RoleTypes)RoleId.Get<EngineerTouRole>());
     public bool CanBeGuessed => true;
-    public string LocaleKey => "Innocent";
+    public static string LocaleKey => "Innocent";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Innocent");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -79,10 +79,10 @@ public sealed class InnocentRole(IntPtr cppPtr)
         task.name = "NeutralRoleText";
     }
 
-    public override void Initialize(PlayerControl targetPlayer)
+    public override void Initialize(PlayerControl player)
     {
-        RoleBehaviourStubs.Initialize(this, targetPlayer);
-        ActiveInnocents[targetPlayer.PlayerId] = this;
+        RoleBehaviourStubs.Initialize(this, player);
+        ActiveInnocents[player.PlayerId] = this;
         ResetTauntState();
     }
 

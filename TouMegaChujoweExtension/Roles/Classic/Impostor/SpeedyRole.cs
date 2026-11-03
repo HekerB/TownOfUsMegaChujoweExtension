@@ -36,7 +36,7 @@ public sealed class SpeedyRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsR
 {
     public DoomableType DoomHintType => DoomableType.Trickster;
 
-    public string LocaleKey => "Speedy";
+    public static string LocaleKey => "Speedy";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => TouLocale.Get($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");

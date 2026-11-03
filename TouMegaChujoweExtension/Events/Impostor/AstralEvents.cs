@@ -52,12 +52,9 @@ public static class AstralEvents
         var killer = @event.Source;
         if (killer == null || killer.Data == null) return;
 
-        if (killer.Data.Role is AstralRole astral && killer.HasModifier<AstralPhaseModifier>())
+        if (killer.Data.Role is AstralRole astral && killer.HasModifier<AstralPhaseModifier>() && @event.Target != null && @event.Target.HasDied())
         {
-            if (@event.Target != null && @event.Target.HasDied())
-            {
-                astral.KillMadeDuringPhase = true;
-            }
+            astral.KillMadeDuringPhase = true;
         }
     }
 }

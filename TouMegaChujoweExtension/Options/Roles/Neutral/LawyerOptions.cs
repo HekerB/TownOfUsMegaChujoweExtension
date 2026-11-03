@@ -34,7 +34,7 @@ public sealed class LawyerOptions : AbstractOptionGroup<LawyerRole>
 
     public ModdedEnumOption OnClientDeath { get; } =
     new("ExtensionOptionLawyerBecomesClientDeath", (int)BecomeOptions.Crew, typeof(BecomeOptions),
-        ["CrewmateKeyword", "TouRoleAmnesiac", "TouRoleSurvivor", "TouRoleMercenary", "TouRoleJester"])
+        ["CrewmateKeyword", "TownOfUsMira.Role.Amnesiac", "TownOfUsMira.Role.Survivor", "TownOfUsMira.Role.Mercenary", "TownOfUsMira.Role.Jester"])
     {
         Visible = () => !OptionGroupSingleton<LawyerOptions>.Instance.DieOnClientDeath,
     };

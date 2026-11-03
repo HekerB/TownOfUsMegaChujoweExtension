@@ -300,13 +300,13 @@ public sealed class NeutralExtensionWinCondition : IWinCondition, IWinConditionW
             }
 
             jokerRole.MetWinCon = true;
-            TownOfUs.Modifiers.DeathHandlerModifier.RpcUpdateLocalDeathHandler(
+            TownOfUs.Modules.GameHistory.RpcUpdateLocalDeathHandler(
+                player,
                 player,
                 "DiedToWinning",
-                TownOfUs.Events.DeathEventHandlers.CurrentRound,
-                TownOfUs.Modifiers.DeathHandlerOverride.SetFalse,
-                killedBy: player,
-                lockInfo: TownOfUs.Modifiers.DeathHandlerOverride.SetTrue);
+                TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                TownOfUs.Modules.DeathHandlerOverride.SetFalse,
+                lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue);
         }
     }
 

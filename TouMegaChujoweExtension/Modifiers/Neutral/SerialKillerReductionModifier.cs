@@ -20,11 +20,6 @@ public sealed class SerialKillerReductionModifier(float reductionAmount) : BaseM
     {
         return $"-{ReductionAmount:F1}s";
     }
-
-    public override void OnActivate()
-    {
-        base.OnActivate();
-    }
 }
 
 

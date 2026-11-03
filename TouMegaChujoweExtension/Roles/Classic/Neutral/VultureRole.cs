@@ -35,7 +35,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 public sealed class VultureRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable, ISpawnChange
 {
     public DoomableType DoomHintType => DoomableType.Fearmonger;
-    public string LocaleKey => "Vulture";
+    public static string LocaleKey => "Vulture";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -123,10 +123,10 @@ public sealed class VultureRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
 
     public void OffsetButtons()
     {
-        var canVent = OptionGroupSingleton<VultureOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = OptionGroupSingleton<VultureOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var scavenge = MiraAPI.Hud.CustomButtonSingleton<VultureScavengeButton>.Instance;
         var eat = MiraAPI.Hud.CustomButtonSingleton<VultureEatButton>.Instance;
-        
+
         Reactor.Utilities.Coroutines.Start(MiscUtils.CoMoveButtonIndex(scavenge, !canVent));
         Reactor.Utilities.Coroutines.Start(MiscUtils.CoMoveButtonIndex(eat, !canVent));
     }
@@ -216,7 +216,8 @@ public sealed class VultureRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
             var renderer = body.bodyRenderers[^1];
             if (renderer != null)
             {
-                yield return MiscUtils.PerformTimedAction(duration, t => {
+                yield return MiscUtils.PerformTimedAction(duration, t =>
+                {
                     if (renderer != null) renderer.color = renderer.color.SetAlpha(1 - t);
                 });
             }
@@ -230,11 +231,11 @@ public sealed class VultureRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
         {
             if (bodyPlayer != null)
             {
-                TimeLordEventHandlers.RecordBodyCleaned(scavenger, body, body.transform.position, 
+                TimeLordEventHandlers.RecordBodyCleaned(scavenger, body, body.transform.position,
                     TimeLordBodyManager.CleanedBodySource.Janitor);
             }
-            var destroyBody = (BodyVitalsMode)OptionGroupSingleton<GameMechanicOptions>.Instance.CleanedBodiesAppearance.Value;
-            Coroutines.Start(TimeLordBodyManager.CoHideBodyForTimeLord(body, destroyBody)); 
+            var destroyBody = OptionGroupSingleton<GameMechanicOptions>.Instance.CleanedBodiesAppearance.Value;
+            Coroutines.Start(TimeLordBodyManager.CoHideBodyForTimeLord(body, destroyBody));
         }
         else
         {

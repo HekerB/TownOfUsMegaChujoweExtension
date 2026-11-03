@@ -55,16 +55,16 @@ public static class FortellerObserveHintCapPatch
                 hintType = doomableRole.DoomHintType;
             }
 
-            var fallback = TouLocale.GetParsed("TouRoleDoomsayerRoleHintDefault");
-            var hint = TouLocale.GetParsed($"TouRoleDoomsayerRoleHint{hintType}");
+            var fallback = TouLocale.GetParsed("TownOfUsMira.Role.DoomsayerRoleHintDefault");
+            var hint = TouLocale.GetParsed($"TownOfUsMira.Role.DoomsayerRoleHint{hintType}");
 
             if (hint.Contains("STRMISS"))
             {
-                reportBuilder.AppendLine(System.Globalization.CultureInfo.InvariantCulture, $"{fallback.Replace("<player>", playerInfo.PlayerName)}\n");
+                reportBuilder.AppendLine(System.Globalization.CultureInfo.InvariantCulture, $"{fallback.Replace("<player>", playerInfo.PlayerName).Replace("[player]", playerInfo.PlayerName)}\n");
             }
             else
             {
-                reportBuilder.AppendLine(System.Globalization.CultureInfo.InvariantCulture, $"{hint.Replace("<player>", playerInfo.PlayerName)}\n");
+                reportBuilder.AppendLine(System.Globalization.CultureInfo.InvariantCulture, $"{hint.Replace("<player>", playerInfo.PlayerName).Replace("[player]", playerInfo.PlayerName)}\n");
             }
 
             List<RoleBehaviour> roles;

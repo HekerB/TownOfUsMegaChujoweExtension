@@ -29,6 +29,8 @@ using TownOfUs.Utilities;
 using UnityEngine;
 
 
+using TownOfUs.Modifiers.Game.Assailant;
+
 namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 
 public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable, ITraitorIgnore
@@ -79,7 +81,7 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
 
     public DoomableType DoomHintType => DoomableType.Trickster;
     public bool IsIgnored => true;
-    public string LocaleKey => "Loner";
+    public static string LocaleKey => "Loner";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Loner");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -122,8 +124,8 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
             : 0;
 
         stringB.AppendLine("<b>" + TouLocale.GetParsed("ExtensionRoleLonerTabKillsAfterRecruit", "Kills After Recruit: {0} / {1}")
-            .Replace("{0}", done.ToString())
-            .Replace("{1}", needed.ToString()) + "</b>");
+            .Replace("{0}", done.ToString(System.Globalization.CultureInfo.InvariantCulture))
+            .Replace("{1}", needed.ToString(System.Globalization.CultureInfo.InvariantCulture)) + "</b>");
         return stringB;
     }
 
@@ -190,7 +192,7 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
         foreach (var player in PlayerControl.AllPlayerControls)
         {
             var role = player?.GetRoleWhenAlive();
-            if (IsTrackedImpostorRole(role))
+            if (role != null && IsTrackedImpostorRole(role))
             {
                 UsedImpostorRoleIds.Add((ushort)role.Role);
             }
@@ -256,9 +258,9 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
             target.ChangeRole((ushort)RoleTypes.Impostor, recordRole: false);
         }
 
-        if (options.RecruitedImpostorBecomesAssassin && !target.HasModifier<ImpostorAssassinModifier>())
+        if (options.RecruitedImpostorBecomesAssassin && !target.HasModifier<TownOfUs.Modifiers.Game.Assailant.AssassinModifier>())
         {
-            target.AddModifier<ImpostorAssassinModifier>();
+            target.AddModifier<TownOfUs.Modifiers.Game.Assailant.AssassinModifier>();
         }
 
         if (target.AmOwner)
@@ -302,7 +304,7 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
             return RoleId.Get(filteredPool[UnityEngine.Random.Range(0, filteredPool.Count)]);
         }
 
-        var r = UnityEngine.Random.Range(0f, (float)totalWeight);
+        var r = UnityEngine.Random.Range(0f, totalWeight);
         var currentSum = 0f;
         foreach (var role in filteredPool)
         {
@@ -315,7 +317,7 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
             }
         }
 
-        return RoleId.Get(filteredPool.Last());
+        return RoleId.Get(filteredPool[^1]);
     }
 
     private static bool IsTrackedImpostorRole(RoleBehaviour? role)
@@ -374,7 +376,7 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
             ButtonResetPatches.ResetCooldowns();
         }
 
-        if (role.CanUseKillButton)
+        if (role.CanUseKillButton && player != null)
         {
             player.SetKillTimer(player.GetKillCooldown());
         }

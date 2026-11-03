@@ -292,10 +292,29 @@ public static class EvokerSystem
             return;
         }
 
-        foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => !x.HasDied()))
+        foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null && !x.HasDied()))
         {
-            player.RawSetAppearance(player.GetDefaultModifiedAppearance());
+            player.ResetAppearance();
             player.cosmetics.ToggleNameVisible(true);
+
+            if (TownOfUs.Patches.HudManagerPatches.CamouflageCommsEnabled)
+            {
+                player.SetCamouflage();
+                player.cosmetics.ToggleNameVisible(false);
+            }
+
+            if (TownOfUs.Patches.VanillaSystemCheckPatches.ShroomSabotageSystem != null &&
+                TownOfUs.Patches.VanillaSystemCheckPatches.ShroomSabotageSystem.IsActive)
+            {
+                var shroom = TownOfUs.Patches.VanillaSystemCheckPatches.ShroomSabotageSystem;
+                if (shroom.currentMixups.ContainsKey(player.PlayerId))
+                {
+                    var condensedOutfit = shroom.currentMixups[player.PlayerId];
+                    var playerOutfit = shroom.ConvertToPlayerOutfit(condensedOutfit);
+                    playerOutfit.NamePlateId = player.Data.DefaultOutfit.NamePlateId;
+                    player.MixUpOutfit(playerOutfit);
+                }
+            }
         }
 
         HysteriaApplied = false;

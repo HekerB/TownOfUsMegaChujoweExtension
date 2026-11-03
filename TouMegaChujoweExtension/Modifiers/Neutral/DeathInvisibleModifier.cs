@@ -15,6 +15,7 @@ public sealed class DeathInvisibleModifier : ConcealedModifier, IVisualAppearanc
     public override bool HideOnUi => true;
     public override bool AutoStart => true;
     public override bool VisibleToOthers => false;
+    public override bool CarriesIntoMeetings => true;
     public bool VisualPriority => true;
 
     public VisualAppearance GetVisualAppearance()
@@ -23,13 +24,15 @@ public sealed class DeathInvisibleModifier : ConcealedModifier, IVisualAppearanc
         var canSeeFaintly = Player.AmOwner ||
                             (local != null && local.DiedOtherRound() &&
                              OptionGroupSingleton<GeneralOptions>.Instance.TheDeadKnow);
+        var defaultAppearance = Player.GetDefaultModifiedAppearance();
+        var inMeeting = MeetingHud.Instance != null;
 
-        return new VisualAppearance(Player.GetDefaultModifiedAppearance(), TownOfUsAppearances.Swooper)
+        return new VisualAppearance(defaultAppearance, TownOfUsAppearances.Swooper)
         {
             HatId = "hat_NoHat",
             SkinId = "skin_None",
             VisorId = "visor_EmptyVisor",
-            PlayerName = string.Empty,
+            PlayerName = inMeeting ? defaultAppearance.PlayerName : string.Empty,
             PetId = "pet_EmptyPet",
             RendererColor = canSeeFaintly ? new Color(0f, 0f, 0f, 0.1f) : Color.clear,
             NameColor = Color.clear,
@@ -48,11 +51,18 @@ public sealed class DeathInvisibleModifier : ConcealedModifier, IVisualAppearanc
     {
         base.FixedUpdate();
 
-        if (VanillaSystemCheckPatches.ShroomSabotageSystem && VanillaSystemCheckPatches.ShroomSabotageSystem.IsActive)
+        if (!MeetingHud.Instance && PlayerNeedsAppearanceRefresh())
         {
             Player.RawSetAppearance(this);
             Player.cosmetics.ToggleNameVisible(false);
         }
+    }
+
+    private bool PlayerNeedsAppearanceRefresh()
+    {
+        return Player.GetAppearanceType() != TownOfUsAppearances.Swooper ||
+               Player.cosmetics.nameText.gameObject.activeSelf ||
+               (VanillaSystemCheckPatches.ShroomSabotageSystem && VanillaSystemCheckPatches.ShroomSabotageSystem.IsActive);
     }
 
     public override void OnDeactivate()

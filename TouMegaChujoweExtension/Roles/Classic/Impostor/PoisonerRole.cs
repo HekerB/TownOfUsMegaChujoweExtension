@@ -18,7 +18,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 public sealed class PoisonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Insight;
-    public string LocaleKey => "Poisoner";
+    public static string LocaleKey => "Poisoner";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -84,11 +84,6 @@ public sealed class PoisonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfU
         var target = MiscUtils.PlayerById(targetId);
         if (target == null || target.Data.IsDead) return;
         PoisonSystem.StartVine(poisoner.PlayerId, targetId);
-    }
-
-    [MethodRpc((uint)ExtensionRpc.PoisonerKillTarget)]
-    public static void RpcPoisonKill(PlayerControl poisoner, byte targetId)
-    {
     }
 
     [MethodRpc((uint)ExtensionRpc.PoisonerCleanse)]

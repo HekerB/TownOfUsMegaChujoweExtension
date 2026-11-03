@@ -6,4 +6,3 @@
 // TOU-Mira now handles modifier creation via UpdateDeathHandlerImmediate before kill,
 // so pre-adding it here is no longer needed and actively harmful.
 
-namespace TouMegaChujoweExtension.Patches.BugFixes;

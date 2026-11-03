@@ -16,7 +16,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 public sealed class EvokerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Hunter;
-    public string LocaleKey => "Evoker";
+    public static string LocaleKey => "Evoker";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Evoker");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -34,7 +34,8 @@ public sealed class EvokerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmateSupport;
 
     public int VerifiesUsed { get; set; }
-    public List<string> VerifiedRecords = new();
+    [HideFromIl2Cpp]
+    public List<string> VerifiedRecords { get; } = new();
 
 
     public CustomRoleConfiguration Configuration => new(this)
@@ -48,7 +49,7 @@ public sealed class EvokerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
     {
         RoleBehaviourStubs.Initialize(this, player);
         VerifiesUsed = 0;
-        VerifiedRecords = new List<string>();
+        VerifiedRecords.Clear();
         EvokerSystem.VerifiedPlayers.Clear();
     }
 
@@ -111,10 +112,10 @@ public static void RpcEvokerBlind(PlayerControl evoker, float duration)
         var stringB = ITownOfUsRole.SetNewTabText(this);
         if (VerifiedRecords.Count != 0)
         {
-            stringB.AppendLine($"\n<b>{TouLocale.Get("ExtensionRoleEvokerTabHeader", "Verified Players:")}</b>");
+            stringB.AppendLine(TownOfUs.TownOfUsPlugin.Culture, $"\n<b>{TouLocale.Get("ExtensionRoleEvokerTabHeader", "Verified Players:")}</b>");
             foreach (var record in VerifiedRecords)
             {
-                stringB.AppendLine($"<b><size=70%>{record}</size></b>");
+                stringB.AppendLine(TownOfUs.TownOfUsPlugin.Culture, $"<b><size=70%>{record}</size></b>");
             }
         }
 

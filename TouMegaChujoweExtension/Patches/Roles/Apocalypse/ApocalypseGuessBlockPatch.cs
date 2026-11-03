@@ -5,6 +5,8 @@ using TownOfUs.Roles.Crewmate;
 using TownOfUs.Roles.Neutral;
 using TownOfUs.Utilities;
 
+using TownOfUs.Modifiers.Game.Assailant;
+
 namespace TouMegaChujoweExtension.Patches.Roles.Apocalypse;
 
 [HarmonyPatch]
@@ -25,7 +27,7 @@ public static class ApocalypseGuessBlockPatch
     public static bool Prefix(object __instance, PlayerVoteArea voteArea)
     {
         var guesser = GetGuesser(__instance);
-        var target = voteArea == null ? null : MiscUtils.PlayerById(voteArea.TargetPlayerId);
+        var target = voteArea == null ? null : MiscUtils.PlayerById(voteArea.PlayerId);
 
         return !ApocalypseUtils.AreAllied(guesser, target);
     }

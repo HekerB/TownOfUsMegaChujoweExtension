@@ -65,7 +65,7 @@ public static class VentOccupancySystem
     private static System.Reflection.PropertyInfo? _ventFlushSetProp;
     private static System.Reflection.FieldInfo? _ventsBlockedField;
     private static System.Reflection.FieldInfo? _ventFlushSetField;
-    private static bool _checkedProperties = false;
+    private static bool _checkedProperties;
 
     /// <summary>
     /// Checks if a vent is currently blocked by a Plumber's barricade or flushing action.

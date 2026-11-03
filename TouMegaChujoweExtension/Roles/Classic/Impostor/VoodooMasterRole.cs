@@ -28,7 +28,7 @@ public enum VoodooEffect
 public sealed class VoodooMasterRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Trickster;
-    public string LocaleKey => "VoodooMaster";
+    public static string LocaleKey => "VoodooMaster";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Voodoo Master");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -94,7 +94,7 @@ public sealed class VoodooMasterRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITow
         MuteUsesLeft = (int)options.MaxMuteCurses;
     }
 
-    public int GetMaxUses(VoodooEffect effect)
+    public static int GetMaxUses(VoodooEffect effect)
     {
         var options = OptionGroupSingleton<VoodooMasterOptions>.Instance;
         return effect switch
@@ -143,12 +143,9 @@ public sealed class VoodooMasterRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITow
         yield return new WaitForSeconds(delay);
         if (MeetingHud.Instance == null && target != null && !target.HasDied() && voodooMaster != null && !voodooMaster.HasDied())
         {
-            foreach (var player in PlayerControl.AllPlayerControls.ToArray())
+            foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(player => player.HasModifier<VoodooBlindModifier>()))
             {
-                if (player.HasModifier<VoodooBlindModifier>())
-                {
-                    player.RpcRemoveModifier<VoodooBlindModifier>();
-                }
+                player.RpcRemoveModifier<VoodooBlindModifier>();
             }
             target.RpcAddModifier<VoodooBlindModifier>(voodooMaster, duration);
         }
@@ -190,12 +187,9 @@ public sealed class VoodooMasterRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITow
                 }
                 else
                 {
-                    foreach (var player in PlayerControl.AllPlayerControls.ToArray())
+                    foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(player => player.HasModifier<VoodooBlindModifier>()))
                     {
-                        if (player.HasModifier<VoodooBlindModifier>())
-                        {
-                            player.RpcRemoveModifier<VoodooBlindModifier>();
-                        }
+                        player.RpcRemoveModifier<VoodooBlindModifier>();
                     }
                     target.RpcAddModifier<VoodooBlindModifier>(voodooMaster, options.BlindDuration);
                 }

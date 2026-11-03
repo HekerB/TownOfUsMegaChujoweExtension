@@ -1,3 +1,4 @@
+#if FALSE
 using HarmonyLib;
 using System;
 using System.Collections.Generic;
@@ -13,7 +14,6 @@ using TouMegaChujoweExtension.Options.Roles.Crewmate;
 
 namespace TouMegaChujoweExtension.Patches.Roles.Impostor
 {
-#if FALSE
     [HarmonyPatch]
     public static class ImpostorFriendlyFirePatches
     {
@@ -75,5 +75,5 @@ namespace TouMegaChujoweExtension.Patches.Roles.Impostor
             }
         }
     }
-#endif
 }
+#endif

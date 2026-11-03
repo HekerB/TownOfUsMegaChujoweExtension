@@ -19,14 +19,14 @@ public static class NeutralVentButtonPatch
     private static bool? _lastCanVent;
     private static bool IsMeetingOpen => MeetingHud.Instance != null || ExileController.Instance != null;
     private static bool OffsetButtonsWhenCantVent =>
-        LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
 
     private static bool? GetBerserkerVentState(PlayerControl? player)
     {
         return player?.Data?.Role switch
         {
             BerserkerRole berserkerRole => berserkerRole.CanVentByState(),
-            WarRole warRole => warRole.CanVentByState(),
+            WarRole => WarRole.CanVentByState(),
             _ => null
         };
     }
@@ -361,9 +361,9 @@ public static class NeutralVentButtonPatch
 
             roleColor = berserkerRole.RoleColor;
         }
-        else if (role is WarRole warRole)
+        else if (role is WarRole)
         {
-            var shouldShowVent = warRole.CanVentByState();
+            var shouldShowVent = WarRole.CanVentByState();
             if (player.Data.Role != null && player.Data.Role.CanVent != shouldShowVent)
             {
                 player.Data.Role.CanVent = shouldShowVent;

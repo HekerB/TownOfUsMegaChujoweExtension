@@ -88,7 +88,7 @@ namespace TouMegaChujoweExtension.Patches.Roles.Agent
             {
                 foreach (var playerVA in MeetingHud.Instance.playerStates)
                 {
-                    var agent = MiscUtils.PlayerById(playerVA.TargetPlayerId);
+                    var agent = MiscUtils.PlayerById(playerVA.PlayerId);
                     if (agent?.Data?.Role == null ||
                         !agent.IsRole<AgentRole>() ||
                         agent.PlayerId == local.PlayerId)
@@ -222,7 +222,7 @@ namespace TouMegaChujoweExtension.Patches.Roles.Agent
         [HarmonyPostfix]
         public static void IsExemptPostfix(PlayerVoteArea voteArea, ref bool __result)
         {
-            var target = voteArea != null ? MiscUtils.PlayerById(voteArea.TargetPlayerId) : null;
+            var target = voteArea != null ? MiscUtils.PlayerById(voteArea.PlayerId) : null;
             if (target != null && target.IsRole<AgentRole>())
             {
                 __result = true;
@@ -236,7 +236,7 @@ namespace TouMegaChujoweExtension.Patches.Roles.Agent
         [HarmonyPrefix]
         public static bool ClickPrefix(PlayerVoteArea voteArea)
         {
-            var target = voteArea != null ? MiscUtils.PlayerById(voteArea.TargetPlayerId) : null;
+            var target = voteArea != null ? MiscUtils.PlayerById(voteArea.PlayerId) : null;
             return target == null || !target.IsRole<AgentRole>();
         }
     }

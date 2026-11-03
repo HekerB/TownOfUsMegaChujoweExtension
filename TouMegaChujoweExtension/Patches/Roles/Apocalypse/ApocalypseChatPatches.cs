@@ -28,7 +28,7 @@ public static class ApocalypseChatPatches
             return;
         }
 
-        var isDeadAndKnows = DeathHandlerModifier.IsFullyDead(localPlayer) &&
+        var isDeadAndKnows = TownOfUs.Modules.GameHistory.IsFullyDead(localPlayer) &&
                              OptionGroupSingleton<TownOfUs.Options.GeneralOptions>.Instance.TheDeadKnow;
         var canSee = player.AmOwner || ApocalypseUtils.IsApocalypsePlayer(localPlayer) || isDeadAndKnows;
         if (!canSee)

@@ -23,7 +23,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 public sealed class InverterRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Trickster;
-    public string LocaleKey => "Inverter";
+    public static string LocaleKey => "Inverter";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Inverter");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription
@@ -90,7 +90,13 @@ public sealed class InverterRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfU
     [MethodRpc((uint)ExtensionRpc.InverterDisorient)]
     public static void RpcDisorient(PlayerControl inverter, PlayerControl victim)
     {
-        if (inverter == null || inverter.Data?.Role is not InverterRole inverterRole || victim == null || victim.HasDied())
+        if (MeetingHud.Instance != null ||
+            ExileController.Instance != null ||
+            inverter == null ||
+            inverter.HasDied() ||
+            inverter.Data?.Role is not InverterRole inverterRole ||
+            victim == null ||
+            victim.HasDied())
         {
             return;
         }

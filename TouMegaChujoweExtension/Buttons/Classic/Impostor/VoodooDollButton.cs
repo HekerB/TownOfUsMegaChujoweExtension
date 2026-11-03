@@ -47,7 +47,7 @@ public sealed class VoodooDollButton : TownOfUsRoleButton<VoodooMasterRole, Play
             return false;
         }
 
-        var maxUses = Role.GetMaxUses(Role.SelectedEffect);
+        var maxUses = VoodooMasterRole.GetMaxUses(Role.SelectedEffect);
         return base.CanUse() &&
                Target != null &&
                (maxUses < 0 || Role.GetUsesLeft(Role.SelectedEffect) > 0);
@@ -102,7 +102,7 @@ public sealed class VoodooDollButton : TownOfUsRoleButton<VoodooMasterRole, Play
             var delay = GetEffectDelay(effect);
             _delayEndsAt = delay > 0f ? Time.time + delay : 0f;
         }
-        
+
         Timer = Cooldown;
         UpdateUsesDisplay();
     }
@@ -127,7 +127,7 @@ public sealed class VoodooDollButton : TownOfUsRoleButton<VoodooMasterRole, Play
 
             if (playerControl.TryGetModifier<VoodooTargetLockModifier>(out var targetLock))
             {
-                var lockTarget = PlayerControl.AllPlayerControls.ToArray().FirstOrDefault(x => x != null && x.PlayerId == targetLock.TargetId);
+                var lockTarget = MiscUtils.PlayerById(targetLock.TargetId);
                 if (lockTarget == null || lockTarget.HasDied() || lockTarget.Data == null || lockTarget.Data.Disconnected)
                 {
                     playerControl.RpcRemoveModifier(targetLock.UniqueId);
@@ -152,13 +152,13 @@ public sealed class VoodooDollButton : TownOfUsRoleButton<VoodooMasterRole, Play
 
     public void UpdateUsesDisplay()
     {
-        if (Button == null || Role == null)
+        if (Button == null || PlayerControl.LocalPlayer?.Data?.Role is not VoodooMasterRole role)
         {
             return;
         }
 
-        var maxUses = Role.GetMaxUses(Role.SelectedEffect);
-        UsesLeft = Role.GetUsesLeft(Role.SelectedEffect);
+        var maxUses = VoodooMasterRole.GetMaxUses(role.SelectedEffect);
+        UsesLeft = role.GetUsesLeft(role.SelectedEffect);
         Button.SetUsesRemaining(UsesLeft);
 
         if (Button.usesRemainingSprite != null)
@@ -241,7 +241,7 @@ public sealed class VoodooDollButton : TownOfUsRoleButton<VoodooMasterRole, Play
             return;
         }
 
-        var format = timeRemaining <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+        var format = timeRemaining <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
             ? "0.0"
             : "0";
         Button.cooldownTimerText.text = timeRemaining.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);
@@ -251,7 +251,7 @@ public sealed class VoodooDollButton : TownOfUsRoleButton<VoodooMasterRole, Play
 
     private static float GetActiveEffectTimeRemaining(byte voodooMasterId, VoodooEffect effect)
     {
-        foreach (var player in PlayerControl.AllPlayerControls.ToArray())
+        foreach (var player in PlayerControl.AllPlayerControls)
         {
             if (player == null)
             {
@@ -335,8 +335,7 @@ public sealed class VoodooDollButton : TownOfUsRoleButton<VoodooMasterRole, Play
 
         if (localPlayer.TryGetModifier<VoodooTargetLockModifier>(out var targetLock))
         {
-            var target = PlayerControl.AllPlayerControls.ToArray()
-                .FirstOrDefault(x => x != null && x.PlayerId == targetLock.TargetId);
+            var target = MiscUtils.PlayerById(targetLock.TargetId);
             if (target != null &&
                 target.PlayerId != localPlayer.PlayerId &&
                 !target.HasDied() &&

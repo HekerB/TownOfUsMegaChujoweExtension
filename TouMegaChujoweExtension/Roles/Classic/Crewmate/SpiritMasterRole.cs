@@ -27,7 +27,7 @@ public sealed class SpiritMasterRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITow
     [HideFromIl2Cpp] public List<SpiritMasterMediatedModifier> MediatedPlayers { get; } = new();
 
     public DoomableType DoomHintType => DoomableType.Death;
-    public string LocaleKey => "SpiritMaster";
+    public static string LocaleKey => "SpiritMaster";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Spirit Master");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");

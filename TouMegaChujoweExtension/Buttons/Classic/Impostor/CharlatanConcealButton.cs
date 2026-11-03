@@ -34,8 +34,8 @@ public sealed class CharlatanConcealButton : TownOfUsRoleButton<CharlatanRole, D
 
     public override int MaxUses => (int)OptionGroupSingleton<CharlatanOptions>.Instance.ConcealUses;
 
-    private static DeadBody[]? _allBodiesCache;
-    private static float _lastCacheTime;
+    private DeadBody[]? _allBodiesCache;
+    private float _lastCacheTime;
 
     public override DeadBody? GetTarget()
     {

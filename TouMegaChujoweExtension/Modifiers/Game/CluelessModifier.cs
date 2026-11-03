@@ -1,6 +1,7 @@
 using MiraAPI.GameOptions;
 using MiraAPI.Utilities.Assets;
 using TownOfUs.Assets;
+using TownOfUs.Modifiers;
 using TownOfUs.Modifiers.Game;
 using TownOfUs.Modules.Localization;
 using TownOfUs.Modules.Wiki;
@@ -13,7 +14,7 @@ namespace TouMegaChujoweExtension.Modifiers.Game;
 
 public sealed class CluelessModifier : UniversalGameModifier, IWikiDiscoverable
 {
-    public override string LocaleKey => "Clueless";
+    public static string LocaleKey => "Clueless";
     public override string ModifierName => TouLocale.Get($"ExtensionModifier{LocaleKey}");
     public override string IntroInfo => TouLocale.GetParsed($"ExtensionModifier{LocaleKey}IntroBlurb");
     public override LoadableAsset<Sprite> ModifierIcon => TouExtensionModifierIcons.CluelessModifierIcon;
@@ -91,8 +92,9 @@ public sealed class CluelessModifier : UniversalGameModifier, IWikiDiscoverable
                 MapBehaviour.Instance.taskOverlay?.Hide();
             }
         }
-        catch
+        catch (System.Exception ex)
         {
+            Debug(ex.Message);
         }
     }
 }

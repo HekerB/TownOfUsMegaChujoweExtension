@@ -12,32 +12,11 @@ namespace TouMegaChujoweExtension.Patches.Roles.Trapper;
 [HarmonyPatch]
 public static class RenameTrapperToRevealerPatches
 {
-    [HarmonyPatch(typeof(TownOfUs.Roles.Crewmate.TrapperRole), "get_LocaleKey")]
+    [HarmonyPatch(typeof(TownOfUs.Roles.Crewmate.TrapperRole), nameof(TownOfUs.Roles.Crewmate.TrapperRole.IdPart), MethodType.Getter)]
     [HarmonyPostfix]
-    public static void TrapperRoleLocaleKeyPostfix(ref string __result)
+    public static void TrapperRoleIdPartPostfix(ref string __result)
     {
         __result = "Revealer";
-    }
-
-    [HarmonyPatch(typeof(TownOfUs.Roles.Crewmate.TrapperRole), "get_RoleName")]
-    [HarmonyPostfix]
-    public static void TrapperRoleRoleNamePostfix(ref string __result)
-    {
-        __result = TouLocale.Get("TouRoleRevealer", "Revealer");
-    }
-
-    [HarmonyPatch(typeof(TownOfUs.Roles.Crewmate.TrapperRole), "get_RoleDescription")]
-    [HarmonyPostfix]
-    public static void TrapperRoleRoleDescriptionPostfix(ref string __result)
-    {
-        __result = TouLocale.GetParsed("TouRoleRevealerIntroBlurb");
-    }
-
-    [HarmonyPatch(typeof(TownOfUs.Roles.Crewmate.TrapperRole), "get_RoleLongDescription")]
-    [HarmonyPostfix]
-    public static void TrapperRoleRoleLongDescriptionPostfix(ref string __result)
-    {
-        __result = TouLocale.GetParsed("TouRoleRevealerTabDescription");
     }
 }
 

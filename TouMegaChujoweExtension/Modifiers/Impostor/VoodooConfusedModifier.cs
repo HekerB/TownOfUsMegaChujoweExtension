@@ -33,13 +33,13 @@ public sealed class VoodooConfusedModifier(PlayerControl voodooMaster, float dur
         List<string> pets = [];
         List<int> colors = [];
 
-        foreach (var plr in Helpers.GetAlivePlayers())
+        foreach (var outfit in Helpers.GetAlivePlayers().Select(plr => plr.Data.DefaultOutfit))
         {
-            hats.Add(plr.Data.DefaultOutfit.HatId);
-            skins.Add(plr.Data.DefaultOutfit.SkinId);
-            visors.Add(plr.Data.DefaultOutfit.VisorId);
-            pets.Add(plr.Data.DefaultOutfit.PetId);
-            colors.Add(plr.Data.DefaultOutfit.ColorId);
+            hats.Add(outfit.HatId);
+            skins.Add(outfit.SkinId);
+            visors.Add(outfit.VisorId);
+            pets.Add(outfit.PetId);
+            colors.Add(outfit.ColorId);
         }
 
         foreach (var plr in Helpers.GetAlivePlayers())

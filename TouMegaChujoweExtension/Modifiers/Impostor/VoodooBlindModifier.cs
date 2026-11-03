@@ -64,7 +64,7 @@ public sealed class VoodooBlindModifier(PlayerControl voodooMaster, float durati
             VisionPerc = 0f;
         }
 
-        if (!EclipseBack)
+        if (EclipseBack == null)
         {
             return;
         }
@@ -90,7 +90,7 @@ public sealed class VoodooBlindModifier(PlayerControl voodooMaster, float durati
 
         VisionPerc = 1f;
 
-        if (EclipseBack)
+        if (EclipseBack != null)
         {
             EclipseBack.Destroy();
         }

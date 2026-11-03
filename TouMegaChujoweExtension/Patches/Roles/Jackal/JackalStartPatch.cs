@@ -27,7 +27,6 @@ public static class JackalLobbyPatch
         JackalStartPatch.Reset();
         JackalStartPatch.StartTime = Time.time;
         JackalVampireExclusionState.Reset();
-        JackalMechanicsPatch.ResetShieldState();
     }
 }
 
@@ -38,7 +37,6 @@ public static class JackalGameEndPatch
     public static void Postfix()
     {
         JackalStartPatch.Reset();
-        JackalMechanicsPatch.ResetShieldState();
     }
 }
 

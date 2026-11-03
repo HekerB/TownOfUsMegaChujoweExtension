@@ -31,7 +31,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 public sealed class ArcanistRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Insight;
-    public string LocaleKey => "Arcanist";
+    public static string LocaleKey => "Arcanist";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Arcanist");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");

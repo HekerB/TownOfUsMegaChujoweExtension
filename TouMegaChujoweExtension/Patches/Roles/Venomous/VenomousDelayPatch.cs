@@ -7,7 +7,7 @@ namespace TouMegaChujoweExtension.Patches.Roles.Venomous;
 [HarmonyPatch(typeof(ViperDeadBody), nameof(ViperDeadBody.SetupViperInfo))]
 public static class VenomousDelayPatch
 {
-    public static bool Active;
+    public static bool Active { get; set; }
 
     public static void Prefix(ref float maxTime)
     {

@@ -30,7 +30,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 public sealed class DoctorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Insight;
-    public string LocaleKey => "Doctor";
+    public static string LocaleKey => "Doctor";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Doctor");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");

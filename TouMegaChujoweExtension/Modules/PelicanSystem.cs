@@ -283,7 +283,7 @@ public static class PelicanSystem
             {
                 var parasite = MiscUtils.PlayerById(parasiteId);
                 if (parasite?.Data?.Role is TownOfUs.Roles.Impostor.ParasiteRole)
-                    TownOfUs.Roles.Impostor.ParasiteRole.RpcParasiteEndControl(parasite, victim);
+                    TownOfUs.Roles.Impostor.ParasiteRole.RpcParasiteEndControl(parasite, victim, victim.transform.position, false);
             }
         }
         catch { /* ignore Parasite/Puppeteer state errors */ }
@@ -294,7 +294,7 @@ public static class PelicanSystem
             {
                 var puppeteer = MiscUtils.PlayerById(puppeteerId);
                 if (puppeteer?.Data?.Role is TownOfUs.Roles.Impostor.PuppeteerRole)
-                    TownOfUs.Roles.Impostor.PuppeteerRole.RpcPuppeteerEndControl(puppeteer, victim);
+                    TownOfUs.Roles.Impostor.PuppeteerRole.RpcPuppeteerEndControl(puppeteer, victim, victim.transform.position);
             }
         }
         catch { /* ignore Puppeteer state errors */ }
@@ -302,14 +302,14 @@ public static class PelicanSystem
         try
         {
             if (victim.Data?.Role is TownOfUs.Roles.Impostor.ParasiteRole parasiteRole && parasiteRole.Controlled != null)
-                TownOfUs.Roles.Impostor.ParasiteRole.RpcParasiteEndControl(victim, parasiteRole.Controlled);
+                TownOfUs.Roles.Impostor.ParasiteRole.RpcParasiteEndControl(victim, parasiteRole.Controlled, parasiteRole.Controlled.transform.position, false);
         }
         catch { /* ignore Parasite role state errors */ }
 
         try
         {
             if (victim.Data?.Role is TownOfUs.Roles.Impostor.PuppeteerRole puppeteerRole && puppeteerRole.Controlled != null)
-                TownOfUs.Roles.Impostor.PuppeteerRole.RpcPuppeteerEndControl(victim, puppeteerRole.Controlled);
+                TownOfUs.Roles.Impostor.PuppeteerRole.RpcPuppeteerEndControl(victim, puppeteerRole.Controlled, puppeteerRole.Controlled.transform.position);
         }
         catch { /* ignore Puppeteer role state errors */ }
     }
@@ -344,24 +344,19 @@ public static class PelicanSystem
                 var localPlayer = PlayerControl.LocalPlayer;
                 bool isGhostOrPelican = localPlayer != null && (localPlayer.Data.IsDead || localPlayer.PlayerId == pelicanId);
 
-                if (!victim.HasModifier<DeathHandlerModifier>())
-                {
-                    try { victim.AddModifier<DeathHandlerModifier>(); } catch { /* ignore death handler addition failure */ }
-                }
-
                 try
                 {
                     string killerText = (isGhostOrPelican && pelican != null)
                         ? TouLocale.GetParsed("ExtensionDiedByPelican", "by <player>").Replace("<player>", pelican.Data.PlayerName)
                         : "";
 
-                    DeathHandlerModifier.UpdateDeathHandlerImmediate(
+                    TownOfUs.Modules.GameHistory.UpdatePlayerDeathData(
                         victim,
                         causeOfDeath: TouLocale.Get("ExtensionDiedToPelican", "Digested"),
-                        roundOfDeath: DeathEventHandlers.CurrentRound,
-                        diedThisRound: DeathHandlerOverride.SetTrue,
+                        roundOfDeath: TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                        diedThisRound: TownOfUs.Modules.DeathHandlerOverride.SetTrue,
                         killedBy: killerText,
-                        lockInfo: DeathHandlerOverride.SetTrue
+                        lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue
                     );
                 }
                 catch { /* ignore death handler update errors */ }
@@ -480,13 +475,6 @@ public static class PelicanSystem
             {
                 RemoveSwallowedModifier(victim);
 
-                try
-                {
-                    if (victim.TryGetModifier<DeathHandlerModifier>(out var dhMod))
-                        victim.RemoveModifier(dhMod);
-                }
-                catch { /* ignore death handler removal errors */ }
-
                 if (!victim.HasDied())
                 {
                     victim.Visible = true;
@@ -535,12 +523,6 @@ public static class PelicanSystem
         if (victim != null)
         {
             RemoveSwallowedModifier(victim);
-            try
-            {
-                if (victim.TryGetModifier<DeathHandlerModifier>(out var dhMod))
-                    victim.RemoveModifier(dhMod);
-            }
-            catch { /* ignore death handler removal errors */ }
 
             if (!victim.HasDied())
             {

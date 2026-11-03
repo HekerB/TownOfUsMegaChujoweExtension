@@ -23,7 +23,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 public sealed class SniperRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Death;
-    public string LocaleKey => "Sniper";
+    public static string LocaleKey => "Sniper";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Sniper");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");

@@ -60,16 +60,16 @@ public static class SerialKillerEvents
 
         if (source.AmOwner)
         {
-            DeathHandlerModifier.UpdateDeathHandlerImmediate(
+            TownOfUs.Modules.GameHistory.UpdatePlayerDeathData(
                 target,
                 TouLocale.Get("DiedToSerialKiller"),
-                DeathEventHandlers.CurrentRound,
-                (!MeetingHud.Instance && !ExileController.Instance)
-                    ? DeathHandlerOverride.SetTrue
-                    : DeathHandlerOverride.SetFalse,
-                TouLocale.GetParsed("DiedByStringBasic")
+                roundOfDeath: TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                diedThisRound: (!MeetingHud.Instance && !ExileController.Instance)
+                    ? TownOfUs.Modules.DeathHandlerOverride.SetTrue
+                    : TownOfUs.Modules.DeathHandlerOverride.SetFalse,
+                killedBy: TouLocale.GetParsed("DiedByStringBasic")
                     .Replace("<player>", source.Data.PlayerName),
-                lockInfo: DeathHandlerOverride.SetTrue
+                lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue
             );
         }
     }

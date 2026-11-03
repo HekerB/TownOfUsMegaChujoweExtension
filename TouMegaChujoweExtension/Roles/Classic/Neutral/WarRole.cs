@@ -118,7 +118,7 @@ public sealed class WarRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole,
     public void OffsetButtons()
     {
         var canVent = CanVentByState() ||
-                      LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+                      LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var kill = MiraAPI.Hud.CustomButtonSingleton<WarKillButton>.Instance;
         if (kill != null)
         {
@@ -129,7 +129,7 @@ public sealed class WarRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole,
     [HideFromIl2Cpp]
     public void TriggerWarAnnouncement()
     {
-        var msg = TouLocale.GetParsed("ExtensionRoleBerserkerWarAnnouncement", "War has consumed the battlefield.\\%nl\\%\\%color=#EEEEEEFF\\%War\\%/color\\%, Horseman of the Apocalypse, has emerged!");
+        var msg = TouLocale.GetParsed("ExtensionRoleBerserkerWarAnnouncement", "War has consumed the battlefield.\n<color=#EEEEEEFF>War</color>, Horseman of the Apocalypse, has emerged!");
         var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TouExtensionColors.War)}>{TouLocale.Get("ExtensionRoleBerserkerWarAnnouncementTitle", "War Warning")}</color>";
 
         TouMegaChujoweExtension.Modules.RoleAlertUtils.ShowRoleAlert(
@@ -253,7 +253,7 @@ public sealed class WarRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole,
         return WinConditionMet();
     }
 
-    public bool CanVentByState()
+    public static bool CanVentByState()
     {
         var options = OptionGroupSingleton<BerserkerOptions>.Instance;
         return options != null && options.WarCanVent;

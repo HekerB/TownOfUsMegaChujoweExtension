@@ -1,3 +1,1 @@
-namespace TouMegaChujoweExtension.Patches.Roles.Drunk;
-
-public static class DrunkMovementPatch;
+// Drunk movement patch moved / handled via modifier.

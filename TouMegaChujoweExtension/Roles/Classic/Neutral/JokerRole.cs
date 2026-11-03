@@ -32,7 +32,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 public sealed class JokerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable, IContinuesGame
 {
     public DoomableType DoomHintType => DoomableType.Fearmonger;
-    public string LocaleKey => "Joker";
+    public static string LocaleKey => "Joker";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Joker");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -205,13 +205,13 @@ public sealed class JokerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRol
 
             if (options.WinMode == JokerWinOptions.WinWithWinners && jokerPlayer.AmOwner)
             {
-                DeathHandlerModifier.RpcUpdateLocalDeathHandler(
+                TownOfUs.Modules.GameHistory.RpcUpdateLocalDeathHandler(
+                    PlayerControl.LocalPlayer,
                     PlayerControl.LocalPlayer,
                     "DiedToWinning",
-                    DeathEventHandlers.CurrentRound,
-                    DeathHandlerOverride.SetFalse,
-                    killedBy: PlayerControl.LocalPlayer,
-                    lockInfo: DeathHandlerOverride.SetTrue);
+                    TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                    TownOfUs.Modules.DeathHandlerOverride.SetFalse,
+                    lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue);
             }
         }
 
@@ -245,8 +245,9 @@ public sealed class JokerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRol
                 new Vector3(0f, 1f, -20f),
                 spr: TouExtensionIcons.JokerRoleIcon.LoadAsset())?.AdjustNotification();
         }
-        catch
+        catch (Exception ex)
         {
+            Debug(ex.Message);
         }
     }
 
@@ -268,8 +269,9 @@ public sealed class JokerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRol
                 new Vector3(0f, 1f, -20f),
                 spr: TouExtensionIcons.JokerRoleIcon.LoadAsset())?.AdjustNotification();
         }
-        catch
+        catch (Exception ex)
         {
+            Debug(ex.Message);
         }
     }
 

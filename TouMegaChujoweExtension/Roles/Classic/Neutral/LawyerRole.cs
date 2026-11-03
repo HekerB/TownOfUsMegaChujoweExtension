@@ -64,7 +64,8 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
     [HideFromIl2Cpp] 
     public Dictionary<byte, byte> ObjectedVoterOriginalVotes { get; set; } = [];
 
-    public MeetingMenu meetingMenu = null!;
+    [HideFromIl2Cpp]
+    public MeetingMenu meetingMenu { get; set; } = null!;
 
     public int Priority { get; set; } = 2;
 
@@ -75,7 +76,7 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
 
     public void AssignTargets()
     {
-        if (!OptionGroupSingleton<RoleOptions>.Instance.IsClassicRoleAssignment)
+        if (!RoleOptions.IsClassicRoleAssignment)
         {
             return;
         }
@@ -170,7 +171,7 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
 
     public RoleBehaviour CrewVariant => RoleManager.Instance.GetRole((RoleTypes)RoleId.Get<SnitchRole>());
     public DoomableType DoomHintType => DoomableType.Trickster;
-    public string LocaleKey => "Lawyer";
+    public static string LocaleKey => "Lawyer";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => ClientString(true);
     public string RoleLongDescription => ClientString();
@@ -388,13 +389,13 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
 
     private static bool IsExempt(PlayerVoteArea voteArea)
     {
-        var player = GameData.Instance.GetPlayerById(voteArea.TargetPlayerId)?.Object;
+        var player = GameData.Instance.GetPlayerById(voteArea.PlayerId)?.Object;
         return !player || !player?.Data || player!.Data.Disconnected || player.Data.IsDead;
     }
 
     private bool IsExemptForObjection(PlayerVoteArea voteArea)
     {
-        if (Client == null || Client.HasDied() || voteArea.TargetPlayerId != Client.PlayerId)
+        if (Client == null || Client.HasDied() || voteArea.PlayerId != Client.PlayerId)
         {
             return true;
         }
@@ -404,7 +405,7 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
 
     private void OnObjectClick(PlayerVoteArea voteArea, MeetingHud meeting)
     {
-        if (meeting.state != MeetingHud.VoteStates.Voted && meeting.state != MeetingHud.VoteStates.NotVoted)
+        if (meeting.state != MeetingHud.MeetingStates.Voted && meeting.state != MeetingHud.MeetingStates.NotVoted)
         {
             return;
         }
@@ -431,13 +432,13 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
             return;
         }
 
-        if (voteArea.TargetPlayerId != Client.PlayerId)
+        if (voteArea.PlayerId != Client.PlayerId)
         {
             return;
         }
 
         var hasAnyVotes = meeting.playerStates.Any(pva =>
-    pva.VotedFor != 255 && !pva.AmDead);
+    pva.VotedForId != 255 && !pva.AmDead);
         if (!hasAnyVotes)
         {
             return;
@@ -458,12 +459,27 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
             return false;
         }
 
-        if (meeting.state is not (MeetingHud.VoteStates.Voted or MeetingHud.VoteStates.NotVoted))
+        if (meeting.state is not (MeetingHud.MeetingStates.Voted or MeetingHud.MeetingStates.NotVoted))
         {
             return false;
         }
 
+        var logicOptionsNormal = GameManager.Instance?.LogicOptions?.TryCast<LogicOptionsNormal>();
+        if (logicOptionsNormal != null)
+        {
+            var votingTime = logicOptionsNormal.GetVotingTime();
+            if (votingTime <= 0)
+            {
+                return false;
+            }
 
+            var votingTimeElapsed = meeting.discussionTimer - logicOptionsNormal.GetDiscussionTime();
+            var remainingFromTimer = votingTime - votingTimeElapsed;
+            if (remainingFromTimer >= 0f)
+            {
+                return remainingFromTimer <= seconds;
+            }
+        }
 
         var remaining = TryGetVotingSecondsRemainingFromUi(meeting);
         return remaining >= 0f && remaining <= seconds;
@@ -555,8 +571,9 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
                 }
             }
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            Debug(ex.Message);
         }
 
         var meeting = MeetingHud.Instance;
@@ -572,22 +589,23 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
             {
                 _ = lawyerOptions.ObjectionPreventsSameVote;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Debug(ex.Message);
             }
         }
 
         foreach (var voteArea in meeting.playerStates)
         {
-            if (voteArea.VotedFor != 255 && !voteArea.AmDead)
+            if (voteArea.VotedForId != 255 && !voteArea.AmDead)
             {
-                var voter = MiscUtils.PlayerById(voteArea.TargetPlayerId);
+                var voter = MiscUtils.PlayerById(voteArea.PlayerId);
                 if (voter == null)
                 {
                     continue;
                 }
 
-                var originalVote = voteArea.VotedFor;
+                var originalVote = voteArea.VotedForId;
                 voteArea.UnsetVote();
 
                 var voteData = voter.GetVoteData();
@@ -595,9 +613,9 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
                 voteData.Votes.Clear();
                 voteData.VotesRemaining += removedCount;
 
-                if (!lawyerRole.ObjectedVoters.Contains(voteArea.TargetPlayerId))
+                if (!lawyerRole.ObjectedVoters.Contains(voteArea.PlayerId))
                 {
-                    lawyerRole.ObjectedVoters.Add(voteArea.TargetPlayerId);
+                    lawyerRole.ObjectedVoters.Add(voteArea.PlayerId);
                 }
 
                 var options = OptionGroupSingleton<LawyerOptions>.Instance;
@@ -607,28 +625,22 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
                     
                     if (voter.AmOwner)
                     {
-                        var trackedVote = LawyerVoteBlockPatch.GetCurrentVote(voteArea.TargetPlayerId);
+                        var trackedVote = LawyerVoteBlockPatch.GetCurrentVote(voteArea.PlayerId);
                         if (trackedVote.HasValue && trackedVote.Value != 255)
                         {
                             voteToStore = trackedVote.Value;
-                        }
-                        else
-                        {
                         }
                     }
                     
                     if (voteToStore != 255)
                     {
-                        LawyerEvents.AddObjectedVoter(voteArea.TargetPlayerId, voteToStore);
-                    }
-                    else
-                    {
+                        LawyerEvents.AddObjectedVoter(voteArea.PlayerId, voteToStore);
                     }
                 }
 
                 if (voter.AmOwner)
                 {
-                    meeting.ClearVote();
+                    meeting.ClearVote(voter.PlayerId, voter.AmOwner);
                 }
             }
         }
@@ -688,8 +700,9 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
                     return true;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Debug(ex.Message);
             }
 
             try
@@ -699,8 +712,9 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
                     return true;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                Debug(ex.Message);
             }
         }
 
@@ -722,13 +736,13 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
                 var showAnim = MeetingHud.Instance == null && ExileController.Instance == null;
                 var murderResultFlags = MurderResultFlags.Succeeded | MurderResultFlags.DecisionByHost;
 
-                DeathHandlerModifier.UpdateDeathHandlerImmediate(Player,
+                TownOfUs.Modules.GameHistory.UpdatePlayerDeathData(Player,
                     TouLocale.Get("ExtensionLawyerDiedClientDeath"),
-                    DeathEventHandlers.CurrentRound,
-                    (!MeetingHud.Instance && !ExileController.Instance)
-                        ? DeathHandlerOverride.SetTrue
-                        : DeathHandlerOverride.SetFalse,
-                    lockInfo: DeathHandlerOverride.SetTrue);
+                    roundOfDeath: TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                    diedThisRound: (!MeetingHud.Instance && !ExileController.Instance)
+                        ? TownOfUs.Modules.DeathHandlerOverride.SetTrue
+                        : TownOfUs.Modules.DeathHandlerOverride.SetFalse,
+                    lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue);
 
                 Player.CustomMurder(
                     Player,
@@ -861,7 +875,7 @@ public static class LawyerCoroutines
             yield break;
         }
 
-        var voteArea = meeting.playerStates.FirstOrDefault(pva => pva.TargetPlayerId == lawyer.Client.PlayerId);
+        var voteArea = meeting.playerStates.FirstOrDefault(pva => pva.PlayerId == lawyer.Client.PlayerId);
         if (voteArea == null || voteArea.NameText == null)
         {
             yield break;
@@ -921,7 +935,7 @@ public static class LawyerCoroutines
 
             var showButton = !objectionsExhausted &&
                              maxObjections > 0 &&
-                             (meeting.state == MeetingHud.VoteStates.Voted || meeting.state == MeetingHud.VoteStates.NotVoted) &&
+                             (meeting.state == MeetingHud.MeetingStates.Voted || meeting.state == MeetingHud.MeetingStates.NotVoted) &&
                              !LawyerRole.IsInLastSecondsOfVoting(meeting, 20f);
 
             if (buttonGo != null)
@@ -931,7 +945,7 @@ public static class LawyerCoroutines
 
             if (showButton && buttonGo != null)
             {
-                var voteArea = meeting.playerStates.FirstOrDefault(pva => pva.TargetPlayerId == lawyer.Client.PlayerId);
+                var voteArea = meeting.playerStates.FirstOrDefault(pva => pva.PlayerId == lawyer.Client.PlayerId);
                 if (voteArea != null && voteArea.NameText != null)
                 {
                     voteArea.NameText.ForceMeshUpdate();

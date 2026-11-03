@@ -35,8 +35,6 @@ namespace TouMegaChujoweExtension.Patches.Roles.Jackal;
 [HarmonyPatch]
 public static class JackalMechanicsPatch
 {
-    public static void ResetShieldState() {}
-
     [RegisterEvent]
     public static void BeforeMurderEventHandler(BeforeMurderEvent @event)
     {
@@ -183,24 +181,24 @@ public static class JackalMechanicsPatch
                 switch (@event.DeathReason)
                 {
                     case DeathReason.Exile:
-                        DeathHandlerModifier.UpdateDeathHandlerImmediate(
+                        TownOfUs.Modules.GameHistory.UpdatePlayerDeathData(
                             sk,
                             causeOfDeath: TouLocale.Get("ExtensionSidekickJackalEliminatedDeathReason"),
-                            roundOfDeath: DeathEventHandlers.CurrentRound,
-                            diedThisRound: DeathHandlerOverride.SetFalse,
+                            roundOfDeath: TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                            diedThisRound: TownOfUs.Modules.DeathHandlerOverride.SetFalse,
                             killedBy: jackalRoleName,
-                            lockInfo: DeathHandlerOverride.SetTrue);
+                            lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue);
                         sk.Exiled();
                         break;
                     default: // Kill or other
                         sk.RpcCustomMurder(sk, showKillAnim: false);
-                        DeathHandlerModifier.UpdateDeathHandlerImmediate(
+                        TownOfUs.Modules.GameHistory.UpdatePlayerDeathData(
                             sk,
                             causeOfDeath: TouLocale.Get("ExtensionSidekickJackalEliminatedDeathReason"),
-                            roundOfDeath: DeathEventHandlers.CurrentRound,
-                            diedThisRound: DeathHandlerOverride.SetTrue,
+                            roundOfDeath: TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                            diedThisRound: TownOfUs.Modules.DeathHandlerOverride.SetTrue,
                             killedBy: jackalRoleName,
-                            lockInfo: DeathHandlerOverride.SetTrue);
+                            lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue);
                         break;
                 }
             }
@@ -280,13 +278,13 @@ public static class JackalMechanicsPatch
                     recruit.TryGetModifier<SidekickModifier>(out var m) && m != null && m.JackalId == victim.PlayerId)
                 {
                     MiraAPI.Networking.CustomMurderRpc.RpcCustomMurder(recruit, recruit, MeetingCheck.OutsideMeeting, showKillAnim: false);
-                    DeathHandlerModifier.UpdateDeathHandlerImmediate(
+                    TownOfUs.Modules.GameHistory.UpdatePlayerDeathData(
                         recruit,
                         causeOfDeath: TouLocale.Get("ExtensionSidekickJackalEliminatedDeathReason"),
-                        roundOfDeath: DeathEventHandlers.CurrentRound,
-                        diedThisRound: DeathHandlerOverride.SetTrue,
+                        roundOfDeath: TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                        diedThisRound: TownOfUs.Modules.DeathHandlerOverride.SetTrue,
                         killedBy: jackalRoleName,
-                        lockInfo: DeathHandlerOverride.SetTrue);
+                        lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue);
                 }
             }
         }

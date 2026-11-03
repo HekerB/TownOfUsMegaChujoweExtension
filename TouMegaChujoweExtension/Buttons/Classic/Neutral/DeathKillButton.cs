@@ -29,16 +29,6 @@ public sealed class DeathKillButton : TownOfUsKillRoleButton<DeathRole, PlayerCo
         SetTimer(Cooldown * multiplier);
     }
 
-    public override bool CanUse()
-    {
-        return base.CanUse();
-    }
-
-    public override void ClickHandler()
-    {
-        base.ClickHandler();
-    }
-
     public override PlayerControl? GetTarget()
     {
         return PlayerControl.LocalPlayer?.GetClosestLivingPlayer(true, Distance, predicate: IsTargetValid);

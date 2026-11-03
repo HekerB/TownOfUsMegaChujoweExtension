@@ -13,6 +13,8 @@ using TouMegaChujoweExtension.Modules;
 using TouMegaChujoweExtension.Roles.Classic.Crewmate;
 using TownOfUs.Extensions;
 
+using TownOfUs.Modifiers.Game.Assailant;
+
 namespace TouMegaChujoweExtension.Patches.Roles;
 
 [HarmonyPatch]
@@ -40,7 +42,7 @@ public static class GuesserExemptPatch
         
         if (voteArea == null) return;
         
-        var targetId = voteArea.TargetPlayerId;
+        var targetId = voteArea.PlayerId;
         if (ForestallerSystem.IsForestallerRevealed(targetId))
         {
             __result = true;
@@ -67,16 +69,6 @@ public static class GuesserExemptPatch
         }
 
         var targetPlayer = MiscUtils.PlayerById(targetId);
-        /*
-        if (guesser != null &&
-            targetPlayer != null &&
-            guesser.IsImpostorAligned() &&
-            targetPlayer.IsRole<AgentRole>())
-        {
-            __result = true;
-            return;
-        }
-        */
 
         if (guesser != null && targetPlayer != null && AreOnSameJackalTeam(guesser, targetPlayer))
         {

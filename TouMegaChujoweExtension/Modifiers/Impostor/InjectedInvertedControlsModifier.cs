@@ -3,25 +3,15 @@ using MiraAPI.Modifiers;
 using MiraAPI.Utilities.Assets;
 using TownOfUs.Events.Impostor;
 using TownOfUs.Modules.Localization;
-using TownOfUs.Utilities.Appearances;
 using UnityEngine;
 
 namespace TouMegaChujoweExtension.Modifiers.Impostor;
 
-public sealed class InjectedInvertedControlsModifier : TimedModifier, IVisualAppearance, IInjectedModifier
+public sealed class InjectedInvertedControlsModifier(float duration, InjectorEffectDurationType durationType) : TimedModifier, IInjectedModifier
 {
     public override string ModifierName => "Injected (Inverted Controls)";
     public override bool HideOnUi => true;
     public override LoadableAsset<Sprite>? ModifierIcon => null;
-
-    private float _duration;
-    private InjectorEffectDurationType _durationType;
-
-    public InjectedInvertedControlsModifier(float duration, InjectorEffectDurationType durationType)
-    {
-        _duration = duration;
-        _durationType = durationType;
-    }
 
     public Guid InjectionId { get; set; }
 
@@ -29,27 +19,21 @@ public sealed class InjectedInvertedControlsModifier : TimedModifier, IVisualApp
     {
         get
         {
-            return _durationType switch
+            return durationType switch
             {
                 InjectorEffectDurationType.AllRound => -1f,
                 InjectorEffectDurationType.AllGame => -1f,
-                InjectorEffectDurationType.SetTime => _duration,
-                _ => _duration
+                InjectorEffectDurationType.SetTime => duration,
+                _ => duration
             };
         }
     }
 
     public override bool AutoStart => true;
 
-    public override void OnActivate()
-    {
-        Player.RawSetAppearance(this);
-    }
-
     public override void OnDeactivate()
     {
-        Player?.ResetAppearance(fullReset: true);
-        if (Player != null && Player.AmOwner)
+        if (Player != null && Player.AmOwner && InjectionId != Guid.Empty)
         {
             InjectorEvents.ShowEffectWoreOffNotification(Player, "ExtensionInjectorNotificationWoreOffInvertedControls");
         }
@@ -62,29 +46,9 @@ public sealed class InjectedInvertedControlsModifier : TimedModifier, IVisualApp
 
     public override void OnMeetingStart()
     {
-        if (_durationType == InjectorEffectDurationType.AllRound)
+        if (durationType == InjectorEffectDurationType.AllRound)
         {
-            Player.RemoveModifier(this);
+            ModifierComponent?.RemoveModifier(this);
         }
     }
-
-    public VisualAppearance GetVisualAppearance()
-    {
-        return Player.GetDefaultAppearance();
-    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

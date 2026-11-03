@@ -116,7 +116,7 @@ public sealed class JackalRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
     {
         if (OptionGroupSingleton<JackalOptions>.Instance == null) return;
         var canVent = OptionGroupSingleton<JackalOptions>.Instance.CanVent ||
-                      (LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance != null && LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value);
+                      (LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance != null && LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value);
         var kill = MiraAPI.Hud.CustomButtonSingleton<JackalKillButton>.Instance;
         if (kill != null)
         {

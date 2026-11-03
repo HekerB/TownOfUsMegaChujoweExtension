@@ -3,6 +3,7 @@ using MiraAPI.Modifiers;
 using MiraAPI.Utilities.Assets;
 using TownOfUs.Assets;
 using TownOfUs.Extensions;
+using TownOfUs.Modifiers;
 using TownOfUs.Modifiers.Game;
 using TownOfUs.Modules.Localization;
 using TownOfUs.Modules.Wiki;
@@ -13,7 +14,7 @@ namespace TouMegaChujoweExtension.Modifiers.Game;
 
 public sealed class DrunkModifier : UniversalGameModifier, IUnguessable, IWikiDiscoverable
 {
-    public override string LocaleKey => "Drunk";
+    public static string LocaleKey => "Drunk";
     public override string ModifierName => TouLocale.Get($"ExtensionModifier{LocaleKey}");
     public override string IntroInfo => TouLocale.GetParsed($"ExtensionModifier{LocaleKey}IntroBlurb");
     public override LoadableAsset<Sprite>? ModifierIcon => TouModifierIcons.Drunk;
@@ -26,14 +27,14 @@ public sealed class DrunkModifier : UniversalGameModifier, IUnguessable, IWikiDi
     public override string GetDescription()
     {
         return TouLocale.GetParsed($"ExtensionModifier{LocaleKey}TabDescription")
-            .Replace("{meetings}", _meetingsRemaining.ToString());
+            .Replace("{meetings}", _meetingsRemaining.ToString(System.Globalization.CultureInfo.InvariantCulture));
     }
 
     public string GetAdvancedDescription()
     {
         var options = OptionGroupSingleton<DrunkModifierOptions>.Instance;
         var description = TouLocale.GetParsed($"ExtensionModifier{LocaleKey}WikiDescription")
-            .Replace("{meetings}", ((int)options.DrunkDuration.Value).ToString());
+            .Replace("{meetings}", ((int)options.DrunkDuration.Value).ToString(System.Globalization.CultureInfo.InvariantCulture));
         var optionsText = MiscUtils.AppendOptionsText(GetType());
         if (!string.IsNullOrWhiteSpace(optionsText))
         {

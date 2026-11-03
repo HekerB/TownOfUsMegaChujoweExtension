@@ -5,8 +5,8 @@ using UnityEngine;
 namespace TouMegaChujoweExtension.Modules;
 
 [RegisterInIl2Cpp]
-public sealed class JokerCloneControlComponent(IntPtr ptr) : MonoBehaviour(ptr)
+public sealed class JokerCloneControlComponent(IntPtr cppPtr) : MonoBehaviour(cppPtr)
 {
-    public byte OwnerId;
-    public byte AppearanceId;
+    public byte OwnerId { get; set; }
+    public byte AppearanceId { get; set; }
 }

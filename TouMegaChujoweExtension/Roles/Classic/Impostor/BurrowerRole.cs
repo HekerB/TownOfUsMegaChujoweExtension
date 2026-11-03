@@ -28,7 +28,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 public sealed class BurrowerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Trickster;
-    public string LocaleKey => "Burrower";
+    public static string LocaleKey => "Burrower";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Burrower");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");

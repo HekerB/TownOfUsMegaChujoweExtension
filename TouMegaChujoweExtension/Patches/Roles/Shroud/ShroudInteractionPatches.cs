@@ -9,7 +9,7 @@ namespace TouMegaChujoweExtension.Patches.Roles.Shroud;
 
 public static class ShroudInteractionPatches
 {
-    internal static bool IsProcessingShroud;
+    internal static bool IsProcessingShroud { get; set; }
 
     public static void ExecuteShroudRetaliation(PlayerControl interactor, ShroudedModifier shroudMod)
     {

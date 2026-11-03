@@ -70,11 +70,11 @@ public static class LawyerEvents
 
                 if (OptionGroupSingleton<LawyerOptions>.Instance.GetVotedOutWithClient)
                 {
-                    DeathHandlerModifier.UpdateDeathHandlerImmediate(lawyer.Player,
+                    TownOfUs.Modules.GameHistory.UpdatePlayerDeathData(lawyer.Player,
                         TouLocale.Get("ExtensionLawyerDiedWithClient"),
-                        DeathEventHandlers.CurrentRound,
-                        DeathHandlerOverride.SetFalse,
-                        lockInfo: DeathHandlerOverride.SetTrue);
+                        roundOfDeath: TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                        diedThisRound: TownOfUs.Modules.DeathHandlerOverride.SetFalse,
+                        lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue);
                     lawyer.Player.Exiled();
                 }
 

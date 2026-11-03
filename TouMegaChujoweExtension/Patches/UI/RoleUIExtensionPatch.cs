@@ -28,13 +28,9 @@ public static class RoleUIExtensionPatch
         if (vampireRole != null || isImpostor)
         {
             var options = OptionGroupSingleton<VampireExtendedOptions>.Instance;
-            if (options != null && options.CanOnlySabotageLights)
+            if (options != null && options.CanOnlySabotageLights && vampireRole != null && __instance.SabotageButton != null && __instance.SabotageButton.gameObject.activeSelf)
             {
-                // Hide the sabotage button on HUD for Vampires (they use TAB/Map)
-                if (vampireRole != null && __instance.SabotageButton != null && __instance.SabotageButton.gameObject.activeSelf)
-                {
-                    __instance.SabotageButton.gameObject.SetActive(false);
-                }
+                __instance.SabotageButton.gameObject.SetActive(false);
             }
         }
     }
@@ -53,14 +49,11 @@ public static class RoleUIExtensionPatch
             var options = OptionGroupSingleton<VampireExtendedOptions>.Instance;
             if (options != null && options.CanOnlySabotageLights)
             {
-                // Don't redirect during meetings
                 if (MeetingHud.Instance != null) return true;
 
-                // Check "Only OG" restriction
                 bool isBitten = player.GetModifiers<VampireBittenModifier>().Any();
                 if (vampireRole != null && options.OnlyOgCanSabotage && isBitten) return true;
 
-                // Always show sabotage map if they can sabotage, even if on cooldown (to see the timer)
                 __instance.ShowSabotageMap();
                 return false;
             }
@@ -88,16 +81,15 @@ public static class RoleUIExtensionPatch
         {
             if (button == null || button.gameObject == null) continue;
 
-            var name = button.gameObject.name.ToLower();
+            var name = button.gameObject.name.ToLowerInvariant();
             bool isLights = name.Contains("electrical") || name.Contains("lights");
             
-            if (!isLights && vampireRole != null) // Only hide for Vampires
+            if (!isLights && vampireRole != null)
             {
                 button.gameObject.SetActive(false);
             }
             else if (isLights)
             {
-                // Both Vampires and Impostors now share the global sabotage timer
                 float currentTimer = 0f;
                 if (ShipStatus.Instance != null && ShipStatus.Instance.Systems != null && ShipStatus.Instance.Systems.ContainsKey(SystemTypes.Sabotage))
                 {

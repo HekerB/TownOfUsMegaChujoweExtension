@@ -168,7 +168,7 @@ public static class ExtensionModNewsFetcher
     [HarmonyPatch]
     public static class ExtensionModNewsHistory
     {
-        public static ImmutableList<ExtensionModNews> AllModNews = ImmutableList<ExtensionModNews>.Empty;
+        public static ImmutableList<ExtensionModNews> AllModNews { get; set; } = ImmutableList<ExtensionModNews>.Empty;
 
         [HarmonyPatch(typeof(PlayerAnnouncementData), nameof(PlayerAnnouncementData.SetAnnouncements))]
         [HarmonyPrefix]

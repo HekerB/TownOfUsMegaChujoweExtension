@@ -2,6 +2,7 @@ using MiraAPI.GameOptions;
 using MiraAPI.Utilities.Assets;
 using System;
 using TownOfUs.Assets;
+using TownOfUs.Modifiers;
 using TownOfUs.Modifiers.Game;
 using TownOfUs.Modules.Localization;
 using TownOfUs.Modules.Wiki;
@@ -13,7 +14,7 @@ namespace TouMegaChujoweExtension.Modifiers.Game;
 
 public sealed class SpitefulModifier : UniversalGameModifier, IWikiDiscoverable
 {
-    public override string LocaleKey => "Spiteful";
+    public static string LocaleKey => "Spiteful";
     public override string ModifierName => TouLocale.Get($"ExtensionModifier{LocaleKey}");
     public override string IntroInfo => TouLocale.GetParsed($"ExtensionModifier{LocaleKey}IntroBlurb");
     public override LoadableAsset<Sprite>? ModifierIcon => TouExtensionModifierIcons.SpitefulModifierIcon;

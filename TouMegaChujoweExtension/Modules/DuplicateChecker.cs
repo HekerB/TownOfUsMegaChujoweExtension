@@ -63,7 +63,10 @@ public static class DuplicateChecker
                         matchingFiles.Add(fullF);
                     }
                 }
-                catch { }
+                catch (Exception ex)
+                {
+                    Logger<TouMegaChujoweExtensionPlugin>.Debug(ex.Message);
+                }
             }
 
             bool duplicateDetected = false;

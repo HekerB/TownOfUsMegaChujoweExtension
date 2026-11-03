@@ -8,6 +8,7 @@ using Reactor.Networking.Rpc;
 using Reactor.Utilities;
 using System.Collections;
 using TownOfUs.Interfaces;
+using TownOfUs.Modifiers;
 using TownOfUs.Modifiers.Game;
 using TownOfUs.Modules.Localization;
 using TownOfUs.Modules.Wiki;
@@ -20,7 +21,7 @@ namespace TouMegaChujoweExtension.Modifiers.Neutral;
 public sealed class DeathNoteModifier : TouGameModifier, IWikiDiscoverable, IButtonModifier, IColoredModifier, IGuessable
 {
     public Color ModifierColor => TouExtensionColors.DeathNote;
-    public override string LocaleKey => "DeathNote";
+    public static string LocaleKey => "DeathNote";
     public override string ModifierName => TouLocale.Get($"ExtensionModifier{LocaleKey}");
     public override string IntroInfo => TouLocale.GetParsed($"ExtensionModifier{LocaleKey}IntroBlurb");
     public override LoadableAsset<Sprite>? ModifierIcon => TouExtensionModifierIcons.DeathNoteModifierIcon;
@@ -51,17 +52,12 @@ public sealed class DeathNoteModifier : TouGameModifier, IWikiDiscoverable, IBut
     private float _killTimer;
     private bool _timerActive;
     private GameObject? _notePickup;
-    private bool _soundPlayed;
 
     public bool IsUsed => _used;
     public PlayerControl? CursedTarget => _cursedTarget;
     public float KillTimer => _killTimer;
     public bool TimerActive => _timerActive;
-    public bool SoundPlayed
-    {
-        get => _soundPlayed;
-        set => _soundPlayed = value;
-    }
+    public bool SoundPlayed { get; set; }
 
     public override string GetDescription()
     {
@@ -116,7 +112,7 @@ public sealed class DeathNoteModifier : TouGameModifier, IWikiDiscoverable, IBut
         _cursedTarget = null;
         _killTimer = 0f;
         _timerActive = false;
-        _soundPlayed = false;
+        SoundPlayed = false;
         _notePickup = null;
 
         if (Player != null && Player.AmOwner)
@@ -237,7 +233,7 @@ public sealed class DeathNoteModifier : TouGameModifier, IWikiDiscoverable, IBut
         _cursedTarget = target;
         _killTimer = (int)OptionGroupSingleton<DeathNoteModifierOptions>.Instance.DeathNoteTimer.Value;
         _timerActive = true;
-        _soundPlayed = false;
+        SoundPlayed = false;
 
         _used = true;
 

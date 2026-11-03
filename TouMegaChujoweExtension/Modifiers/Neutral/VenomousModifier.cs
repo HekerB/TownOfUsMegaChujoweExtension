@@ -1,6 +1,7 @@
 using MiraAPI.GameOptions;
 using MiraAPI.Utilities.Assets;
 using TownOfUs.Interfaces;
+using TownOfUs.Modifiers;
 using TownOfUs.Modifiers.Game;
 using TownOfUs.Modules.Localization;
 using TownOfUs.Modules.Wiki;
@@ -13,7 +14,7 @@ namespace TouMegaChujoweExtension.Modifiers.Neutral;
 public sealed class VenomousModifier : UniversalGameModifier, IWikiDiscoverable, IColoredModifier, IGuessable
 {
     public Color ModifierColor => TouExtensionColors.Venomous;
-    public override string LocaleKey => "Venomous";
+    public static string LocaleKey => "Venomous";
     public override string ModifierName => TouLocale.Get($"ExtensionModifier{LocaleKey}");
     public override string IntroInfo => TouLocale.GetParsed($"ExtensionModifier{LocaleKey}IntroBlurb");
     public override LoadableAsset<Sprite>? ModifierIcon => TouExtensionModifierIcons.VenomousModifierIcon;

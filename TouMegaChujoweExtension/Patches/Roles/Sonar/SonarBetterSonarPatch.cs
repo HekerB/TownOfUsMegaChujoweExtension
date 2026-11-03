@@ -16,7 +16,7 @@ namespace TouMegaChujoweExtension.Patches.Roles.Sonar;
 [HarmonyPatch]
 public static class SonarBetterSonarPatch
 {
-    public static readonly Dictionary<byte, GameObject> TrackerIcons = new();
+    public static Dictionary<byte, GameObject> TrackerIcons { get; } = new();
     private static readonly Dictionary<byte, Queue<(float time, Vector3 pos)>> PositionHistory = new();
     private static readonly List<SonarTracker> LocalTrackers = [];
     private static readonly HashSet<byte> TrackedIds = [];
@@ -30,92 +30,12 @@ public static class SonarBetterSonarPatch
 
     public static bool GetTrackerResetEveryRound()
     {
-        try
-        {
-            var assemblies = System.AppDomain.CurrentDomain.GetAssemblies();
-            foreach (var assembly in assemblies)
-            {
-                var type = assembly.GetType("MiraAPI.Options.Roles.Crewmate.SonarOptions") ??
-                           assembly.GetType("TownOfUs.Options.Roles.Crewmate.SonarOptions") ??
-                           assembly.GetType("TownOfUs.Options.Roles.Crewmate.TrackerOptions") ??
-                           assembly.GetType("TownOfUs.Options.TrackerOptions");
-
-                if (type != null)
-                {
-                    var singletonType = typeof(OptionGroupSingleton<>).MakeGenericType(type);
-                    var instanceProp = singletonType.GetProperty("Instance", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
-                    var instance = instanceProp?.GetValue(null);
-                    if (instance != null)
-                    {
-                        var props = type.GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
-                        foreach (var prop in props.Where(p => p.Name.Contains("Reset", System.StringComparison.OrdinalIgnoreCase)))
-                        {
-                            var val = prop.GetValue(instance);
-                            if (val is bool b) return b;
-
-                            var valueProp = prop.PropertyType.GetProperty("Value");
-                            if (valueProp != null)
-                            {
-                                var optVal = valueProp.GetValue(val);
-                                if (optVal is bool b2) return b2;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        catch
-        {
-            // Fallback
-        }
-        return false;
+        return OptionGroupSingleton<TownOfUs.Options.Roles.Crewmate.SonarOptions>.Instance.ResetOnNewRound;
     }
 
     public static float GetTrackerDelay()
     {
-        try
-        {
-            var assemblies = System.AppDomain.CurrentDomain.GetAssemblies();
-            foreach (var assembly in assemblies)
-            {
-                var type = assembly.GetType("MiraAPI.Options.Roles.Crewmate.SonarOptions") ??
-                           assembly.GetType("TownOfUs.Options.Roles.Crewmate.SonarOptions") ??
-                           assembly.GetType("TownOfUs.Options.Roles.Crewmate.TrackerOptions") ??
-                           assembly.GetType("TownOfUs.Options.TrackerOptions");
-                
-                if (type != null)
-                {
-                    var singletonType = typeof(OptionGroupSingleton<>).MakeGenericType(type);
-                    var instanceProp = singletonType.GetProperty("Instance", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
-                    var instance = instanceProp?.GetValue(null);
-                    if (instance != null)
-                    {
-                        var props = type.GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
-                        foreach (var prop in props.Where(p => p.Name.Contains("Delay", System.StringComparison.OrdinalIgnoreCase) ||
-                                                             p.Name.Contains("Interval", System.StringComparison.OrdinalIgnoreCase)))
-                        {
-                            var val = prop.GetValue(instance);
-                            if (val is float f) return f;
-                            if (val is int i) return i;
-                            if (val is double d) return (float)d;
-                            
-                            var valueProp = prop.PropertyType.GetProperty("Value");
-                            if (valueProp != null)
-                            {
-                                var optVal = valueProp.GetValue(val);
-                                if (optVal is float f2) return f2;
-                                if (optVal is int i2) return i2;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        catch
-        {
-            // Fallback
-        }
-        return 0f;
+        return OptionGroupSingleton<TownOfUs.Options.Roles.Crewmate.SonarOptions>.Instance.UpdateInterval;
     }
 
     [HarmonyPatch(typeof(SonarArrowTargetModifier), nameof(SonarArrowTargetModifier.OnActivate))]
@@ -222,14 +142,10 @@ public static class SonarBetterSonarPatch
             }
         }
 
-        // Remove icons for players who are no longer tracked
         IdsToRemove.Clear();
-        foreach (var id in TrackerIcons.Keys)
+        foreach (var id in TrackerIcons.Keys.Where(id => !TrackedIds.Contains(id)))
         {
-            if (!TrackedIds.Contains(id))
-            {
-                IdsToRemove.Add(id);
-            }
+            IdsToRemove.Add(id);
         }
 
         foreach (var id in IdsToRemove)
@@ -291,12 +207,9 @@ public static class SonarBetterSonarPatch
 
     public static void ClearIcons()
     {
-        foreach (var icon in TrackerIcons.Values)
+        foreach (var icon in TrackerIcons.Values.Where(icon => icon != null))
         {
-            if (icon != null)
-            {
-                Object.Destroy(icon);
-            }
+            Object.Destroy(icon);
         }
         TrackerIcons.Clear();
         PositionHistory.Clear();

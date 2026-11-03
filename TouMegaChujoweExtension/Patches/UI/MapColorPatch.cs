@@ -86,7 +86,7 @@ public static class MapColorPatch
 
     private static void ApplyPlayerColor(MapBehaviour map, PlayerControl player)
     {
-        var colorId = player.cosmetics != null ? (int)player.cosmetics.ColorId : -1;
+        var colorId = player.cosmetics != null ? player.cosmetics.ColorId : -1;
         if (colorId < 0 || colorId >= Palette.PlayerColors.Length)
         {
             return;

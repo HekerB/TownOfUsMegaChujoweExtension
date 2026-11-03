@@ -167,15 +167,7 @@ public sealed class JokerDummy
         {
             cloneNameText.text = appearance.PlayerName;
             
-            UnityEngine.Color nameColor = UnityEngine.Color.white;
-            if (appearance.NameColor.HasValue)
-            {
-                nameColor = appearance.NameColor.Value;
-            }
-            else
-            {
-                nameColor = targetNameText.color;
-            }
+            UnityEngine.Color nameColor = appearance.NameColor ?? targetNameText.color;
 
             if (nameColor.a <= 0f)
             {

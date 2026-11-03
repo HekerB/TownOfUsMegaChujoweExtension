@@ -1,6 +1,7 @@
 using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
 using MiraAPI.Utilities.Assets;
+using TownOfUs.Modifiers;
 using TownOfUs.Modifiers.Game;
 using TownOfUs.Modules.Localization;
 using TownOfUs.Modules.Wiki;
@@ -11,7 +12,7 @@ namespace TouMegaChujoweExtension.Modifiers.Impostor;
 
 public sealed class LuckyModifier : TouGameModifier, IWikiDiscoverable
 {
-    public override string LocaleKey => "Lucky";
+    public static string LocaleKey => "Lucky";
     public override string ModifierName => TouLocale.Get($"ExtensionModifier{LocaleKey}");
     public override string IntroInfo => TouLocale.GetParsed($"ExtensionModifier{LocaleKey}IntroBlurb");
     public override LoadableAsset<Sprite>? ModifierIcon => TouExtensionModifierIcons.LuckyModifierIcon;

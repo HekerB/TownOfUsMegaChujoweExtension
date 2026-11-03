@@ -2,21 +2,14 @@ using MiraAPI.Modifiers;
 using MiraAPI.Modifiers.Types;
 using MiraAPI.Utilities.Assets;
 using TouMegaChujoweExtension.Modules;
+using TownOfUs.Modifiers.Impostor.Herbalist;
 using TownOfUs.Modules.Localization;
-using TownOfUs.Utilities.Appearances;
 using UnityEngine;
 
 namespace TouMegaChujoweExtension.Modifiers.Impostor;
 
-public sealed class InverterDisorientedModifier : TimedModifier, IVisualAppearance
+public sealed class InverterDisorientedModifier(float duration) : TimedModifier
 {
-    private readonly float duration;
-
-    public InverterDisorientedModifier(float duration)
-    {
-        this.duration = duration;
-    }
-
     public override string ModifierName => TouLocale.Get("ExtensionModifierDisoriented", "Disoriented");
     public override bool HideOnUi => true;
     public override LoadableAsset<Sprite>? ModifierIcon => null;
@@ -25,8 +18,7 @@ public sealed class InverterDisorientedModifier : TimedModifier, IVisualAppearan
 
     public override void OnActivate()
     {
-        Player.RawSetAppearance(this);
-        if (Player.AmOwner)
+        if (Player != null && Player.AmOwner)
         {
             InverterCameraBehaviour.Apply();
         }
@@ -34,25 +26,51 @@ public sealed class InverterDisorientedModifier : TimedModifier, IVisualAppearan
 
     public override void OnDeactivate()
     {
-        Player?.ResetAppearance(fullReset: true);
         if (Player != null && Player.AmOwner)
         {
             InverterCameraBehaviour.ResetCamera();
         }
     }
 
-    public override void OnMeetingStart()
+    public override void OnDeath(DeathReason reason)
     {
-        if (Player.AmOwner)
+        if (Player != null && Player.AmOwner)
         {
-            InverterCameraBehaviour.ResetCamera();
+            InverterCameraBehaviour.ResetCameraImmediate();
         }
 
-        Player.RemoveModifier(this);
+        CleanupSubModifiers();
+        ModifierComponent?.RemoveModifier(this);
     }
 
-    public VisualAppearance GetVisualAppearance()
+    public override void OnMeetingStart()
     {
-        return Player.GetDefaultAppearance();
+        if (Player != null && Player.AmOwner)
+        {
+            InverterCameraBehaviour.ResetCameraImmediate();
+        }
+
+        CleanupSubModifiers();
+        ModifierComponent?.RemoveModifier(this);
+    }
+
+    private void CleanupSubModifiers()
+    {
+        if (Player == null)
+        {
+            return;
+        }
+
+        foreach (var mod in Player.GetModifiers<InjectedInvertedControlsModifier>()
+                     .Where(m => m.InjectionId == Guid.Empty)
+                     .ToList())
+        {
+            ModifierComponent?.RemoveModifier(mod);
+        }
+
+        foreach (var mod in Player.GetModifiers<HerbalistConfusedModifier>().ToList())
+        {
+            ModifierComponent?.RemoveModifier(mod);
+        }
     }
 }

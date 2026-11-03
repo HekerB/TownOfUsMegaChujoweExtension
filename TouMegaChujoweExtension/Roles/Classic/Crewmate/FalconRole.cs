@@ -19,7 +19,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 public sealed class FalconRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Insight;
-    public string LocaleKey => "Falcon";
+    public static string LocaleKey => "Falcon";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -56,9 +56,6 @@ public sealed class FalconRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
         IntroSound = TouAudio.QuestionSound,
         OptionsScreenshot = TouBanners.CrewmateRoleBanner,
     };
-
-    public bool IsGuessable => true;
-    public RoleBehaviour AppearAs => this;
 
     public override void Initialize(PlayerControl player)
     {

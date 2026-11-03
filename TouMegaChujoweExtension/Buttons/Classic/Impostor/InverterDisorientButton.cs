@@ -102,7 +102,7 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
         }
     }
 
-    private void CloseMenu()
+    public void CloseMenu()
     {
         if (_activeMenu != null)
         {
@@ -110,15 +110,20 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
             {
                 _activeMenu.ForceClose();
             }
-            catch { /* ignore */ }
+            catch (Exception ex)
+            {
+                Debug(ex.Message);
+            }
+
             _activeMenu = null;
         }
+
         isMenuOpen = false;
     }
 
     protected override void OnClick()
     {
-        if (Minigame.Instance)
+        if (Minigame.Instance || MeetingHud.Instance || ExileController.Instance)
         {
             return;
         }
@@ -129,6 +134,7 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
         playerMenu.Begin(
             player => player != null
                 && !player.HasDied()
+                && PlayerControl.LocalPlayer != null
                 && player.PlayerId != PlayerControl.LocalPlayer.PlayerId
                 && !player.IsImpostorAligned()
                 && (OptionGroupSingleton<InverterOptions>.Instance.DisorientSamePersonTwice || Role.LastDisorientedPlayerId != player.PlayerId),
@@ -137,7 +143,12 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
                 _activeMenu = null;
                 isMenuOpen = false;
                 playerMenu.ForceClose();
-                if (player == null)
+                if (player == null ||
+                    MeetingHud.Instance != null ||
+                    ExileController.Instance != null ||
+                    PlayerControl.LocalPlayer == null ||
+                    PlayerControl.LocalPlayer.HasDied() ||
+                    player.HasDied())
                 {
                     Timer = 0.01f;
                     return;
@@ -157,6 +168,19 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
     protected override void FixedUpdate(PlayerControl playerControl)
     {
         var shouldShow = Role != null && !playerControl.HasDied() && !MeetingHud.Instance;
+        if (!shouldShow)
+        {
+            if (isMenuOpen || _activeMenu != null)
+            {
+                CloseMenu();
+            }
+
+            if (EffectActive)
+            {
+                ResetDisorientButtonState();
+            }
+        }
+
         if (Button != null && Button.gameObject.activeSelf != shouldShow)
         {
             Button.gameObject.SetActive(shouldShow);
@@ -169,7 +193,7 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
                 CloseMenu();
             }
 
-            if (Minigame.Instance is not CustomPlayerMenu)
+            if (Minigame.Instance is not CustomPhoneMenuComponent)
             {
                 isMenuOpen = false;
             }
@@ -188,7 +212,10 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
                     }
                 }
             }
-            catch { /* ignore */ }
+            catch (Exception ex)
+            {
+                Debug(ex.Message);
+            }
 
             var activeMod = GetActiveDisorientedModifier(out _);
             if (activeMod != null)
@@ -198,28 +225,25 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
                     EffectActive = true;
                     OverrideName(TouLocale.Get("ExtensionModifierDisoriented", "Disoriented"));
                 }
-                
-                // Keep the button technically enabled by setting Timer to -1f,
-                // matching the Injector design. This prevents desaturation / disabled label text.
+
                 Timer = -1f;
 
                 if (Button != null)
                 {
                     Button.SetEnabled();
                     Button.SetFillUp(activeMod.TimeRemaining, EffectDuration);
-                    
+
                     var time = activeMod.TimeRemaining;
-                    var format = time <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                    var format = time <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                         ? "0.0"
                         : "0";
                     Button.cooldownTimerText.text = time.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);
-                    
+
                     Button.cooldownTimerText.gameObject.SetActive(true);
                     Button.cooldownTimerText.color = Color.white;
 
                     if (_cooldownFillImage != null)
                     {
-                        // Semi-transparent red fill (alpha = 0.4) for beautiful active state
                         _cooldownFillImage.color = new Color(Palette.ImpostorRed.r, Palette.ImpostorRed.g, Palette.ImpostorRed.b, 0.4f);
                     }
                     if (Button.graphic != null)
@@ -243,26 +267,15 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
             {
                 if (EffectActive)
                 {
-                    EffectActive = false;
-                    OverrideName(TouLocale.Get("ExtensionRoleInverterDisorient", "Disorient"));
-                    Timer = Cooldown;
-                    if (Button != null)
-                    {
-                        Button.SetCooldownFormat(Timer, Cooldown, CooldownTimerFormatString);
-                        if (_cooldownFillImage != null && _originalCooldownColor.HasValue)
-                        {
-                            _cooldownFillImage.color = _originalCooldownColor.Value;
-                        }
-                    }
+                    ResetDisorientButtonState();
                 }
 
                 if (Timer > 0f && Button != null)
                 {
-                    Button.SetEnabled(); // Keep button fully colored (saturated) during cooldown!
-                    
+                    Button.SetEnabled();
+
                     if (_cooldownFillImage != null)
                     {
-                        // Semi-transparent red fill (alpha = 0.4) for beautiful cooldown state as well!
                         _cooldownFillImage.color = new Color(Palette.ImpostorRed.r, Palette.ImpostorRed.g, Palette.ImpostorRed.b, 0.4f);
                     }
                     if (Button.graphic != null)
@@ -279,6 +292,32 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
 
             base.FixedUpdate(playerControl);
         }
+    }
+
+    private void ResetDisorientButtonState()
+    {
+        EffectActive = false;
+        OverrideName(TouLocale.Get("ExtensionRoleInverterDisorient", "Disorient"));
+        Timer = Cooldown;
+        if (Button != null)
+        {
+            Button.SetCooldownFormat(Timer, Cooldown, CooldownTimerFormatString);
+            if (_cooldownFillImage != null && _originalCooldownColor.HasValue)
+            {
+                _cooldownFillImage.color = _originalCooldownColor.Value;
+            }
+        }
+    }
+
+    public override void ResetCooldownAndOrEffect()
+    {
+        CloseMenu();
+        if (EffectActive)
+        {
+            ResetDisorientButtonState();
+        }
+
+        base.ResetCooldownAndOrEffect();
     }
 
     private InverterDisorientedModifier? GetActiveDisorientedModifier(out PlayerControl? victim)

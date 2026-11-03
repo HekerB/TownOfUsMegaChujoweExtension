@@ -152,7 +152,7 @@ public sealed class PoisonerPoisonButton : TownOfUsRoleButton<PoisonerRole>, IDi
                 {
                     Button.SetEnabled();
                     Button.SetFillUp(_poisonTimer, _poisonDuration);
-                    var format = _poisonTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                    var format = _poisonTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                         ? "0.0"
                         : "0";
                     Button.cooldownTimerText.text = _poisonTimer.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);
@@ -243,8 +243,6 @@ public sealed class PoisonerPoisonButton : TownOfUsRoleButton<PoisonerRole>, IDi
         if (instance != null)
             instance.Timer = instance.Cooldown;
     }
-
-    public override void OnEffectEnd() { }
 }
 
 

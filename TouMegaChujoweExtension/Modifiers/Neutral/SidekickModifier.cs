@@ -1,6 +1,7 @@
 using MiraAPI.Modifiers;
 using MiraAPI.Modifiers.Types;
 using TownOfUs.Modifiers.Game.Alliance;
+using TownOfUs.Modifiers;
 using TownOfUs.Modifiers.Game;
 using UnityEngine;
 using MiraAPI.Utilities.Assets;
@@ -45,7 +46,7 @@ public sealed class SidekickModifier : AllianceGameModifier, IWikiDiscoverable
         JackalId = jackalId;
     }
 
-    public override string LocaleKey => "Sidekick";
+    public static string LocaleKey => "Sidekick";
     public override string GetDescription() => TouLocale.GetParsed("SidekickTabDescription");
 
     public static string ShortName => TouLocale.Get("ExtensionModifierSidekickShortName");

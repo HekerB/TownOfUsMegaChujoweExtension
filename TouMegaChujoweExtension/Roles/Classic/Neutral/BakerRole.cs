@@ -36,7 +36,7 @@ public sealed class BakerRole(IntPtr cppPtr)
     public static bool FamineAnnounced { get; set; }
 
     public DoomableType DoomHintType => DoomableType.Fearmonger;
-    public string LocaleKey => "Baker";
+    public static string LocaleKey => "Baker";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Baker");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -101,13 +101,13 @@ public sealed class BakerRole(IntPtr cppPtr)
             .Count(x => x != null && !x.HasDied() && x.HasModifier<BakerBreadModifier>());
         var breadNeeded = GetEffectiveBreadNeeded(Player);
 
-        stringB.AppendLine($"Bread Recipients: {breadGivenCount} / {breadNeeded}");
+        stringB.AppendLine(TownOfUsPlugin.Culture, $"Bread Recipients: {breadGivenCount} / {breadNeeded}");
         return stringB;
     }
 
     public void OffsetButtons()
     {
-        var canVent = OptionGroupSingleton<BakerOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = OptionGroupSingleton<BakerOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var giveButton = MiraAPI.Hud.CustomButtonSingleton<BakerGiveButton>.Instance;
         if (giveButton != null)
         {
@@ -160,7 +160,7 @@ public sealed class BakerRole(IntPtr cppPtr)
             return;
         }
 
-        if (baker.Data.Role is not BakerRole bakerRole)
+        if (baker.Data.Role is not BakerRole)
         {
             return;
         }
@@ -209,7 +209,7 @@ public sealed class BakerRole(IntPtr cppPtr)
 
         PendingFamineAnnouncement = false;
         FamineAnnounced = true;
-        var msg = TouLocale.GetParsed("ExtensionRoleBakerFamineAnnouncement", "A terrible famine has consumed the Crew.\\%nl\\%\\%color=#023020FF\\%Famine\\%/color\\%, Horseman of the Apocalypse, has emerged!");
+        var msg = TouLocale.GetParsed("ExtensionRoleBakerFamineAnnouncement", "A terrible famine has consumed the Crew.\n<color=#023020FF>Famine</color>, Horseman of the Apocalypse, has emerged!");
         var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TouExtensionColors.Baker)}>{TouLocale.Get("ExtensionRoleBakerFamineAnnouncementTitle", "Famine Warning")}</color>";
         TouMegaChujoweExtension.Modules.RoleAlertUtils.ShowRoleAlert(
             $"<b>{msg.Replace("\n", " ")}</b>",

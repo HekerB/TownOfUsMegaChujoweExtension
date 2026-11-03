@@ -22,15 +22,10 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Crewmate;
 
 public sealed class StakeButton : TownOfUsRoleButton<VampireHunterRole>, IDiseaseableButton, IKillButton
 {
-    static StakeButton()
-    {
-        
-    }
-
     private PlayerControl? _target;
     private PlayerControl? _lastOutlined;
     private static bool _firstRound = true;
-    public static List<byte> HunterKilledVictims = new();
+    public static List<byte> HunterKilledVictims { get; } = new();
 
     public override string Name => TouLocale.Get("ExtensionRoleVampireHunterStake", "Stake");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;

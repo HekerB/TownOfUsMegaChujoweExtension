@@ -50,8 +50,8 @@ public sealed class CharlatanDeceiveButton : TownOfUsRoleButton<CharlatanRole, D
         }
     }
 
-    private static DeadBody[]? _allBodiesCache;
-    private static float _lastCacheTime;
+    private DeadBody[]? _allBodiesCache;
+    private float _lastCacheTime;
 
     public override DeadBody? GetTarget()
     {

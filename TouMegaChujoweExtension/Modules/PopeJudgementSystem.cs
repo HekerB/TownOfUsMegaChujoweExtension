@@ -79,13 +79,13 @@ public sealed class PopeJudgementSystem(nint cppPtr) : Il2CppSystem.Object(cppPt
                                          .Where(x => !x.HasDied() && x.PlayerId != pope.PlayerId))
                             {
                                 player.Die(DeathReason.Kill, false);
-                                DeathHandlerModifier.UpdateDeathHandlerImmediate(player,
+                                TownOfUs.Modules.GameHistory.UpdatePlayerDeathData(player,
                                     TouLocale.Get("ExtensionDiedToPopeJudgement", "Sanctified"),
-                                    DeathEventHandlers.CurrentRound,
-                                    DeathHandlerOverride.SetTrue,
-                                    TouLocale.GetParsed("ExtensionDiedByStringBasic", "Killed by <player>")
+                                    roundOfDeath: TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                                    diedThisRound: TownOfUs.Modules.DeathHandlerOverride.SetTrue,
+                                    killedBy: TouLocale.GetParsed("ExtensionDiedByStringBasic", "Killed by <player>")
                                         .Replace("<player>", pope.Data.PlayerName),
-                                    lockInfo: DeathHandlerOverride.SetTrue);
+                                    lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue);
                             }
                         }
                     }

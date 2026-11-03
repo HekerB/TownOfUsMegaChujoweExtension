@@ -30,6 +30,32 @@ public static class MirageDecoyTownOfUsTargetButtonPatches
             SpendCooldownAndUses(__instance);
             return false;
         }
+
+        private static bool TryTriggerFromLocalPlayer(float maxDistance)
+        {
+            return MirageDecoySystem.TryTriggerFromLocalPlayer(maxDistance);
+        }
+
+        private static void SpendCooldownAndUses(object instance)
+        {
+            try
+            {
+                if (instance is CustomActionButton btn)
+                {
+                    if (btn.LimitedUses)
+                    {
+                        btn.DecreaseUses(1);
+                    }
+
+                    btn.EffectActive = false;
+                    btn.Timer = btn.Cooldown;
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug(ex.Message);
+            }
+        }
     }
 
     [HarmonyPatch(typeof(TownOfUsTargetButton<PlayerControl>), nameof(TownOfUsTargetButton<PlayerControl>.FixedUpdateHandler))]
@@ -104,9 +130,9 @@ public static class MirageDecoyTownOfUsTargetButtonPatches
                     tmp.color = Palette.EnabledColor;
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                // ignore
+                Debug(ex.Message);
             }
         }
 
@@ -126,41 +152,12 @@ public static class MirageDecoyTownOfUsTargetButtonPatches
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                // ignore
+                Debug(ex.Message);
             }
 
             return Palette.EnabledColor;
-        }
-    }
-
-
-
-
-    private static bool TryTriggerFromLocalPlayer(float maxDistance)
-    {
-        return MirageDecoySystem.TryTriggerFromLocalPlayer(maxDistance);
-    }
-
-    private static void SpendCooldownAndUses(object instance)
-    {
-        try
-        {
-            if (instance is CustomActionButton btn)
-            {
-                if (btn.LimitedUses)
-                {
-                    btn.DecreaseUses(1);
-                }
-
-                btn.EffectActive = false;
-                btn.Timer = btn.Cooldown;
-            }
-        }
-        catch
-        {
-            // ignore
         }
     }
 
@@ -186,9 +183,9 @@ public static class MirageDecoyTownOfUsTargetButtonPatches
                 }
             }
         }
-        catch
+        catch (Exception ex)
         {
-            // ignore
+            Debug(ex.Message);
         }
 
         return 1.5f;

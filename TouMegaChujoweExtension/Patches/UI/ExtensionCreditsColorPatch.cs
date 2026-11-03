@@ -14,7 +14,8 @@ public static class ExtensionCreditsColorPatch
         TouMegaChujoweExtensionPlugin.CensoredDisplayName + " " + TouMegaChujoweExtensionPlugin.Version
     ];
 
-    private static void Postfix(ref string? __result)
+    [HarmonyPostfix]
+    public static void Postfix(ref string? __result)
     {
         if (string.IsNullOrEmpty(__result))
             return;

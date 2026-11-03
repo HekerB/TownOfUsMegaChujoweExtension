@@ -240,8 +240,8 @@ public static class DraftSystem
 
         if (generalOptions != null && generalOptions.PreventVampiresWithJackal)
         {
-            var jackalId = (ushort)RoleId.Get<TouMegaChujoweExtension.Roles.Classic.Neutral.JackalRole>();
-            var vampireId = (ushort)RoleId.Get<TownOfUs.Roles.Neutral.VampireRole>();
+            var jackalId = RoleId.Get<TouMegaChujoweExtension.Roles.Classic.Neutral.JackalRole>();
+            var vampireId = RoleId.Get<TownOfUs.Roles.Neutral.VampireRole>();
 
             var jackalPicked = AlreadyPicked.Contains(jackalId);
             var vampirePicked = AlreadyPicked.Contains(vampireId);
@@ -256,7 +256,7 @@ public static class DraftSystem
             }
         }
 
-        var allAlignments = (RoleAlignment[])Enum.GetValues(typeof(RoleAlignment));
+        var allAlignments = Enum.GetValues<RoleAlignment>();
 
         foreach (var alignment in allAlignments)
         {
@@ -281,13 +281,6 @@ public static class DraftSystem
 
                 var isJackalRole = role.Role == (RoleTypes)RoleId.Get<TouMegaChujoweExtension.Roles.Classic.Neutral.JackalRole>();
                 var isVampireRole = role.Role == (RoleTypes)RoleId.Get<TownOfUs.Roles.Neutral.VampireRole>();
-
-                /*
-                if (AgentUtils.AgentCanSpawn() && IsAgentConflictRole(role.Role))
-                {
-                    continue;
-                }
-                */
 
                 if (preventVampires && isVampireRole)
                 {
@@ -325,7 +318,7 @@ public static class DraftSystem
         }
 
         var roles = cached.Where(r =>
-            (!AlreadyPicked.Contains((ushort)r.Role) && !ConflictsWithPickedAgent(r.Role)) ||
+            !AlreadyPicked.Contains((ushort)r.Role) ||
             r.Role == RoleTypes.Crewmate ||
             r.Role == RoleTypes.Impostor).ToList();
 
@@ -371,24 +364,6 @@ public static class DraftSystem
 
             PreviousGameRoleIds.Add(roleId);
         }
-    }
-
-    private static bool IsAgentConflictRole(RoleTypes roleType)
-    {
-        return roleType == (RoleTypes)RoleId.Get<TownOfUs.Roles.Impostor.TraitorRole>();
-    }
-
-    private static bool ConflictsWithPickedAgent(RoleTypes roleType)
-    {
-        /*
-        if (!AlreadyPicked.Contains((ushort)RoleId.Get<AgentRole>()))
-        {
-            return false;
-        }
-
-        return IsAgentConflictRole(roleType);
-        */
-        return false;
     }
 
     private static List<RoleBehaviour> GetRolesForAlignments(List<RoleAlignment> alignments)
@@ -484,7 +459,7 @@ public static class DraftSystem
             .ToList();
     }
 
-    private static IEnumerable<T> WeightedShuffle<T>(IEnumerable<T> items, Func<T, float> weightSelector)
+    private static List<T> WeightedShuffle<T>(IEnumerable<T> items, Func<T, float> weightSelector)
     {
         var pool = items
             .Select(item => (Item: item, Weight: weightSelector(item)))
@@ -598,17 +573,7 @@ public static class DraftSystem
 
     private static int GetCurrentOtherNeutralCount()
     {
-        var count = 0;
-
-        foreach (var roleId in DraftPicks.Values)
-        {
-            if (IsOtherNeutral((RoleTypes)roleId))
-            {
-                count++;
-            }
-        }
-
-        return count;
+        return DraftPicks.Values.Count(roleId => IsOtherNeutral((RoleTypes)roleId));
     }
 
     private static bool IsOtherNeutral(RoleTypes roleId)
@@ -743,8 +708,10 @@ public static class DraftSystem
         var myId = PlayerControl.LocalPlayer?.PlayerId ?? 255;
         var pickerId = CurrentPicker ?? myId;
 
-        var faction = DraftFaction.CrewOther;
-        PlayerFactions.TryGetValue(pickerId, out faction);
+        if (!PlayerFactions.TryGetValue(pickerId, out var faction))
+        {
+            faction = DraftFaction.CrewOther;
+        }
 
         var enabledAlignments = GetAlignmentsForFaction(faction);
 
@@ -1311,7 +1278,6 @@ public static class DraftSystem
             RoleListSlotOrder.Add(-1);
         }
 
-        // Assign slots to players in OriginalPickOrder based on their faction
         var listToUse = OriginalPickOrder.Count > 0 ? OriginalPickOrder : PickOrder;
 
         for (var i = 0; i < slotCount; i++)
@@ -1322,17 +1288,19 @@ public static class DraftSystem
             }
 
             var playerId = listToUse[i];
-            var faction = DraftFaction.CrewOther;
-            PlayerFactions.TryGetValue(playerId, out faction);
+            if (!PlayerFactions.TryGetValue(playerId, out var faction))
+            {
+                faction = DraftFaction.CrewOther;
+            }
 
             int assignedSlot = -1;
 
-            if (faction == DraftFaction.Impostor && impSlots.Count > 0)
+            if ((faction == DraftFaction.Impostor || (faction != DraftFaction.NeutralKilling && crewSlots.Count == 0)) && impSlots.Count > 0)
             {
                 assignedSlot = impSlots[0];
                 impSlots.RemoveAt(0);
             }
-            else if (faction == DraftFaction.NeutralKilling && nkSlots.Count > 0)
+            else if ((faction == DraftFaction.NeutralKilling || crewSlots.Count == 0) && nkSlots.Count > 0)
             {
                 assignedSlot = nkSlots[0];
                 nkSlots.RemoveAt(0);
@@ -1342,25 +1310,10 @@ public static class DraftSystem
                 assignedSlot = crewSlots[0];
                 crewSlots.RemoveAt(0);
             }
-            else
-            {
-                // Fallback to any remaining slot
-                if (impSlots.Count > 0)
-                {
-                    assignedSlot = impSlots[0];
-                    impSlots.RemoveAt(0);
-                }
-                else if (nkSlots.Count > 0)
-                {
-                    assignedSlot = nkSlots[0];
-                    nkSlots.RemoveAt(0);
-                }
-            }
 
             RoleListSlotOrder[i] = assignedSlot;
         }
 
-        // Fill any remaining unassigned slots
         var allRemaining = new List<int>();
         allRemaining.AddRange(impSlots);
         allRemaining.AddRange(nkSlots);

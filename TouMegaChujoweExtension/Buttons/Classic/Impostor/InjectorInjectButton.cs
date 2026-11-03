@@ -206,7 +206,7 @@ public sealed class InjectorInjectButton : TownOfUsKillRoleButton<InjectorRole, 
                 {
                     Button.SetEnabled();
                     Button.SetFillUp(_injectTimer, _injectDuration);
-                    var format = _injectTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                    var format = _injectTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                         ? "0.0"
                         : "0";
                     Button.cooldownTimerText.text = _injectTimer.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);

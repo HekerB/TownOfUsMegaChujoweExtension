@@ -17,7 +17,6 @@ public sealed class CluelessModifierOptions : AbstractOptionGroup<CluelessModifi
 {
     public override string GroupName => "Clueless";
     public override Color GroupColor => new Color32(20, 45, 120, 255);
-    public override bool ShowInModifiersMenu => true;
     public override uint GroupPriority => 50;
 
     private static readonly string[] CluelessCensorTypeValues =

@@ -80,6 +80,11 @@ public sealed class PopeJudgementButton : TownOfUsRoleButton<PopeRole>
 
         PopeRole.RpcTriggerJudgement(PlayerControl.LocalPlayer);
 
+        MarkTriggered();
+    }
+
+    private static void MarkTriggered()
+    {
         _triggered = true;
     }
 

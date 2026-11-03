@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using HarmonyLib;
 using TownOfUs.Buttons;
+using TownOfUs.Utilities;
 using UnityEngine;
 
 namespace TouMegaChujoweExtension.Patches.Roles.Pelican;
@@ -13,9 +14,9 @@ public static class PelicanTargetBlockPatches
         try
         {
             var harmony = TouMegaChujoweExtensionPlugin.Harmony;
-            
-            // 1. Patch GetClosestLivingPlayer dynamically across all loaded assemblies
-            var getClosestMethod = FindMethod("GetClosestLivingPlayer");
+
+            var getClosestMethod = AccessTools.Method(typeof(TownOfUs.Utilities.Extensions), nameof(TownOfUs.Utilities.Extensions.GetClosestLivingPlayer)) ??
+                                   FindMethod("GetClosestLivingPlayer");
             if (getClosestMethod != null)
             {
                 var prefix = typeof(PelicanTargetBlockPatches).GetMethod(nameof(GetClosestLivingPlayerPrefix), BindingFlags.Static | BindingFlags.Public);
@@ -30,7 +31,6 @@ public static class PelicanTargetBlockPatches
                 Warning("Could not find method GetClosestLivingPlayer to patch!");
             }
 
-            // 2. Patch IsTargetValid dynamically on TownOfUsTargetButton<PlayerControl>
             var isTargetValidMethod = AccessTools.Method(typeof(TownOfUsTargetButton<PlayerControl>), nameof(TownOfUsTargetButton<PlayerControl>.IsTargetValid));
             if (isTargetValidMethod != null)
             {
@@ -70,7 +70,10 @@ public static class PelicanTargetBlockPatches
                     }
                 }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                Debug(ex.Message);
+            }
         }
         return null;
     }

@@ -253,8 +253,8 @@ public static class ExtensionUpdateBannerPatch
         if (localX < 0 || localY < 0 || localX >= localWidth || localY >= localHeight)
             return false;
 
-        var cx = localX < radius ? radius : localX >= localWidth - radius ? localWidth - radius - 1 : localX;
-        var cy = localY < radius ? radius : localY >= localHeight - radius ? localHeight - radius - 1 : localY;
+        var cx = Math.Clamp(localX, radius, localWidth - radius - 1);
+        var cy = Math.Clamp(localY, radius, localHeight - radius - 1);
         var dx = localX - cx;
         var dy = localY - cy;
         return dx * dx + dy * dy <= radius * radius;

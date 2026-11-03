@@ -57,9 +57,6 @@ public static class PoisonSystem
 
     public static bool IsRemoteKill { get; set; }
 
-    private static Vector3 _originalLightOffset;
-    private static bool _lightMoved;
-
     public static bool IsSeeking { get; set; }
     public static int StartSeekingFrame { get; set; } = -1;
 
@@ -150,55 +147,49 @@ public static class PoisonSystem
             }
         }
 
-        if (IsSeeking && localPlayer != null && !localPlayer.Data.IsDead)
+        if (IsSeeking && localPlayer != null && !localPlayer.Data.IsDead && UnityEngine.Time.frameCount > StartSeekingFrame && Input.GetMouseButtonDown(0) && Camera.main != null)
         {
-            if (UnityEngine.Time.frameCount > StartSeekingFrame && Input.GetMouseButtonDown(0))
+            var mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            PlayerControl? clickedTarget = null;
+            var minClickDist = 0.8f;
+            var vineBtn = CustomButtonSingleton<PoisonerVineButton>.Instance;
+
+            if (JokerCloneSystem.TryTriggerClosestClone(localPlayer, mouseWorldPos, minClickDist))
             {
-                if (Camera.main != null)
+                vineBtn?.EndSeeking(true);
+                return;
+            }
+
+            foreach (var pc in PlayerControl.AllPlayerControls)
+            {
+                if (pc == null || pc.Data.IsDead || pc.PlayerId == localPlayer.PlayerId) continue;
+                if (pc.IsImpostorAligned()) continue;
+                if (PelicanSystem.IsSwallowed(pc.PlayerId)) continue;
+
+                var distToClick = Vector2.Distance(mouseWorldPos, pc.transform.position);
+                if (distToClick < minClickDist)
                 {
-                    var mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-                    PlayerControl? clickedTarget = null;
-                    var minClickDist = 0.8f;
-                    var vineBtn = CustomButtonSingleton<PoisonerVineButton>.Instance;
+                    clickedTarget = pc;
+                    break;
+                }
+            }
 
-                    if (JokerCloneSystem.TryTriggerClosestClone(localPlayer, mouseWorldPos, minClickDist))
+            if (clickedTarget != null)
+            {
+                if (CheckAndTriggerShields(localPlayer, clickedTarget))
+                {
+                    if (vineBtn != null)
                     {
-                        vineBtn?.EndSeeking(true);
-                        return;
+                        vineBtn.EndSeeking(true);
                     }
-
-                    foreach (var pc in PlayerControl.AllPlayerControls)
+                }
+                else
+                {
+                    if (vineBtn != null)
                     {
-                        if (pc == null || pc.Data.IsDead || pc.PlayerId == localPlayer.PlayerId) continue;
-                        if (pc.IsImpostorAligned()) continue;
-                        if (PelicanSystem.IsSwallowed(pc.PlayerId)) continue;
-
-                        var distToClick = Vector2.Distance(mouseWorldPos, pc.transform.position);
-                        if (distToClick < minClickDist)
-                        {
-                            clickedTarget = pc;
-                            break;
-                        }
+                        vineBtn.EndSeeking(false);
                     }
-
-                    if (clickedTarget != null)
-                    {
-                        if (CheckAndTriggerShields(localPlayer, clickedTarget))
-                        {
-                            if (vineBtn != null)
-                            {
-                                vineBtn.EndSeeking(true);
-                            }
-                        }
-                        else
-                        {
-                            if (vineBtn != null)
-                            {
-                                vineBtn.EndSeeking(false);
-                            }
-                            PoisonerRole.RpcVineTarget(localPlayer, clickedTarget.PlayerId);
-                        }
-                    }
+                    PoisonerRole.RpcVineTarget(localPlayer, clickedTarget.PlayerId);
                 }
             }
         }
@@ -385,12 +376,9 @@ public static class PoisonSystem
         }
         else if (_shadowDisabledByUs)
         {
-            if (!PelicanSystem.IsSwallowed(localPlayer.PlayerId))
+            if (!PelicanSystem.IsSwallowed(localPlayer.PlayerId) && HudManager.Instance != null && HudManager.Instance.ShadowQuad != null && !HudManager.Instance.ShadowQuad.gameObject.activeSelf)
             {
-                if (HudManager.Instance != null && HudManager.Instance.ShadowQuad != null && !HudManager.Instance.ShadowQuad.gameObject.activeSelf)
-                {
-                    HudManager.Instance.ShadowQuad.gameObject.SetActive(true);
-                }
+                HudManager.Instance.ShadowQuad.gameObject.SetActive(true);
             }
             _shadowDisabledByUs = false;
         }
@@ -570,7 +558,7 @@ public static class PoisonSystem
         try
         {
             var format = TouLocale.Get("ExtensionPoisonerNotificationPoisoned", "You have poisoned {0}!");
-            var message = string.Format(format, target.Data.PlayerName);
+            var message = string.Format(CultureInfo.InvariantCulture, format, target.Data.PlayerName);
             Coroutines.Start(CoShowPoisonedNotificationThreeTimes(message));
         }
         catch (System.Exception ex)
@@ -613,13 +601,16 @@ public static class PoisonSystem
                 if (notif != null)
                 {
                     _poisonedNotificationObject = notif.gameObject;
-                    try { notif.AdjustNotification(); } catch { }
+                    try { notif.AdjustNotification(); } catch (System.Exception ex) { Logger<TouMegaChujoweExtensionPlugin>.Debug(ex.Message); }
                     try
                     {
                         var canvasGroup = notif.GetComponent<CanvasGroup>();
                         if (canvasGroup != null) canvasGroup.alpha = 1f;
                     }
-                    catch { }
+                    catch (System.Exception ex)
+                    {
+                        Logger<TouMegaChujoweExtensionPlugin>.Debug(ex.Message);
+                    }
                 }
             }
             catch (System.Exception ex)
@@ -638,7 +629,7 @@ public static class PoisonSystem
         try
         {
             var format = TouLocale.Get("ExtensionPoisonerNotificationTargetDied", "Your poisoned target {0} has died!");
-            var message = string.Format(format, targetName);
+            var message = string.Format(CultureInfo.InvariantCulture, format, targetName);
             Coroutines.Start(CoShowTargetDiedNotificationThreeTimes(message));
         }
         catch (System.Exception ex)
@@ -663,13 +654,16 @@ public static class PoisonSystem
                 if (notif != null)
                 {
                     _poisonedNotificationObject = notif.gameObject;
-                    try { notif.AdjustNotification(); } catch { }
+                    try { notif.AdjustNotification(); } catch (System.Exception ex) { Logger<TouMegaChujoweExtensionPlugin>.Debug(ex.Message); }
                     try
                     {
                         var canvasGroup = notif.GetComponent<CanvasGroup>();
                         if (canvasGroup != null) canvasGroup.alpha = 1f;
                     }
-                    catch { }
+                    catch (System.Exception ex)
+                    {
+                        Logger<TouMegaChujoweExtensionPlugin>.Debug(ex.Message);
+                    }
                 }
             }
             catch (System.Exception ex)
@@ -715,6 +709,5 @@ public static class PoisonSystem
     public static void FullReset()
     {
         RoundReset();
-        _lightMoved = false;
     }
 }

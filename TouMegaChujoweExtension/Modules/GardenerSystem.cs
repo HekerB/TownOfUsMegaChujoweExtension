@@ -132,12 +132,9 @@ public static class GardenerSystem
     public static void ClearAll()
     {
         PendingAttackLogs.Clear();
-        foreach (var garden in ActiveGardens.Values)
+        foreach (var visual in ActiveGardens.Values.Select(garden => garden.Visual).Where(visual => visual != null))
         {
-            if (garden.Visual != null)
-            {
-                UnityEngine.Object.Destroy(garden.Visual);
-            }
+            UnityEngine.Object.Destroy(visual);
         }
         ActiveGardens.Clear();
         _lastCleanupTime = Time.time;
@@ -152,18 +149,8 @@ public static class GardenerSystem
     {
         if (PlayerControl.LocalPlayer != null && PlayerControl.LocalPlayer.PlayerId == ownerId)
         {
-            var attacker = MiscUtils.PlayerById(attackerId);
+            _ = attackerId;
             var target = MiscUtils.PlayerById(targetId);
-            var role = attacker?.Data?.Role;
-            string attackerRole = "Someone";
-            if (role != null)
-            {
-                attackerRole = role.GetRoleName();
-                if (string.IsNullOrWhiteSpace(attackerRole) || attackerRole == "Unknown")
-                {
-                    attackerRole = role.GetType().Name.Replace("Role", "").Replace("RoleBehaviour", "");
-                }
-            }
             string targetName = target?.Data?.PlayerName ?? "someone";
             var options = OptionGroupSingleton<GardenerOptions>.Instance;
 

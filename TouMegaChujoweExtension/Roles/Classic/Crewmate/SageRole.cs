@@ -22,12 +22,13 @@ public sealed class SageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRol
 {
     public override bool IsAffectedByComms => false;
     public DoomableType DoomHintType => DoomableType.Fearmonger;
-    public string LocaleKey => "Sage";
+    public static string LocaleKey => "Sage";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
-    public List<string> ComparisonList = new();
+    [HideFromIl2Cpp]
+    public List<string> ComparisonList { get; set; } = new();
 
     public string GetAdvancedDescription()
     {
@@ -135,7 +136,7 @@ public sealed class SageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRol
             ShowNotification(
                 $"<b>{TownOfUsColors.ImpSoft.ToTextColor()}You sense that {players[0]} and {players[1]} are enemies!</color></b>");
             ComparisonList.Add(
-                $"<b>{TownOfUsColors.ImpSoft.ToTextColor()}[R{DeathEventHandlers.CurrentRound}] {players[0]} & {players[1]} - Enemies</color></b>");
+                $"<b>{TownOfUsColors.ImpSoft.ToTextColor()}[R{TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound}] {players[0]} & {players[1]} - Enemies</color></b>");
         }
         else
         {
@@ -143,14 +144,14 @@ public sealed class SageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRol
             ShowNotification(
                 $"<b>{Palette.CrewmateBlue.ToTextColor()}You sense that {players[0]} and {players[1]} are friends!</color></b>");
             ComparisonList.Add(
-                $"<b>{Palette.CrewmateBlue.ToTextColor()}[R{DeathEventHandlers.CurrentRound}] {players[0]} & {players[1]} - Friends</color></b>");
+                $"<b>{Palette.CrewmateBlue.ToTextColor()}[R{TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound}] {players[0]} & {players[1]} - Friends</color></b>");
         }
 
         IntuitTarget = null;
         GazeTarget = null;
     }
 
-    private bool AreEnemies(PlayerControl p1, PlayerControl p2)
+    private static bool AreEnemies(PlayerControl p1, PlayerControl p2)
     {
         if (p1?.Data?.Role == null || p2?.Data?.Role == null) return false;
 
@@ -173,7 +174,7 @@ public sealed class SageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRol
         return true;
     }
 
-    private void ShowNotification(string message)
+    private static void ShowNotification(string message)
     {
         var notif = Helpers.CreateAndShowNotification(message, Color.white, new Vector3(0f, 1f, -20f),
             spr: TouExtensionIcons.SageRoleIcon.LoadAsset());
@@ -186,10 +187,10 @@ public sealed class SageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRol
         var stringB = ITownOfUsRole.SetNewTabText(this);
         if (ComparisonList.Count != 0)
         {
-            stringB.AppendLine($"\n<b>Comparisons:</b>");
+            stringB.AppendLine("\n<b>Comparisons:</b>");
             foreach (var comparison in ComparisonList)
             {
-                stringB.AppendLine($"<b><size=70%>{comparison}</size></b>");
+                stringB.AppendLine(TownOfUsPlugin.Culture, $"<b><size=70%>{comparison}</size></b>");
             }
         }
 

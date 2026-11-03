@@ -248,18 +248,6 @@ public static class EvokerBlockVentTargetButtonClickHandlerPatch
 [HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.BountyHunterKillButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.BountyHunterKillButton.ClickHandler))]
 public static class EvokerBlockBountyHunterClickPatch { [HarmonyPrefix] public static bool Prefix() => !EvokerSystem.IsLocalPlayerBlocked(); }
 
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.BountyHunterKillButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.BountyHunterKillButton.CanUse))]
-public static class EvokerBlockBountyHunterCanUsePatch
-{
-    [HarmonyPrefix]
-    public static bool Prefix(ref bool __result)
-    {
-        if (!EvokerSystem.IsLocalPlayerBlocked()) return true;
-        __result = false;
-        return false;
-    }
-}
-
 [HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Impostor.RcXdDeployButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Impostor.RcXdDeployButton.ClickHandler))]
 public static class EvokerBlockRcXdClickPatch { [HarmonyPrefix] public static bool Prefix() => !EvokerSystem.IsLocalPlayerBlocked(); }
 
@@ -293,21 +281,6 @@ public static class EvokerBlockWitchSpellCanUsePatch
 [HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Impostor.WitchKillButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Impostor.WitchKillButton.ClickHandler))]
 public static class EvokerBlockWitchKillClickPatch { [HarmonyPrefix] public static bool Prefix() => !EvokerSystem.IsLocalPlayerBlocked(); }
 
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Impostor.WitchKillButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Impostor.WitchKillButton.CanUse))]
-public static class EvokerBlockWitchKillCanUsePatch
-{
-    [HarmonyPrefix]
-    public static bool Prefix(ref bool __result)
-    {
-        if (!EvokerSystem.IsLocalPlayerBlocked()) return true;
-        __result = false;
-        return false;
-    }
-}
-
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Impostor.SniperShootButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Impostor.SniperShootButton.ClickHandler))]
-public static class EvokerBlockSniperShootClickPatch { [HarmonyPrefix] public static bool Prefix() => !EvokerSystem.IsLocalPlayerBlocked(); }
-
 [HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Impostor.SniperShootButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Impostor.SniperShootButton.CanUse))]
 public static class EvokerBlockSniperShootCanUsePatch
 {
@@ -335,9 +308,6 @@ public static class EvokerBlockOutlawKillCanUsePatch
     }
 }
 
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Impostor.KamikazeSuicideButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Impostor.KamikazeSuicideButton.ClickHandler))]
-public static class EvokerBlockKamikazeSuicideClickPatch { [HarmonyPrefix] public static bool Prefix() => !EvokerSystem.IsLocalPlayerBlocked(); }
-
 [HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Impostor.KamikazeSuicideButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Impostor.KamikazeSuicideButton.CanUse))]
 public static class EvokerBlockKamikazeSuicideCanUsePatch
 {
@@ -350,41 +320,8 @@ public static class EvokerBlockKamikazeSuicideCanUsePatch
     }
 }
 
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Impostor.DetonatorAttachButton), nameof(TouMegaChujoweExtension.Buttons.Impostor.DetonatorAttachButton.ClickHandler))]
-public static class EvokerBlockDetonatorAttachClickPatch { [HarmonyPrefix] public static bool Prefix() => !EvokerSystem.IsLocalPlayerBlocked(); }
-
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Impostor.DetonatorAttachButton), nameof(TouMegaChujoweExtension.Buttons.Impostor.DetonatorAttachButton.CanUse))]
-public static class EvokerBlockDetonatorAttachCanUsePatch
-{
-    [HarmonyPrefix]
-    public static bool Prefix(ref bool __result)
-    {
-        if (!EvokerSystem.IsLocalPlayerBlocked()) return true;
-        __result = false;
-        return false;
-    }
-}
-
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.BakerGiveButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.BakerGiveButton.ClickHandler))]
-public static class EvokerBlockBakerGiveClickPatch { [HarmonyPrefix] public static bool Prefix() => !EvokerSystem.IsLocalPlayerBlocked(); }
-
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.BakerGiveButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.BakerGiveButton.CanUse))]
-public static class EvokerBlockBakerGiveCanUsePatch
-{
-    [HarmonyPrefix]
-    public static bool Prefix(ref bool __result)
-    {
-        if (!EvokerSystem.IsLocalPlayerBlocked()) return true;
-        __result = false;
-        return false;
-    }
-}
-
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.FamineStarveButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.FamineStarveButton.ClickHandler))]
-public static class EvokerBlockFamineStarveClickPatch { [HarmonyPrefix] public static bool Prefix() => !EvokerSystem.IsLocalPlayerBlocked(); }
-
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.FamineStarveButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.FamineStarveButton.CanUse))]
-public static class EvokerBlockFamineStarveCanUsePatch
+[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Impostor.DetonatorAttachButton), nameof(TouMegaChujoweExtension.Buttons.Impostor.DetonatorAttachButton.CanClick))]
+public static class EvokerBlockDetonatorAttachCanClickPatch
 {
     [HarmonyPrefix]
     public static bool Prefix(ref bool __result)
@@ -413,32 +350,8 @@ public static class EvokerBlockBerserkerKillCanUsePatch
 [HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.WarKillButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.WarKillButton.ClickHandler))]
 public static class EvokerBlockWarKillClickPatch { [HarmonyPrefix] public static bool Prefix() => !EvokerSystem.IsLocalPlayerBlocked(); }
 
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.WarKillButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.WarKillButton.CanUse))]
-public static class EvokerBlockWarKillCanUsePatch
-{
-    [HarmonyPrefix]
-    public static bool Prefix(ref bool __result)
-    {
-        if (!EvokerSystem.IsLocalPlayerBlocked()) return true;
-        __result = false;
-        return false;
-    }
-}
-
 [HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.DoppelgangerKillButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.DoppelgangerKillButton.ClickHandler))]
 public static class EvokerBlockDoppelgangerKillClickPatch { [HarmonyPrefix] public static bool Prefix() => !EvokerSystem.IsLocalPlayerBlocked(); }
-
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.DoppelgangerKillButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.DoppelgangerKillButton.CanUse))]
-public static class EvokerBlockDoppelgangerKillCanUsePatch
-{
-    [HarmonyPrefix]
-    public static bool Prefix(ref bool __result)
-    {
-        if (!EvokerSystem.IsLocalPlayerBlocked()) return true;
-        __result = false;
-        return false;
-    }
-}
 
 [HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.PelicanSwallowButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.PelicanSwallowButton.ClickHandler))]
 public static class EvokerBlockPelicanSwallowClickPatch { [HarmonyPrefix] public static bool Prefix() => !EvokerSystem.IsLocalPlayerBlocked(); }
@@ -485,26 +398,8 @@ public static class EvokerBlockShroudKillCanUsePatch
     }
 }
 
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.ShroudAbilityButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.ShroudAbilityButton.ClickHandler))]
-public static class EvokerBlockShroudAbilityClickPatch { [HarmonyPrefix] public static bool Prefix() => !EvokerSystem.IsLocalPlayerBlocked(); }
-
 [HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.ShroudAbilityButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.ShroudAbilityButton.CanUse))]
 public static class EvokerBlockShroudAbilityCanUsePatch
-{
-    [HarmonyPrefix]
-    public static bool Prefix(ref bool __result)
-    {
-        if (!EvokerSystem.IsLocalPlayerBlocked()) return true;
-        __result = false;
-        return false;
-    }
-}
-
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.SoulCollectorReapButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.SoulCollectorReapButton.ClickHandler))]
-public static class EvokerBlockSoulCollectorReapClickPatch { [HarmonyPrefix] public static bool Prefix() => !EvokerSystem.IsLocalPlayerBlocked(); }
-
-[HarmonyPatch(typeof(TouMegaChujoweExtension.Buttons.Classic.Neutral.SoulCollectorReapButton), nameof(TouMegaChujoweExtension.Buttons.Classic.Neutral.SoulCollectorReapButton.CanUse))]
-public static class EvokerBlockSoulCollectorReapCanUsePatch
 {
     [HarmonyPrefix]
     public static bool Prefix(ref bool __result)

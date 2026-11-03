@@ -84,12 +84,9 @@ public sealed class BurrowerDigButton : TownOfUsRoleButton<BurrowerRole>
         var player = PlayerControl.LocalPlayer;
         var role = player?.GetRole<BurrowerRole>();
 
-        if (player != null && (player.inVent || player.walkingToVent))
+        if (player != null && (player.inVent || player.walkingToVent) && (role == null || !role.IsUnderground))
         {
-            if (role == null || !role.IsUnderground)
-            {
-                return false;
-            }
+            return false;
         }
 
         if (role == null)
@@ -194,7 +191,7 @@ public sealed class BurrowerDigButton : TownOfUsRoleButton<BurrowerRole>
 
             if (Button?.cooldownTimerText != null)
             {
-                var format = remaining <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                var format = remaining <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                     ? "0.0"
                     : "0";
                 Button.cooldownTimerText.text = remaining.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);
@@ -211,7 +208,7 @@ public sealed class BurrowerDigButton : TownOfUsRoleButton<BurrowerRole>
 
             if (Button?.cooldownTimerText != null)
             {
-                var format = remaining <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                var format = remaining <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                     ? "0.0"
                     : "0";
                 Button.cooldownTimerText.text = remaining.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);

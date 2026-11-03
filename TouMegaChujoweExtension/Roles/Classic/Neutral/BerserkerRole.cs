@@ -140,7 +140,7 @@ public sealed class BerserkerRole(IntPtr cppPtr)
 
     public void OffsetButtons()
     {
-        var canVent = CanVentByState() || LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = CanVentByState() || LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var kill = MiraAPI.Hud.CustomButtonSingleton<BerserkerKillButton>.Instance;
         if (kill != null)
         {
@@ -339,7 +339,7 @@ public sealed class BerserkerRole(IntPtr cppPtr)
 
         PendingWarAnnouncement = false;
         WarAnnounced = true;
-        var msg = TouLocale.GetParsed("ExtensionRoleBerserkerWarAnnouncement", "War has consumed the battlefield.\\%nl\\%\\%color=#EEEEEEFF\\%War\\%/color\\%, Horseman of the Apocalypse, has emerged!");
+        var msg = TouLocale.GetParsed("ExtensionRoleBerserkerWarAnnouncement", "War has consumed the battlefield.\n<color=#EEEEEEFF>War</color>, Horseman of the Apocalypse, has emerged!");
         var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TouExtensionColors.War)}>{TouLocale.Get("ExtensionRoleBerserkerWarAnnouncementTitle", "War Warning")}</color>";
 
         TouMegaChujoweExtension.Modules.RoleAlertUtils.ShowRoleAlert(

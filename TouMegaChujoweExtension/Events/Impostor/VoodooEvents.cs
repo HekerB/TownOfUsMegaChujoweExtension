@@ -93,12 +93,9 @@ public static class VoodooEvents
                 continue;
             }
 
-            if (player.TryGetModifier<VoodooTargetLockModifier>(out var targetLock))
+            if (player.TryGetModifier<VoodooTargetLockModifier>(out var targetLock) && targetLock.TargetId == victim.PlayerId)
             {
-                if (targetLock.TargetId == victim.PlayerId)
-                {
-                    player.RpcRemoveModifier(targetLock.UniqueId);
-                }
+                player.RpcRemoveModifier(targetLock.UniqueId);
             }
         }
     }
@@ -126,12 +123,9 @@ public static class VoodooEvents
                 continue;
             }
 
-            if (player.TryGetModifier<VoodooTargetLockModifier>(out var targetLock))
+            if (player.TryGetModifier<VoodooTargetLockModifier>(out var targetLock) && targetLock.TargetId == exiled.PlayerId)
             {
-                if (targetLock.TargetId == exiled.PlayerId)
-                {
-                    player.RpcRemoveModifier(targetLock.UniqueId);
-                }
+                player.RpcRemoveModifier(targetLock.UniqueId);
             }
         }
     }

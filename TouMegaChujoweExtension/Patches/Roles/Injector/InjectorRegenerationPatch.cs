@@ -19,19 +19,14 @@ public static class InjectorRegenerationPatch
 
         if (playerControl.HasModifier<InjectedRegenerationModifier>())
         {
-            // Regeneration makes cooldowns tick 1.5x faster
             if (__instance.Timer > 0 && !__instance.TimerPaused)
             {
-                __instance.Timer -= UnityEngine.Time.deltaTime * 0.5f; // Additional 0.5x = 1.5x total
+                __instance.Timer -= UnityEngine.Time.deltaTime * 0.5f;
             }
         }
-        else if (playerControl.HasModifier<DoctorRegenerationModifier>())
+        else if (playerControl.HasModifier<DoctorRegenerationModifier>() && __instance.Timer > 0 && !__instance.TimerPaused)
         {
-            // Doctor Regeneration makes cooldowns tick 2x faster
-            if (__instance.Timer > 0 && !__instance.TimerPaused)
-            {
-                __instance.Timer -= UnityEngine.Time.deltaTime * 1.0f; // Additional 1.0x = 2.0x total
-            }
+            __instance.Timer -= UnityEngine.Time.deltaTime * 1.0f;
         }
     }
 }

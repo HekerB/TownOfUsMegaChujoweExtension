@@ -6,9 +6,11 @@ using TownOfUs.Modifiers.Game;
 using TownOfUs.Roles.Crewmate;
 using TownOfUs.Roles.Neutral;
 
+using TownOfUs.Modifiers.Game.Assailant;
+
 namespace TouMegaChujoweExtension.Patches.BugFixes;
 
-public class LegacyGuessAnimationPatch
+public static class LegacyGuessAnimationPatch
 {
     [RegisterEvent]
     public static void AfterMurderEventHandler(AfterMurderEvent @event)

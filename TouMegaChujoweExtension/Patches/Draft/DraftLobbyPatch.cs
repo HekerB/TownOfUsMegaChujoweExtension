@@ -402,7 +402,7 @@ public static class DraftLobbyPatch
     {
         if (DraftSystem.IsEnabled && _draftCompletedWaitingForStart)
         {
-            
+
             __instance.countDownTimer = 0f;
             CleanupUI();
         }
@@ -473,7 +473,7 @@ public static class DraftLobbyPatch
             var biasPercent = options.ReductionChance.Value / 100f;
             var random = new System.Random();
 
-            
+
             HashSet<byte> lastImps = new(DraftSystem.LastImpostorIds);
             try
             {
@@ -503,7 +503,7 @@ public static class DraftLobbyPatch
 
             while (impostors.Count < impostorCount && (remainingPlayers.Count > 0 || skippedPlayers.Count > 0))
             {
-                
+
                 if (remainingPlayers.Count == 0)
                 {
                     remainingPlayers.AddRange(skippedPlayers);
@@ -519,7 +519,7 @@ public static class DraftLobbyPatch
 
                 if (shouldSkip)
                 {
-                    
+
                     skippedPlayers.Add(playerId);
                     remainingPlayers.RemoveAt(num);
                     continue;
@@ -968,9 +968,9 @@ public static class DraftLobbyPatch
         PlayDraftAlertClip();
     }
 
-    private static bool PlayDraftAlertClip()
+    private static void PlayDraftAlertClip()
     {
-        if (!Constants.ShouldPlaySfx()) return false;
+        if (!Constants.ShouldPlaySfx()) return;
 
         var clip = FindTimeToHideClip();
         if (clip != null)
@@ -978,9 +978,12 @@ public static class DraftLobbyPatch
             try
             {
                 SoundManager.Instance.PlaySoundImmediate(clip, false, 0.8f, 1f, SoundManager.Instance.SfxChannel);
-                return true;
+                return;
             }
-            catch { /* Ignore play failures */ }
+            catch (Exception ex)
+            {
+                Debug(ex.Message);
+            }
         }
 
         try
@@ -989,12 +992,12 @@ public static class DraftLobbyPatch
             if (fallback != null)
             {
                 SoundManager.Instance.PlaySoundImmediate(fallback, false, 0.5f, 1f, SoundManager.Instance.SfxChannel);
-                return true;
             }
         }
-        catch { /* Ignore fallback play failures */ }
-
-        return false;
+        catch (Exception ex)
+        {
+            Debug(ex.Message);
+        }
     }
 
     private static void TryPlayPickerAlert()
@@ -1075,7 +1078,7 @@ public static class DraftLobbyPatch
         var titleText = CreateTMP("DraftTitle", _draftContainer.transform,
             new Vector3(2.23f, 2.15f, -510f), 1.8f, TextAlignmentOptions.Center, true);
 
-        
+
         _titleRandomOffset = UnityEngine.Random.Range(0f, 60f);
         int cycle = (int)((Time.time + _titleRandomOffset) / 20f) % 3;
         string startAuthor = cycle switch
@@ -1235,7 +1238,7 @@ public static class DraftLobbyPatch
             var tmps = new List<(TextMeshPro, Color)>();
             foreach (var tmp in obj.GetComponentsInChildren<TextMeshPro>(true)) tmps.Add((tmp, tmp.color));
 
-            
+
             Vector2 dir = (new Vector2(obj.transform.localPosition.x, obj.transform.localPosition.y) - new Vector2(2.2f, 0f)).normalized;
             if (dir.magnitude < 0.1f) dir = Vector2.right;
             Vector3 vel = (Vector3)dir * UnityEngine.Random.Range(2f, 4f);
@@ -1293,7 +1296,7 @@ public static class DraftLobbyPatch
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
 
-            
+
             float eased;
             if (t < 0.5f)
             {
@@ -1338,7 +1341,7 @@ public static class DraftLobbyPatch
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
 
-            
+
             float eased = t < 0.6f
                 ? Mathf.Lerp(0f, 1.15f, 1f - Mathf.Pow(1f - (t / 0.6f), 3f))
                 : Mathf.Lerp(1.15f, 1f, (t - 0.6f) / 0.4f);
@@ -1670,54 +1673,15 @@ public static class DraftLobbyPatch
     {
         try
         {
-            if (HudManager.Instance == null || HudManager.Instance.Chat == null) return;
-            var chat = HudManager.Instance.Chat;
-
-            
             var player = PlayerControl.LocalPlayer;
-            if (player == null) return;
+            if (player == null || player.Data == null) return;
 
-            var pooledBubble = chat.GetPooledBubble();
-            if (pooledBubble == null) return;
-
-            pooledBubble.transform.SetParent(chat.scroller.Inner);
-            pooledBubble.transform.localScale = Vector3.one;
-            pooledBubble.SetLeft();
-            pooledBubble.SetCosmetics(player.Data);
-
-            pooledBubble.NameText.text = $"<color=#FFD700>{Localize("ExtensionDraftModeSystem", "SYSTEM")}</color>";
-            pooledBubble.NameText.color = Color.white;
-            pooledBubble.votedMark.enabled = false;
-            pooledBubble.Xmark.enabled = false;
-
-            pooledBubble.TextArea.text = text;
-            pooledBubble.TextArea.ForceMeshUpdate(true, true);
-
-            float h = pooledBubble.NameText.GetNotDumbRenderedHeight() + pooledBubble.TextArea.GetNotDumbRenderedHeight() + 0.4f;
-            pooledBubble.Background.size = new Vector2(5.52f, h);
-            pooledBubble.MaskArea.size = new Vector2(5.52f, h - 0.05f);
-            pooledBubble.AlignChildren();
-            try
-            {
-                chat.AlignAllBubbles();
-            }
-            catch (System.Exception alignEx)
-            {
-
-                Reactor.Utilities.Logger<TouMegaChujoweExtensionPlugin>.Warning($"[Draft] Failed to align chat bubbles: {alignEx.Message}");
-
-            }
-
-            if (chat is { IsOpenOrOpening: false, notificationRoutine: null })
-                chat.notificationRoutine = chat.StartCoroutine(chat.BounceDot());
+            var title = $"<color=#FFD700>{Localize("ExtensionDraftModeSystem", "SYSTEM")}</color>";
+            TownOfUs.Utilities.MiscUtils.AddFakeChat(player.Data, title, text, false, true);
         }
         catch (System.Exception ex)
         {
-            try
-            {
-                Reactor.Utilities.Logger<TouMegaChujoweExtensionPlugin>.Error($"[Draft] Failed to show system chat message: {ex}");
-            }
-            catch { /* Ignore logging failures during message show */ }
+            Reactor.Utilities.Logger<TouMegaChujoweExtensionPlugin>.Error($"[Draft] Failed to show system chat message: {ex.Message}");
         }
     }
 
@@ -1763,7 +1727,7 @@ public static class DraftLobbyPatch
 
         if (HudManager.Instance != null)
         {
-            
+
             var namesToHide = new[] { "GameSettings", "RoleListRegion", "SetRoleList", "PlayerCounter" };
             foreach (var name in namesToHide)
             {
@@ -1787,8 +1751,8 @@ public static class DraftLobbyPatch
         }
 
         ShowHudGroup(hud.MapButton?.transform.parent?.gameObject);
-        ShowHudGroup(TownOfUs.Patches.HudManagerPatches.UiTopRight);
-        ShowHudGroup(TownOfUs.Patches.HudManagerPatches.ExtraUiTopRight);
+        ShowHudGroup(MiraAPI.Hud.MiraHudHelper.UiTopRight);
+        ShowHudGroup(MiraAPI.Hud.MiraHudHelper.ExtraUiTopRight);
 
         if (GameSettingMenu.Instance == null && Minigame.Instance == null)
         {
@@ -1903,7 +1867,7 @@ public static class DraftLobbyPatch
     {
         _pickLocked = true;
 
-        
+
         foreach (var obj in _roleButtonObjects)
         {
             if (obj != selected && obj != null && _buttonRefs.TryGetValue(obj, out var refs))
@@ -1934,7 +1898,7 @@ public static class DraftLobbyPatch
 
         var others = _roleButtonObjects.Where(obj => obj != selected && obj != null).ToList();
 
-        
+
         ButtonRefs? selectedRefs = null;
         Color selectedOrigBG = Color.white;
         if (selected != null && _buttonRefs.TryGetValue(selected, out selectedRefs))
@@ -1948,17 +1912,17 @@ public static class DraftLobbyPatch
             float t = Mathf.Clamp01(elapsed / duration);
             float eased = t * t * (3f - 2f * t);
 
-            
+
             if (selected != null && selectedRefs != null)
             {
-                
+
                 float punch;
                 if (t < 0.3f) punch = Mathf.Lerp(1.0f, 1.22f, t / 0.3f);
                 else punch = Mathf.Lerp(1.22f, 1.06f, (t - 0.3f) / 0.7f);
 
                 selected.transform.localScale = new(punch, punch, 1f);
 
-                
+
                 if (t < 0.2f)
                 {
                     float flash = 1f - (t / 0.2f);
@@ -1969,15 +1933,15 @@ public static class DraftLobbyPatch
                     selectedRefs.BG.color = selectedOrigBG;
                 }
 
-                
+
                 if (selectedRefs.Border != null)
                 {
-                    
+
                     selectedRefs.Border.color = Color.Lerp(Color.white, new(1f, 0.9f, 0.2f, 1f), eased);
                 }
             }
 
-            
+
             float otherAlpha = Mathf.Lerp(1f, 0.45f, t * 2f);
             float otherScale = Mathf.Lerp(1f, 0.92f, t);
 
@@ -1988,7 +1952,7 @@ public static class DraftLobbyPatch
 
                 obj.transform.localScale = new(otherScale, otherScale, 1f);
 
-                
+
                 Color grayBase = new(0.25f, 0.25f, 0.25f, 1f);
                 if (refs.BG != null)
                 {
@@ -2005,7 +1969,7 @@ public static class DraftLobbyPatch
             yield return null;
         }
 
-        
+
         if (selected != null && selectedRefs != null)
         {
             selected.transform.localScale = new Vector3(1.06f, 1.06f, 1f);
@@ -2128,7 +2092,7 @@ public static class DraftLobbyPatch
         float duration = 0.5f;
         float elapsed = 0f;
 
-        
+
         var renderers = obj.GetComponentsInChildren<SpriteRenderer>(true);
         var tmps = obj.GetComponentsInChildren<TextMeshPro>(true);
 
@@ -2143,7 +2107,7 @@ public static class DraftLobbyPatch
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
 
-            
+
             float eased;
             if (t < 0.6f)
             {
@@ -2182,7 +2146,7 @@ public static class DraftLobbyPatch
     {
         if (obj == null) return;
 
-        
+
         if (_targetScales.TryGetValue(obj, out var currentTarget) && Mathf.Approximately(currentTarget, targetScale))
             return;
 
@@ -2203,7 +2167,7 @@ public static class DraftLobbyPatch
         Vector3 endScale = new(targetScale, targetScale, 1f);
         float elapsed = 0f;
 
-        
+
         SpriteRenderer? border = null;
         if (_buttonRefs.TryGetValue(obj, out var refs)) border = refs.Border;
 
@@ -2217,7 +2181,7 @@ public static class DraftLobbyPatch
             if (elapsed <= duration)
                 obj.transform.localScale = Vector3.Lerp(startScale, endScale, eased);
 
-            
+
             if (targetScale > 1.01f && border != null && !_pickLocked)
             {
                 float pulse = 0.7f + Mathf.Abs(Mathf.Sin(Time.time * 6f)) * 0.3f;
@@ -2574,7 +2538,7 @@ public static class DraftLobbyPatch
     {
         if (icon == null) yield break;
 
-        
+
         float normScale = 0.45f;
         foreach (var refs in _buttonRefs.Values)
         {
@@ -2660,7 +2624,7 @@ public static class DraftLobbyPatch
             var clip = obj.Cast<AudioClip>();
             string n = clip.name.ToLower(System.Globalization.CultureInfo.InvariantCulture);
 
-            
+
             if (n.Contains("rollover") || n.Contains("buttonhover") || n.Contains("ui_hover"))
             {
                 _hoverSoundClip = clip;
@@ -2761,7 +2725,7 @@ public static class DraftLobbyPatch
         {
             if (_draftTitleText == null) yield break;
 
-            
+
             int cycle = (int)((Time.time + _titleRandomOffset) / interval) % 3;
             string currentText = _draftTitleText.text;
             string targetAuthor = cycle switch
@@ -2772,14 +2736,14 @@ public static class DraftLobbyPatch
                 _ => "HEKER"
             };
 
-            
+
             if (!currentText.Contains(targetAuthor))
             {
                 float duration = 0.8f;
                 float elapsed = 0f;
                 var origColor = _draftTitleText.color;
 
-                
+
                 while (elapsed < duration)
                 {
                     if (_draftTitleText == null) yield break;
@@ -2795,7 +2759,7 @@ public static class DraftLobbyPatch
                     $"{Localize("ExtensionDraftModeBy", "BY")} {targetAuthor}";
                 elapsed = 0f;
 
-                
+
                 while (elapsed < duration)
                 {
                     if (_draftTitleText == null) yield break;
@@ -2822,7 +2786,7 @@ public static class DraftLobbyPatch
 
     private static System.Collections.IEnumerator CoStartAfterDelay()
     {
-        
+
         yield return new WaitForSeconds(1.8f);
 
         var gsm = Object.FindObjectOfType<GameStartManager>();

@@ -23,7 +23,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 public sealed class DoppelgangerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Fearmonger;
-    public string LocaleKey => "Doppelganger";
+    public static string LocaleKey => "Doppelganger";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -41,7 +41,7 @@ public sealed class DoppelgangerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITown
 
     public int RemainingIdentityThefts { get; set; }
 
-    public bool HasInfiniteSteals => (int)OptionGroupSingleton<DoppelgangerOptions>.Instance.MaxSteals == 0;
+    public static bool HasInfiniteSteals => (int)OptionGroupSingleton<DoppelgangerOptions>.Instance.MaxSteals == 0;
 
     public CustomRoleConfiguration Configuration => new(this)
     {
@@ -71,7 +71,7 @@ public sealed class DoppelgangerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITown
 
     public void OffsetButtons()
     {
-        var canVent = OptionGroupSingleton<DoppelgangerOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = OptionGroupSingleton<DoppelgangerOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var kill = MiraAPI.Hud.CustomButtonSingleton<DoppelgangerKillButton>.Instance;
         Reactor.Utilities.Coroutines.Start(MiscUtils.CoMoveButtonIndex(kill, !canVent));
     }

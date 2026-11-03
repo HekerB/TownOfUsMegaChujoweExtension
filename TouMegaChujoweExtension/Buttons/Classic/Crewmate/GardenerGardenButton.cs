@@ -3,13 +3,13 @@ using MiraAPI.Keybinds;
 using MiraAPI.Utilities.Assets;
 using TouMegaChujoweExtension.Assets;
 using TouMegaChujoweExtension.Options.Roles.Crewmate;
-namespace TouMegaChujoweExtension.Buttons.Classic.Crewmate;
-
 using TouMegaChujoweExtension.Roles.Classic.Crewmate;
 using TownOfUs.Assets;
 using TownOfUs.Buttons;
 using TownOfUs.Modules.Localization;
 using UnityEngine;
+
+namespace TouMegaChujoweExtension.Buttons.Classic.Crewmate;
 
 public sealed class GardenerGardenButton : TownOfUsRoleButton<GardenerRole>
 {

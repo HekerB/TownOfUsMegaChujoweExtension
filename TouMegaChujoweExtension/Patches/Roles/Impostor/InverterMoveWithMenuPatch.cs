@@ -20,7 +20,7 @@ public static class InverterMoveWithMenuPatch
         if (PlayerControl.LocalPlayer.Data?.Role is InverterRole &&
             ActiveInputManager.currentControlType == ActiveInputManager.InputType.Keyboard &&
             OptionGroupSingleton<InverterOptions>.Instance.MoveWhileMenu &&
-            Minigame.Instance is CustomPlayerMenu)
+            Minigame.Instance is CustomPhoneMenuComponent)
         {
             __result = __instance.moveable;
             return false;

@@ -18,13 +18,13 @@ namespace TouMegaChujoweExtension.Patches.Draft;
 [HarmonyPatch(typeof(RoleListHoverComponent), nameof(RoleListHoverComponent.Update))]
 public static class DraftRoleListHoverPatch
 {
-    private static readonly FieldInfo TooltipInfoRolesField =
+    private static readonly FieldInfo? TooltipInfoRolesField =
         typeof(BucketTooltipData.TooltipInfo).GetField("Roles", BindingFlags.NonPublic | BindingFlags.Instance);
 
     private static BucketTooltipData.RoleEntry[] GetRoles(BucketTooltipData.TooltipInfo info)
     {
         if (TooltipInfoRolesField == null) return [];
-        return (BucketTooltipData.RoleEntry[])TooltipInfoRolesField.GetValue(info);
+        return (BucketTooltipData.RoleEntry[]?)TooltipInfoRolesField.GetValue(info) ?? [];
     }
 
     private static readonly AccessTools.FieldRef<RoleListHoverComponent, int> LastLineRef =
@@ -68,7 +68,7 @@ public static class DraftRoleListHoverPatch
     private static void UpdateTooltipLinks(RoleListHoverComponent instance) => UpdateTooltipLinksMethod.Invoke(instance, null);
     private static int GetLineUnderMouse(RoleListHoverComponent instance)
     {
-        return (int)GetLineUnderMouseMethod.Invoke(instance, null);
+        return GetLineUnderMouseMethod.Invoke(instance, null) is int line ? line : -1;
     }
 
     private static void RestoreRoleListText(RoleListHoverComponent instance) => RestoreRoleListTextMethod.Invoke(instance, null);
@@ -337,13 +337,13 @@ public static class BuildTooltipTextPatch
 {
     private static readonly Dictionary<string, string> RoleDisplayNameCache = [];
 
-    private static readonly FieldInfo TooltipInfoRolesField =
+    private static readonly FieldInfo? TooltipInfoRolesField =
         typeof(BucketTooltipData.TooltipInfo).GetField("Roles", BindingFlags.NonPublic | BindingFlags.Instance);
 
     private static BucketTooltipData.RoleEntry[] GetRoles(BucketTooltipData.TooltipInfo info)
     {
         if (TooltipInfoRolesField == null) return [];
-        return (BucketTooltipData.RoleEntry[])TooltipInfoRolesField.GetValue(info);
+        return (BucketTooltipData.RoleEntry[]?)TooltipInfoRolesField.GetValue(info) ?? [];
     }
 
     [HarmonyPrefix]
@@ -362,27 +362,31 @@ public static class BuildTooltipTextPatch
             var r = roles[i];
 
             var displayName = r.DisplayName;
-            if (!string.IsNullOrEmpty(r.ClassFullName))
+            if (!string.IsNullOrEmpty(r.ClassFullName) && !RoleDisplayNameCache.TryGetValue(r.ClassFullName, out displayName))
             {
-                if (!RoleDisplayNameCache.TryGetValue(r.ClassFullName, out displayName))
+                var role = MiscUtils.AllRoles.FirstOrDefault(x => x.GetType().FullName == r.ClassFullName);
+                if (role is TownOfUs.Roles.ITownOfUsRole touRole)
                 {
-                    var role = MiscUtils.AllRoles.FirstOrDefault(x => x.GetType().FullName == r.ClassFullName);
-                    displayName = role is TownOfUs.Roles.ITownOfUsRole touRole
-                        ? touRole.RoleName
-                        : role != null
-                            ? role.GetRoleName()
-                            : r.DisplayName;
-                    RoleDisplayNameCache[r.ClassFullName] = displayName;
+                    displayName = touRole.RoleName;
                 }
+                else if (role != null)
+                {
+                    displayName = role.GetRoleName();
+                }
+                else
+                {
+                    displayName = r.DisplayName;
+                }
+                RoleDisplayNameCache[r.ClassFullName] = displayName;
             }
 
             if (!string.IsNullOrEmpty(r.ClassFullName))
             {
-                sb.Append($"<link=\"{r.ClassFullName}:{i}\"><color={BucketTooltipData.ColorHex(r.Col)}>{displayName}</color></link>");
+                sb.Append(System.Globalization.CultureInfo.InvariantCulture, $"<link=\"{r.ClassFullName}:{i}\"><color={BucketTooltipData.ColorHex(r.Col)}>{displayName}</color></link>");
             }
             else
             {
-                sb.Append($"<color={BucketTooltipData.ColorHex(r.Col)}>{displayName}</color>");
+                sb.Append(System.Globalization.CultureInfo.InvariantCulture, $"<color={BucketTooltipData.ColorHex(r.Col)}>{displayName}</color>");
             }
 
             if (i < roles.Length - 1)

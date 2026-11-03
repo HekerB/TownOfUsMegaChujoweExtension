@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options;
 public sealed class UniversalModifierOptions : AbstractOptionGroup
 {
     public override string GroupName => "Universal Modifiers";
-    public override bool ShowInModifiersMenu => true;
+    public override MenuCategory ParentMenu => MenuCategory.Modifiers;
     public override uint GroupPriority => 1;
 
     [ModdedNumberOption("ExtensionModifierCluelessAmount", 0, 15)]

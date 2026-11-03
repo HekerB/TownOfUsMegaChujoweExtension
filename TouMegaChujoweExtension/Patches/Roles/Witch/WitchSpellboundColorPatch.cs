@@ -47,13 +47,9 @@ public static class WitchSpellboundColorPatch
             }
         }
 
-        // --- POISONER LOGIC ---
-        if (Modules.PoisonSystem.IsTargetPoisonedByPoison(player.PlayerId))
+        if (Modules.PoisonSystem.IsTargetPoisonedByPoison(player.PlayerId) && localPlayer.IsImpostorAligned())
         {
-            if (localPlayer.IsImpostorAligned())
-            {
-                __result = Color.red; // Red %
-            }
+            __result = Color.red;
         }
     }
 }

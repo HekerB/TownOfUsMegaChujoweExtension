@@ -31,7 +31,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 
 public sealed class GunGameRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
-    public string LocaleKey => "GunGame";
+    public static string LocaleKey => "GunGame";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Gun Game");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -224,7 +224,7 @@ public sealed class GunGameRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUs
         foreach (var player in PlayerControl.AllPlayerControls)
         {
             var role = player?.GetRoleWhenAlive();
-            if (IsTrackedImpostorRole(role))
+            if (role != null && IsTrackedImpostorRole(role))
             {
                 UsedImpostorRoleIds.Add((ushort)role.Role);
             }

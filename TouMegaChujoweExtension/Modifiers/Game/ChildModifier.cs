@@ -15,7 +15,7 @@ namespace TouMegaChujoweExtension.Modifiers.Game;
 
 public sealed class ChildModifier : UniversalGameModifier, IWikiDiscoverable
 {
-    public override string LocaleKey => "Child";
+    public static string LocaleKey => "Child";
     public override string ModifierName => TouLocale.Get($"ExtensionModifier{LocaleKey}");
     public override string IntroInfo => TouLocale.GetParsed($"ExtensionModifier{LocaleKey}IntroBlurb");
     public override LoadableAsset<Sprite>? ModifierIcon => TouExtensionModifierIcons.ChildModifierIcon;
@@ -28,7 +28,7 @@ public sealed class ChildModifier : UniversalGameModifier, IWikiDiscoverable
     public bool IsAdult => CurrentAge >= (float)(int)Options.AdultAge;
     public bool WasAdult { get; set; }
 
-    private ChildModifierOptions Options => OptionGroupSingleton<ChildModifierOptions>.Instance;
+    private static ChildModifierOptions Options => OptionGroupSingleton<ChildModifierOptions>.Instance;
 
     private float GetCurrentSize()
     {

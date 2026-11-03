@@ -68,7 +68,7 @@ public static class WitchEvents
                 continue;
             }
 
-            var voteArea = MeetingHud.Instance.playerStates.FirstOrDefault(x => x.TargetPlayerId == player.PlayerId);
+            var voteArea = MeetingHud.Instance.playerStates.FirstOrDefault(x => x.PlayerId == player.PlayerId);
             if (voteArea != null)
             {
                 voteArea.NameText.color = TouExtensionColors.Witch;
@@ -264,12 +264,9 @@ public static class WitchEvents
             return;
         }
 
-        if (victim.HasModifier<WitchSpellboundModifier>())
+        if (victim.HasModifier<WitchSpellboundModifier>() && AmongUsClient.Instance != null && AmongUsClient.Instance.AmHost)
         {
-            if (AmongUsClient.Instance != null && AmongUsClient.Instance.AmHost)
-            {
-                WitchRole.RpcWitchClearSpellboundPlayer(PlayerControl.LocalPlayer, victim.PlayerId);
-            }
+            WitchRole.RpcWitchClearSpellboundPlayer(PlayerControl.LocalPlayer, victim.PlayerId);
         }
 
         if (victim.IsRole<WitchRole>())

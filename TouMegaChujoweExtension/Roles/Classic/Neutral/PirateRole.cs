@@ -34,7 +34,7 @@ public sealed class PirateRole(IntPtr cppPtr)
 {
 
     public DoomableType DoomHintType => DoomableType.Fearmonger;
-    public string LocaleKey => "Pirate";
+    public static string LocaleKey => "Pirate";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -132,22 +132,22 @@ public sealed class PirateRole(IntPtr cppPtr)
 
         if (PlayerControl.LocalPlayer != null)
         {
-            HudManagerPatches.UpdateRoleNameText();
+            TownOfUs.Modules.Components.HudManagerHelper.UpdateRoleNameText();
         }
 
         if (OptionGroupSingleton<PirateOptions>.Instance.WinMode == PirateWinMode.PirateWinsWithOthers)
         {
             RpcPirateCompletedDuels(pirate);
 
-            if (pirate.AmOwner)
+            if (pirate.AmOwner && PlayerControl.LocalPlayer != null)
             {
-                DeathHandlerModifier.RpcUpdateLocalDeathHandler(
+                TownOfUs.Modules.GameHistory.RpcUpdateLocalDeathHandler(
+                    PlayerControl.LocalPlayer,
                     PlayerControl.LocalPlayer,
                     "DiedToWinning",
-                    DeathEventHandlers.CurrentRound,
-                    DeathHandlerOverride.SetFalse,
-                    killedBy: PlayerControl.LocalPlayer,
-                    lockInfo: DeathHandlerOverride.SetTrue);
+                    TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                    TownOfUs.Modules.DeathHandlerOverride.SetFalse,
+                    lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue);
                 PlayerControl.LocalPlayer.RpcPlayerExile();
             }
         }
@@ -160,14 +160,14 @@ public sealed class PirateRole(IntPtr cppPtr)
         var options = OptionGroupSingleton<PirateOptions>.Instance;
         var duelsNeeded = (int)options.DuelsToWin.Value;
 
-        stringB.AppendLine($"Duels Won: {DuelsWon} / {duelsNeeded}");
+        stringB.AppendLine(TownOfUsPlugin.Culture, $"Duels Won: {DuelsWon} / {duelsNeeded}");
 
         if (DuelTargetId != byte.MaxValue)
         {
             var target = MiscUtils.PlayerById(DuelTargetId);
             if (target != null)
             {
-                stringB.AppendLine($"Current Target: {target.Data.PlayerName}");
+                stringB.AppendLine(TownOfUsPlugin.Culture, $"Current Target: {target.Data.PlayerName}");
             }
         }
 
@@ -206,7 +206,7 @@ public sealed class PirateRole(IntPtr cppPtr)
 
     public void OffsetButtons()
     {
-        var canVent = LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var duel = MiraAPI.Hud.CustomButtonSingleton<PirateDuelButton>.Instance;
         Reactor.Utilities.Coroutines.Start(MiscUtils.CoMoveButtonIndex(duel, !canVent));
     }
@@ -219,7 +219,7 @@ public sealed class PirateRole(IntPtr cppPtr)
         LastDuelTargetId = byte.MaxValue;
         HasCompletedDuels = false;
         ResetDuelState();
-        
+
         if (player.AmOwner)
         {
             OffsetButtons();
@@ -304,7 +304,7 @@ public sealed class PirateRole(IntPtr cppPtr)
 
         if (PlayerControl.LocalPlayer != null)
         {
-            HudManagerPatches.UpdateRoleNameText();
+            TownOfUs.Modules.Components.HudManagerHelper.UpdateRoleNameText();
         }
     }
 
@@ -363,13 +363,13 @@ public sealed class PirateRole(IntPtr cppPtr)
             {
                 target.Exiled();
 
-                DeathHandlerModifier.UpdateDeathHandlerImmediate(
+                TownOfUs.Modules.GameHistory.UpdatePlayerDeathData(
                     target,
                     causeOfDeath: TouLocale.Get("ExtensionDiedToPirate", "Lost Duel"),
-                    roundOfDeath: DeathEventHandlers.CurrentRound,
-                    diedThisRound: DeathHandlerOverride.SetTrue,
+                    roundOfDeath: TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                    diedThisRound: TownOfUs.Modules.DeathHandlerOverride.SetTrue,
                     killedBy: TouLocale.GetParsed("ExtensionDiedByPirateDuel", "Dueled by <player>").Replace("<player>", pirate.Data.PlayerName),
-                    lockInfo: DeathHandlerOverride.SetTrue);
+                    lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue);
 
                 var afterMurderEvent = new MiraAPI.Events.Vanilla.Gameplay.AfterMurderEvent(pirate, target, null);
                 MiraEventManager.InvokeEvent(afterMurderEvent);

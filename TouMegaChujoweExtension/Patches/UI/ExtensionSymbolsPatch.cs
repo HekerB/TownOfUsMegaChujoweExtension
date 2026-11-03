@@ -47,11 +47,10 @@ public static class ExtensionSymbolsPatch
             __result += " <color=#FF0000>?</color>";
         }
 
-        // --- VOODOO MASTER CURSES ---
         bool canSeeVoodooCurse = CanSeeVoodooSymbols(local, hidden);
         if (canSeeVoodooCurse)
         {
-            if (player.HasModifier<VoodooConfusedModifier>() && !__result.Contains("$"))
+            if (player.HasModifier<VoodooConfusedModifier>() && !__result.Contains('$'))
             {
                 __result += " <color=#FF0000>$</color>";
             }
@@ -67,18 +66,11 @@ public static class ExtensionSymbolsPatch
             __result += " <color=#2A1119>[M]</color>";
         }
 
-        // --- VOODOO MASTER TARGET LOCK [L] ---
         foreach (var pc in PlayerControl.AllPlayerControls)
         {
-            if (pc != null && pc.TryGetModifier<VoodooTargetLockModifier>(out var targetLock))
+            if (pc != null && pc.TryGetModifier<VoodooTargetLockModifier>(out var targetLock) && targetLock.TargetId == player.PlayerId && canSeeVoodooCurse && !__result.Contains("[L]"))
             {
-                if (targetLock.TargetId == player.PlayerId)
-                {
-                    if (canSeeVoodooCurse && !__result.Contains("[L]"))
-                    {
-                        __result += " <color=#FF0000>[L]</color>";
-                    }
-                }
+                __result += " <color=#FF0000>[L]</color>";
             }
         }
 

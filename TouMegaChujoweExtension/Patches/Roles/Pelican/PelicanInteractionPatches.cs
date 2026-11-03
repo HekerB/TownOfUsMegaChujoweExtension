@@ -113,12 +113,9 @@ public static class PelicanInteractionPatches
                 }
             }
 
-            if (HudManager.Instance != null)
+            if (HudManager.Instance != null && HudManager.Instance.MapButton != null)
             {
-                if (HudManager.Instance.MapButton != null)
-                {
-                    HudManager.Instance.MapButton.gameObject.SetActive(true);
-                }
+                HudManager.Instance.MapButton.gameObject.SetActive(true);
             }
         }
         
@@ -235,6 +232,9 @@ public static class PelicanInteractionPatches
     }
 
     [HarmonyPatch(typeof(TownOfUsButton), nameof(TownOfUsButton.ClickHandler))]
+    [HarmonyPatch(typeof(KillButton), nameof(KillButton.DoClick))]
+    [HarmonyPatch(typeof(UseButton), nameof(UseButton.DoClick))]
+    [HarmonyPatch(typeof(ReportButton), nameof(ReportButton.DoClick))]
     [HarmonyPrefix]
     [HarmonyPriority(Priority.First)]
     public static bool TownOfUsButtonClickPrefix()
@@ -244,46 +244,10 @@ public static class PelicanInteractionPatches
         return true;
     }
 
-    // ==================== BLOCK SWALLOWED PLAYER ABILITIES ====================
-
-    [HarmonyPatch(typeof(KillButton), nameof(KillButton.DoClick))]
-    [HarmonyPrefix]
-    public static bool KillButtonPrefix()
-    {
-        var local = PlayerControl.LocalPlayer;
-        if (local != null && PelicanSystem.IsSwallowed(local.PlayerId)) return false;
-        return true;
-    }
-
-    [HarmonyPatch(typeof(UseButton), nameof(UseButton.DoClick))]
-    [HarmonyPrefix]
-    public static bool UseButtonPrefix()
-    {
-        var local = PlayerControl.LocalPlayer;
-        if (local != null && PelicanSystem.IsSwallowed(local.PlayerId)) return false;
-        return true;
-    }
-
-    [HarmonyPatch(typeof(ReportButton), nameof(ReportButton.DoClick))]
-    [HarmonyPrefix]
-    public static bool ReportButtonDoClickPrefix()
-    {
-        var local = PlayerControl.LocalPlayer;
-        if (local != null && PelicanSystem.IsSwallowed(local.PlayerId)) return false;
-        return true;
-    }
-
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CmdReportDeadBody))]
-    [HarmonyPrefix]
-    public static bool CmdReportBodyPrefix(PlayerControl __instance)
-    {
-        if (PelicanSystem.IsSwallowed(__instance.PlayerId)) return false;
-        return true;
-    }
-
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.ReportDeadBody))]
     [HarmonyPrefix]
-    public static bool ReportDeadBodyPrefix(PlayerControl __instance)
+    public static bool CmdReportBodyPrefix(PlayerControl __instance)
     {
         if (PelicanSystem.IsSwallowed(__instance.PlayerId)) return false;
         return true;

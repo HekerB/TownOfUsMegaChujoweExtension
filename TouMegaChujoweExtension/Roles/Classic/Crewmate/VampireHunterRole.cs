@@ -34,7 +34,7 @@ public sealed class VampireHunterRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITo
         (int)customRole.GetCount()! > 0 && (int)customRole.GetChance()! > 0;
 
 	public DoomableType DoomHintType => DoomableType.Relentless;
-    public string LocaleKey => "VampireHunter";
+    public static string LocaleKey => "VampireHunter";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Vampire Hunter");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");

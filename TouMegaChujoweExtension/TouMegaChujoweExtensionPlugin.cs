@@ -40,9 +40,9 @@ public partial class TouMegaChujoweExtensionPlugin : BasePlugin, IMiraPlugin
         ? "TOU Mega Ch**owe Extension"
         : "TOU Mega Chujowe Extension";
 
-    public string CustomOptionMenuNameOne => TownOfUs.Modules.Localization.TouLocale.Get("TOUMCETabOptionBetterRoles");
+    public string CustomOptionMenuNameOne => TouLocale.Get("TOUMCETabOptionBetterRoles");
 
-    public string CustomOptionMenuOneDescription => TownOfUs.Modules.Localization.TouLocale.Get("TOUMCETabOptionBetterRolesDesc");
+    public string CustomOptionMenuOneDescription => TouLocale.Get("TOUMCETabOptionBetterRolesDesc");
 
     public static bool IsDevBuild => false;
 
@@ -88,13 +88,13 @@ public partial class TouMegaChujoweExtensionPlugin : BasePlugin, IMiraPlugin
         Harmony = new Harmony(Id);
 
         ReactorCredits.Register(DisplayName, Version, IsDevBuild, ReactorCredits.AlwaysShow);
+        Modules.ExtensionLocale.SearchInternalLocale();
 
         IL2CPPChainloader.Instance.Finished += Modules.ExtensionLocale.SearchInternalLocale;
         IL2CPPChainloader.Instance.Finished += LawyerTeamChatRegistration.Register;
         IL2CPPChainloader.Instance.Finished += Patches.Roles.Lovers.LoverMeetingChatRegistration.Register;
         IL2CPPChainloader.Instance.Finished += Patches.Roles.Jackal.JackalTeamChatRegistration.Register;
         IL2CPPChainloader.Instance.Finished += Patches.Roles.Apocalypse.ApocalypseTeamChatRegistration.Register;
-        // IL2CPPChainloader.Instance.Finished += Patches.Roles.Agent.AgentTeamChatRegistration.Register;
         IL2CPPChainloader.Instance.Finished += Patches.Roles.Pelican.PelicanTargetBlockPatches.Init;
         IL2CPPChainloader.Instance.Finished += RegisterPerfectCommsIntegrationIfLoaded;
         IL2CPPChainloader.Instance.Finished += () => ExtensionModNewsFetcher.CheckForNews();
@@ -137,8 +137,18 @@ public partial class TouMegaChujoweExtensionPlugin : BasePlugin, IMiraPlugin
     {
         var assembly = Assembly.GetExecutingAssembly();
         var debugPath = GetPatchDebugPath();
+        var debugLog = new System.Text.StringBuilder();
+        var inv = System.Globalization.CultureInfo.InvariantCulture;
 
-        WritePatchDebugHeader(debugPath);
+        debugLog.AppendLine("==== TouMega patch debug start ====");
+        debugLog.AppendLine(inv, $"Time: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+        debugLog.AppendLine($"Plugin Id: {Id}");
+        debugLog.AppendLine($"Plugin Version: {Version}");
+        debugLog.AppendLine(inv, $"Debug Path: {debugPath}");
+        debugLog.AppendLine(inv, $"Divani loaded: {IsPluginLoaded("com.divani.mods")}");
+        debugLog.AppendLine(inv, $"TownOfUs loaded: {IsPluginLoaded(TownOfUsPlugin.Id)}");
+        debugLog.AppendLine(inv, $"MiraAPI loaded: {IsPluginLoaded(MiraApiPlugin.Id)}");
+        debugLog.AppendLine();
 
         var patchTypes = SafeReflection.GetTypesSafe(assembly)
             .Where(HasHarmonyPatch)
@@ -152,8 +162,8 @@ public partial class TouMegaChujoweExtensionPlugin : BasePlugin, IMiraPlugin
         var failedTypes = new List<string>();
         var skippedTypes = new List<string>();
 
-        AppendPatchDebug(debugPath, $"Found patch classes: {patchTypes.Count}");
-        AppendPatchDebug(debugPath, "");
+        debugLog.AppendLine(inv, $"Found patch classes: {patchTypes.Count}");
+        debugLog.AppendLine();
 
         foreach (var type in patchTypes)
         {
@@ -164,26 +174,27 @@ public partial class TouMegaChujoweExtensionPlugin : BasePlugin, IMiraPlugin
                 skipCount++;
                 skippedTypes.Add(typeName);
 
-                AppendPatchDebug(debugPath, $"SKIP: {typeName}");
+                debugLog.AppendLine(inv, $"SKIP: {typeName}");
                 Warning($"Skipped Harmony patch class: {typeName}");
                 continue;
             }
 
-            AppendPatchDebug(debugPath, $"PATCHING: {typeName}");
+            debugLog.AppendLine(inv, $"PATCHING: {typeName}");
 
             try
             {
                 Harmony.PatchAll(type);
 
                 successCount++;
-                AppendPatchDebug(debugPath, $"OK: {typeName}");
+                debugLog.AppendLine(inv, $"OK: {typeName}");
             }
             catch (Exception ex)
             {
                 failCount++;
                 failedTypes.Add(typeName);
 
-                AppendPatchDebug(debugPath,
+                debugLog.AppendLine(
+                    inv,
                     $"FAILED: {typeName}\n" +
                     $"{ex.GetType().FullName}: {ex.Message}\n" +
                     $"{ex.StackTrace}\n");
@@ -195,7 +206,8 @@ public partial class TouMegaChujoweExtensionPlugin : BasePlugin, IMiraPlugin
                 if (ex.InnerException != null)
                 {
                     Error($"Inner exception: {ex.InnerException.GetType().FullName}: {ex.InnerException.Message}");
-                    AppendPatchDebug(debugPath,
+                    debugLog.AppendLine(
+                        inv,
                         $"INNER: {ex.InnerException.GetType().FullName}: {ex.InnerException.Message}\n" +
                         $"{ex.InnerException.StackTrace}\n");
                 }
@@ -204,11 +216,21 @@ public partial class TouMegaChujoweExtensionPlugin : BasePlugin, IMiraPlugin
             }
         }
 
-        AppendPatchDebug(debugPath,
-            "\n==== TouMega patch debug finished ====\n" +
+        debugLog.AppendLine(
+            inv,
+            $"\n==== TouMega patch debug finished ====\n" +
             $"Patched: {successCount}\n" +
             $"Failed: {failCount}\n" +
-            $"Skipped: {skipCount}\n");
+            $"Skipped: {skipCount}");
+
+        try
+        {
+            File.WriteAllText(debugPath, debugLog.ToString());
+        }
+        catch (Exception ex)
+        {
+            Error($"Could not write patch debug log: {ex}");
+        }
 
         Info($"Harmony patching completed: {successCount} classes patched successfully, {failCount} classes had errors, {skipCount} classes skipped");
 
@@ -259,9 +281,9 @@ public partial class TouMegaChujoweExtensionPlugin : BasePlugin, IMiraPlugin
                 return Path.Combine(pluginFolder, "TouMegaPatchDebug.log");
             }
         }
-        catch
+        catch (Exception ex)
         {
-            // fallback
+            Debug($"Failed to get plugin folder path: {ex.Message}");
         }
 
         return Path.Combine(Environment.CurrentDirectory, "TouMegaPatchDebug.log");
@@ -297,39 +319,6 @@ public partial class TouMegaChujoweExtensionPlugin : BasePlugin, IMiraPlugin
         catch
         {
             return false;
-        }
-    }
-
-    private static void WritePatchDebugHeader(string debugPath)
-    {
-        try
-        {
-            File.WriteAllText(debugPath,
-                "==== TouMega patch debug start ====\n" +
-                $"Time: {DateTime.Now:yyyy-MM-dd HH:mm:ss}\n" +
-                $"Plugin Id: {Id}\n" +
-                $"Plugin Version: {Version}\n" +
-                $"Debug Path: {debugPath}\n" +
-                $"Divani loaded: {IsPluginLoaded("com.divani.mods")}\n" +
-                $"TownOfUs loaded: {IsPluginLoaded(TownOfUsPlugin.Id)}\n" +
-                $"MiraAPI loaded: {IsPluginLoaded(MiraApiPlugin.Id)}\n" +
-                "\n");
-        }
-        catch (Exception ex)
-        {
-            Error($"Could not write patch debug header: {ex}");
-        }
-    }
-
-    private static void AppendPatchDebug(string debugPath, string text)
-    {
-        try
-        {
-            File.AppendAllText(debugPath, text + "\n");
-        }
-        catch (Exception ex)
-        {
-            Error($"Could not append patch debug log: {ex}");
         }
     }
 }

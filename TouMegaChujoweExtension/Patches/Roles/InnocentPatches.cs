@@ -36,10 +36,10 @@ public static class InnocentPatches
     {
         if (evt.Target == null || evt.Source == null) return;
 
-        foreach (var marker in evt.Source.GetModifiers<InnocentTargetModifier>().ToArray())
+        foreach (var innocentPlayerId in evt.Source.GetModifiers<InnocentTargetModifier>().Select(marker => marker.InnocentPlayerId).ToArray())
         {
-            if (!InnocentRole.ActiveInnocents.TryGetValue(marker.InnocentPlayerId, out var innocent)) continue;
-            if (evt.Target.PlayerId == marker.InnocentPlayerId) continue;
+            if (!InnocentRole.ActiveInnocents.TryGetValue(innocentPlayerId, out var innocent)) continue;
+            if (evt.Target.PlayerId == innocentPlayerId) continue;
             if (!IsValidForcedVictim(evt.Target)) continue;
 
             innocent.BeginTauntWinWindow(evt.Source.PlayerId);
@@ -93,13 +93,13 @@ public static class InnocentPatches
 
             if (OptionGroupSingleton<InnocentOptions>.Instance.AfterWin.Value == (int)InnocentAfterWin.Nothing)
             {
-                DeathHandlerModifier.UpdateDeathHandlerImmediate(
+                TownOfUs.Modules.GameHistory.UpdatePlayerDeathData(
                     innocent.Player,
                     TouLocale.Get("DiedToWinning"),
-                    TownOfUs.Events.DeathEventHandlers.CurrentRound,
-                    DeathHandlerOverride.SetFalse,
+                    roundOfDeath: TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                    diedThisRound: TownOfUs.Modules.DeathHandlerOverride.SetFalse,
                     killedBy: innocent.Player.Data.PlayerName,
-                    lockInfo: DeathHandlerOverride.SetTrue);
+                    lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue);
 
                 if (innocent.Player.AmOwner)
                 {
@@ -204,7 +204,7 @@ public static class InnocentPatches
 
     private static bool IsValidForcedVictim(PlayerControl target) => target.IsCrewmate();
 
-    private static IEnumerable<InnocentRole> GetInnocents() => InnocentRole.ActiveInnocents.Values;
+    private static Dictionary<byte, InnocentRole>.ValueCollection GetInnocents() => InnocentRole.ActiveInnocents.Values;
 
     private static void StripAllInnocentTargetMarkers()
     {
@@ -315,11 +315,11 @@ public static class InnocentTauntMeetingDisplay
         var local = PlayerControl.LocalPlayer;
         if (local == null || row == null || local.Data == null) return false;
 
-        foreach (var marker in row.GetModifiers<InnocentTargetModifier>())
+        foreach (var innocentPlayerId in row.GetModifiers<InnocentTargetModifier>().Select(marker => marker.InnocentPlayerId))
         {
-            if (!InnocentRole.ActiveInnocents.TryGetValue(marker.InnocentPlayerId, out _)) continue;
+            if (!InnocentRole.ActiveInnocents.TryGetValue(innocentPlayerId, out _)) continue;
             if (local.Data.IsDead) return true;
-            if (local.PlayerId == marker.InnocentPlayerId) return true;
+            if (local.PlayerId == innocentPlayerId) return true;
         }
 
         return false;
@@ -337,7 +337,7 @@ public static class InnocentTauntMeetingDisplay
 }
 
 [HarmonyPatch(typeof(PlayerRoleTextExtensions), nameof(PlayerRoleTextExtensions.UpdateTargetColor),
-    [typeof(Color), typeof(PlayerControl), typeof(DataVisibility)])]
+    typeof(Color), typeof(PlayerControl), typeof(DataVisibility))]
 public static class InnocentTargetColorPatch
 {
     [HarmonyPostfix]

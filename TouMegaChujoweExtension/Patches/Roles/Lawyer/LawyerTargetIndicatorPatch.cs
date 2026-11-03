@@ -16,17 +16,6 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Patches.Roles.Lawyer;
 
-/// <summary>
-/// Patch to add target indicator for lawyer's client (similar to executioner target indicator).
-/// </summary>
-public static class LawyerTargetIndicatorPatch
-{
-    private const string Symbol = "§";
-}
-
-/// <summary>
-/// Patch to show lawyer's name to the client in their role description.
-/// </summary>
 [HarmonyPatch(typeof(TownOfUsEventHandlers), nameof(TownOfUsEventHandlers.IntroRoleRevealEventHandler))]
 public static class LawyerClientIntroPatch
 {

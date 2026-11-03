@@ -16,7 +16,7 @@ namespace TouMegaChujoweExtension.Patches.UI;
 [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
 public static class JackalButtonPositionPatch
 {
-    private static bool _wasJackal = false;
+    private static bool _wasJackal;
 
     [HarmonyPostfix]
     public static void Postfix()
@@ -25,17 +25,14 @@ public static class JackalButtonPositionPatch
 
         var isJackal = PlayerControl.LocalPlayer.IsRole<TouMegaChujoweExtension.Roles.Classic.Neutral.JackalRole>();
 
-        if (isJackal && !_wasJackal)
+        if (isJackal && !_wasJackal && MiraAPI.GameOptions.OptionGroupSingleton<JackalOptions>.Instance != null)
         {
-            if (MiraAPI.GameOptions.OptionGroupSingleton<JackalOptions>.Instance != null)
+            var canVent = MiraAPI.GameOptions.OptionGroupSingleton<JackalOptions>.Instance.CanVent ||
+                          (LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance != null && LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value);
+            var kill = MiraAPI.Hud.CustomButtonSingleton<JackalKillButton>.Instance;
+            if (kill != null)
             {
-                var canVent = MiraAPI.GameOptions.OptionGroupSingleton<JackalOptions>.Instance.CanVent || 
-                              (LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance != null && LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value);
-                var kill = MiraAPI.Hud.CustomButtonSingleton<JackalKillButton>.Instance;
-                if (kill != null)
-                {
-                    Reactor.Utilities.Coroutines.Start(MiscUtils.CoMoveButtonIndex(kill, !canVent));
-                }
+                Reactor.Utilities.Coroutines.Start(MiscUtils.CoMoveButtonIndex(kill, !canVent));
             }
         }
 

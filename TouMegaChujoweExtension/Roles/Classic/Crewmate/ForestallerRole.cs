@@ -15,7 +15,7 @@ public sealed class ForestallerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITown
 {
     public bool CanBeGuessed => Player == null || !Modules.ForestallerSystem.IsForestallerRevealed(Player.PlayerId);
     public DoomableType DoomHintType => DoomableType.Insight;
-    public string LocaleKey => "Forestaller";
+    public static string LocaleKey => "Forestaller";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Forestaller");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");

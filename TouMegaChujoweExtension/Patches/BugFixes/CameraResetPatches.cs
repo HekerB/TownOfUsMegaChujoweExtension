@@ -3,6 +3,7 @@ using UnityEngine;
 using MiraAPI.Hud;
 using TouMegaChujoweExtension.Buttons.Classic.Crewmate;
 using TouMegaChujoweExtension.Buttons.Classic.Impostor;
+using TouMegaChujoweExtension.Modules;
 
 namespace TouMegaChujoweExtension.Patches.BugFixes;
 
@@ -13,13 +14,38 @@ public static class CameraResetPatches
     {
         try
         {
+            InverterCameraBehaviour.ResetCameraImmediate();
+        }
+        catch (System.Exception ex)
+        {
+            Debug(ex.Message);
+        }
+
+        try
+        {
+            var inverterBtn = CustomButtonSingleton<InverterDisorientButton>.Instance;
+            if (inverterBtn != null)
+            {
+                inverterBtn.CloseMenu();
+            }
+        }
+        catch (System.Exception ex)
+        {
+            Debug(ex.Message);
+        }
+
+        try
+        {
             var falconBtn = CustomButtonSingleton<FalconZoomButton>.Instance;
             if (falconBtn != null)
             {
                 falconBtn.ResetCooldownAndOrEffect();
             }
         }
-        catch { }
+        catch (System.Exception ex)
+        {
+            Debug(ex.Message);
+        }
 
         try
         {
@@ -29,19 +55,22 @@ public static class CameraResetPatches
                 sniperBtn.ResetCooldownAndOrEffect();
             }
         }
-        catch { }
+        catch (System.Exception ex)
+        {
+            Debug(ex.Message);
+        }
 
         try
         {
-            foreach (var cam in Camera.allCameras)
+            foreach (var cam in Camera.allCameras.Where(cam => cam != null))
             {
-                if (cam != null)
-                {
-                    cam.orthographicSize = 3f;
-                }
+                cam.orthographicSize = 3f;
             }
         }
-        catch { }
+        catch (System.Exception ex)
+        {
+            Debug(ex.Message);
+        }
 
         try
         {
@@ -50,14 +79,20 @@ public static class CameraResetPatches
                 HudManager.Instance.ShadowQuad.gameObject.SetActive(true);
             }
         }
-        catch { }
+        catch (System.Exception ex)
+        {
+            Debug(ex.Message);
+        }
 
         try
         {
             ResolutionManager.ResolutionChanged?.Invoke(
                 (float)Screen.width / Screen.height, Screen.width, Screen.height, Screen.fullScreen);
         }
-        catch { }
+        catch (System.Exception ex)
+        {
+            Debug(ex.Message);
+        }
     }
 
     [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameEnd))]

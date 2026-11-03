@@ -38,7 +38,7 @@ public sealed class SoulCollectorRole(IntPtr cppPtr)
     public static bool DeathAnnounced { get; set; }
 
     public DoomableType DoomHintType => DoomableType.Death;
-    public string LocaleKey => "SoulCollector";
+    public static string LocaleKey => "SoulCollector";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Soul Collector");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -117,7 +117,7 @@ public sealed class SoulCollectorRole(IntPtr cppPtr)
         if (activeTargets.Count > 0)
         {
             var targetNames = string.Join(", ", activeTargets.Select(x => x.Data.PlayerName));
-            stringBuilder.AppendLine($"{roleColor}<b>Marked:</b></color> {targetNames}");
+            stringBuilder.AppendLine(CultureInfo.InvariantCulture, $"{roleColor}<b>Marked:</b></color> {targetNames}");
         }
 
         return stringBuilder;
@@ -155,18 +155,36 @@ public sealed class SoulCollectorRole(IntPtr cppPtr)
 
     public static int GetActiveMarkCount(byte soulCollectorId)
     {
-        return GetActiveMarkedPlayers(soulCollectorId).Count;
+        var count = 0;
+        foreach (var player in PlayerControl.AllPlayerControls)
+        {
+            if (player != null &&
+                !player.HasDied() &&
+                player.TryGetModifier<SoulReapedModifier>(out var mod) &&
+                mod.SoulCollectorId == soulCollectorId &&
+                !mod.IsExpired())
+            {
+                count++;
+            }
+        }
+        return count;
     }
 
     private static List<PlayerControl> GetActiveMarkedPlayers(byte soulCollectorId)
     {
-        return PlayerControl.AllPlayerControls.ToArray()
-            .Where(player => player != null &&
-                             !player.HasDied() &&
-                             player.TryGetModifier<SoulReapedModifier>(out var mod) &&
-                             mod.SoulCollectorId == soulCollectorId &&
-                             !mod.IsExpired())
-            .ToList();
+        var list = new List<PlayerControl>();
+        foreach (var player in PlayerControl.AllPlayerControls)
+        {
+            if (player != null &&
+                !player.HasDied() &&
+                player.TryGetModifier<SoulReapedModifier>(out var mod) &&
+                mod.SoulCollectorId == soulCollectorId &&
+                !mod.IsExpired())
+            {
+                list.Add(player);
+            }
+        }
+        return list;
     }
 
     [MethodRpc((uint)ExtensionRpc.SoulCollectorReap)]
@@ -194,7 +212,7 @@ public sealed class SoulCollectorRole(IntPtr cppPtr)
 
         target.AddModifier<SoulReapedModifier>(
             soulCollector.PlayerId,
-            DeathEventHandlers.CurrentRound,
+            TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
             (int)options.ReapDurationRounds);
     }
 
@@ -242,7 +260,7 @@ public sealed class SoulCollectorRole(IntPtr cppPtr)
 
         PendingDeathAnnouncement = false;
         DeathAnnounced = true;
-        var msg = TouLocale.GetParsed("ExtensionRoleSoulCollectorDeathAnnouncement", "The final soul has been claimed.\\%nl\\%\\%color=#202020FF\\%Death\\%/color\\%, Horseman of the Apocalypse, has emerged!");
+        var msg = TouLocale.GetParsed("ExtensionRoleSoulCollectorDeathAnnouncement", "The final soul has been claimed.\n<color=#202020FF>Death</color>, Horseman of the Apocalypse, has emerged!");
         var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TownOfUsColors.SoulCollector)}>{TouLocale.Get("ExtensionRoleSoulCollectorDeathAnnouncementTitle", "Death Warning")}</color>";
 
         TouMegaChujoweExtension.Modules.RoleAlertUtils.ShowRoleAlert(

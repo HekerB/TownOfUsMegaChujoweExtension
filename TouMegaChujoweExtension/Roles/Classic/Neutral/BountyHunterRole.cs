@@ -23,7 +23,7 @@ public sealed class BountyHunterRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable, IContinuesGame
 {
     public DoomableType DoomHintType => DoomableType.Fearmonger;
-    public string LocaleKey => "BountyHunter";
+    public static string LocaleKey => "BountyHunter";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -111,7 +111,7 @@ public sealed class BountyHunterRole(IntPtr cppPtr)
 
     public void OffsetButtons()
     {
-        var canVent = LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var bounty = MiraAPI.Hud.CustomButtonSingleton<BountyHunterKillButton>.Instance;
         Reactor.Utilities.Coroutines.Start(MiscUtils.CoMoveButtonIndex(bounty, !canVent));
     }
@@ -293,13 +293,13 @@ public sealed class BountyHunterRole(IntPtr cppPtr)
 
                 if (player.AmOwner)
                 {
-                    DeathHandlerModifier.RpcUpdateLocalDeathHandler(
+                    TownOfUs.Modules.GameHistory.RpcUpdateLocalDeathHandler(
+                        player,
                         player,
                         "DiedToWinning",
-                        TownOfUs.Events.DeathEventHandlers.CurrentRound,
-                        DeathHandlerOverride.SetFalse,
-                        killedBy: player,
-                        lockInfo: DeathHandlerOverride.SetTrue);
+                        TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                        TownOfUs.Modules.DeathHandlerOverride.SetFalse,
+                        lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue);
                     player.RpcPlayerExile();
                 }
             }
@@ -335,24 +335,24 @@ public sealed class BountyHunterRole(IntPtr cppPtr)
     {
         if (victim != null)
         {
-            DeathHandlerModifier.UpdateDeathHandlerImmediate(
+            TownOfUs.Modules.GameHistory.UpdatePlayerDeathData(
                 victim,
                 TouLocale.Get("BountyHunterWrongVictim", "Wrong Victim"),
-                TownOfUs.Events.DeathEventHandlers.CurrentRound,
-                DeathHandlerOverride.SetTrue,
-                "null",
-                DeathHandlerOverride.SetTrue);
+                roundOfDeath: TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                diedThisRound: TownOfUs.Modules.DeathHandlerOverride.SetTrue,
+                killedBy: "null",
+                lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue);
         }
 
         if (bh != null)
         {
-            DeathHandlerModifier.UpdateDeathHandlerImmediate(
+            TownOfUs.Modules.GameHistory.UpdatePlayerDeathData(
                 bh,
                 TouLocale.Get("DiedToSuicideBountyHunter", "Guild Execution"),
-                TownOfUs.Events.DeathEventHandlers.CurrentRound,
-                DeathHandlerOverride.SetTrue,
-                "null",
-                DeathHandlerOverride.SetTrue);
+                roundOfDeath: TownOfUs.Modules.Components.HudManagerHelper.Instance.CurrentRound,
+                diedThisRound: TownOfUs.Modules.DeathHandlerOverride.SetTrue,
+                killedBy: "null",
+                lockInfo: TownOfUs.Modules.DeathHandlerOverride.SetTrue);
 
             if (bh.AmOwner)
             {

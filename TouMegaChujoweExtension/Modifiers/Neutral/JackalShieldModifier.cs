@@ -15,7 +15,7 @@ public sealed class JackalShieldModifier : BaseModifier
 
 
     // Use property instead of override if BaseModifier doesn't have it
-    public string LocaleKey => "JackalShield";
+    public static string LocaleKey => "JackalShield";
     
     // BaseModifier usually uses GetDescription() for UI
     public override string GetDescription() => TouLocale.Get("ExtensionJackalShieldModifierDesc");

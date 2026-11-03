@@ -97,6 +97,26 @@ public sealed class VultureBodyArrowModifier(DeadBody deadBody, byte bodyId) : T
     private static Vector3[]? _cachedElevators;
     private static int _lastMapId = -1;
 
+    private static Vector3[]? GetCachedElevators()
+    {
+        var currentMapId = GameOptionsManager.Instance.currentNormalGameOptions.MapId;
+        if (_cachedElevators == null || _lastMapId != currentMapId)
+        {
+            var consoles = Object.FindObjectsOfType<Console>();
+            var elevators = new List<Vector3>();
+            foreach (var console in consoles)
+            {
+                if (console != null && console.name != null && console.name.Contains("Elevator", System.StringComparison.OrdinalIgnoreCase))
+                {
+                    elevators.Add(console.transform.position);
+                }
+            }
+            _cachedElevators = elevators.ToArray();
+            _lastMapId = currentMapId;
+        }
+        return _cachedElevators;
+    }
+
     private Vector3? FindNearestElevator()
     {
         if (!ModCompatibility.IsSubmerged())
@@ -104,36 +124,23 @@ public sealed class VultureBodyArrowModifier(DeadBody deadBody, byte bodyId) : T
             return null;
         }
 
-        var currentMapId = GameOptionsManager.Instance.currentNormalGameOptions.MapId;
-        if (_cachedElevators == null || _lastMapId != currentMapId)
+        Vector3[]? elevators;
+        try
         {
-            try
-            {
-                var consoles = Object.FindObjectsOfType<Console>();
-                var elevators = new List<Vector3>();
-                foreach (var console in consoles)
-                {
-                    if (console != null && console.name != null && console.name.Contains("Elevator", System.StringComparison.OrdinalIgnoreCase))
-                    {
-                        elevators.Add(console.transform.position);
-                    }
-                }
-                _cachedElevators = elevators.ToArray();
-                _lastMapId = currentMapId;
-            }
-            catch
-            {
-                return new Vector3(0f, -7f, 0f);
-            }
+            elevators = GetCachedElevators();
+        }
+        catch
+        {
+            return new Vector3(0f, -7f, 0f);
         }
 
-        if (_cachedElevators == null || _cachedElevators.Length == 0) return null;
+        if (elevators == null || elevators.Length == 0) return null;
 
         var playerPos = Player.transform.position;
         Vector3? closest = null;
         float minDist = float.MaxValue;
 
-        foreach (var elevator in _cachedElevators)
+        foreach (var elevator in elevators)
         {
             float dist = Vector3.Distance(playerPos, elevator);
             if (dist < minDist)

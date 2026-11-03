@@ -121,7 +121,7 @@ public sealed class DoppelgangerKillButton : TownOfUsKillRoleButton<Doppelganger
             return;
         }
 
-        if (role.HasInfiniteSteals)
+        if (DoppelgangerRole.HasInfiniteSteals)
         {
             Button.usesRemainingText.gameObject.SetActive(false);
             Button.usesRemainingSprite.gameObject.SetActive(false);

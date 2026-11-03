@@ -116,7 +116,7 @@ public static class TimeLordFixesPatch
             for (int i = revives.Count - 1; i >= 0; i--)
             {
                 var entry = revives[i];
-                var deadPlayer = GameHistory.KilledPlayers.ToArray().FirstOrDefault(x => x.VictimId == entry.Item1);
+                var deadPlayer = GameHistory.KilledPlayers.FirstOrDefault(x => x.VictimId == entry.Item1);
                 if (deadPlayer != null && deadPlayer.KillTime < cutoff)
                 {
                     revives.RemoveAt(i);

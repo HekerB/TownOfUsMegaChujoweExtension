@@ -20,20 +20,13 @@ public sealed class DetonatorBombModifier : BaseModifier
         _detonator = detonator;
     }
 
-    public override void OnActivate()
-    {
-        base.OnActivate();
-    }
-
     public override void FixedUpdate()
     {
         base.FixedUpdate();
         
-        if (Player == null || Player.HasDied() || MeetingHud.Instance || _detonator == null || _detonator.HasDied())
+        if (Player != null && (Player.HasDied() || MeetingHud.Instance || _detonator == null || _detonator.HasDied()))
         {
-            if (Player != null) Player.RemoveModifier(this);
-            return;
+            Player.RemoveModifier(this);
         }
     }
-
 }

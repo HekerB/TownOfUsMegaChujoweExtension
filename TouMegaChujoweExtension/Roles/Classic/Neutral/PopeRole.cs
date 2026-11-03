@@ -27,7 +27,7 @@ namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 public sealed class PopeRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Fearmonger;
-    public string LocaleKey => "Pope";
+    public static string LocaleKey => "Pope";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
@@ -66,7 +66,7 @@ public sealed class PopeRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole
 
     public void OffsetButtons()
     {
-        var canVent = LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var canonize = MiraAPI.Hud.CustomButtonSingleton<PopeCanonizeButton>.Instance;
         var judgement = MiraAPI.Hud.CustomButtonSingleton<PopeJudgementButton>.Instance;
 
@@ -105,7 +105,7 @@ public sealed class PopeRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole
     {
         var stringB = ITownOfUsRole.SetNewTabText(this);
         var alivePlayers = PlayerControl.AllPlayerControls.ToArray()
-            .Where(x => !DeathHandlerModifier.IsFullyDead(x)).ToList();
+            .Where(x => !TownOfUs.Modules.GameHistory.IsFullyDead(x)).ToList();
 
         var canonized = alivePlayers
             .Where(p => p.HasModifier<PopeCanonizedModifier>())

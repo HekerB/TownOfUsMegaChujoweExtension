@@ -1,7 +1,8 @@
+#if FALSE
 using UnityEngine.TextCore;
 using UnityEngine;
 
-/*using TMPro;
+using TMPro;
 
 namespace TouMegaChujoweExtension.Modules;
 
@@ -63,7 +64,8 @@ public static class TMPSpriteHelper
 
         return _toumceSpriteAsset;
     }
-}*/
+}
+#endif
 // who would have thought that will not work
 
 

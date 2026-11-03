@@ -15,7 +15,7 @@ namespace TouMegaChujoweExtension.Modifiers.Crewmate;
 
 public sealed class PublicityModifier : TouGameModifier, IWikiDiscoverable, IColoredModifier, IGuessable
 {
-    public override string LocaleKey => "Publicity";
+    public static string LocaleKey => "Publicity";
     public override string ModifierName => TouLocale.Get($"ExtensionModifier{LocaleKey}");
     public override string IntroInfo => TouLocale.GetParsed($"ExtensionModifier{LocaleKey}IntroBlurb");
     public override LoadableAsset<Sprite>? ModifierIcon => TouExtensionModifierIcons.PublicityVoteModifierIcon;

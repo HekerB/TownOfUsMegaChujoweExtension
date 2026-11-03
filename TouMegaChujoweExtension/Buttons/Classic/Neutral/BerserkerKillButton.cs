@@ -26,7 +26,7 @@ public sealed class BerserkerKillButton : TownOfUsKillRoleButton<BerserkerRole, 
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override Color TextOutlineColor => (PlayerControl.LocalPlayer == null ? null : Role)?.RoleColor ?? TouExtensionColors.Berserker;
     public override float Cooldown => Math.Clamp(((PlayerControl.LocalPlayer == null ? null : Role)?.GetKillCooldown() ?? OptionGroupSingleton<BerserkerOptions>.Instance.InitialKillCooldown) + MapCooldown, 5f, 120f);
-    public override LoadableAsset<Sprite> Sprite => (PlayerControl.LocalPlayer == null ? null : Role)?.IsWar == true ? TouNeutAssets.WerewolfKillSprite : TouAssets.KillSprite;
+    public override LoadableAsset<Sprite> Sprite => PlayerControl.LocalPlayer != null && Role?.IsWar == true ? TouNeutAssets.WerewolfKillSprite : TouAssets.KillSprite;
     public override float Distance => GameManager.Instance.LogicOptions.GetKillDistance();
     public override bool ShouldPauseInVent => true;
     public override int MaxUses => Math.Max(1, (int)OptionGroupSingleton<BerserkerOptions>.Instance.KillsNeededToTransform);
@@ -35,11 +35,6 @@ public sealed class BerserkerKillButton : TownOfUsKillRoleButton<BerserkerRole, 
     public void SetDiseasedTimer(float multiplier)
     {
         SetTimer(Cooldown * multiplier);
-    }
-
-    public override bool CanUse()
-    {
-        return base.CanUse();
     }
 
     public override void CreateButton(Transform parent)

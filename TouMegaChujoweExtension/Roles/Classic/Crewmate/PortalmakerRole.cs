@@ -26,7 +26,7 @@ public sealed class PortalmakerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITown
 {
     public DoomableType DoomHintType => DoomableType.Trickster;
 
-    public string LocaleKey => "Portalmaker";
+    public static string LocaleKey => "Portalmaker";
     public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Portalmaker");
     public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");

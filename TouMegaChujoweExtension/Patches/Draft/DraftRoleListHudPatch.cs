@@ -20,7 +20,6 @@ namespace TouMegaChujoweExtension.Patches.Draft;
 public static class DraftRoleListHudPatch
 {
     private const string DraftModeTitleColor = "#FF9999";
-    private const string DraftDisabledColor = "#FF2222";
     private const string DraftStatusMarker = "<link=\"TOUMCE_DRAFT_STATUS\">";
     private const string DraftStatusMarkerEnd = "</link>";
 
