@@ -11,7 +11,7 @@ namespace TouMegaChujoweExtension.Modifiers.Neutral;
 
 public sealed class FamineStarveRevealModifier : BaseRevealModifier
 {
-    public override string ModifierName => TouLocale.Get("ExtensionModifierFamineStarveReveal", "Starvation Mark");
+    public override string ModifierName => MiraLocaleManager.Get("ExtensionModifierFamineStarveReveal", "Starvation Mark");
     public override string ExtraNameText { get; set; } = $" {TouExtensionColors.Famine.ToTextColor()}†</color>";
     public override Color? NameColor { get; set; } = TouExtensionColors.Famine;
 

@@ -63,7 +63,7 @@ public static class JackalTeamChatRegistration
             },
             GetDisplayText = () =>
             {
-                return TouLocale.Get("ExtensionGeneralJackalChatDisplayName", "Recruits Chat");
+                return MiraLocaleManager.Get("ExtensionGeneralJackalChatDisplayName", "Recruits Chat");
             },
             DisplayTextColor = TouExtensionColors.Jackal,
             BackgroundColor = new Color(0.1f, 0.1f, 0.1f, 0.8f),

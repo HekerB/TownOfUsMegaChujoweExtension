@@ -13,19 +13,19 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 
-public sealed class EvokerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class EvokerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Hunter;
     public string LocaleKey => "Evoker";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Evoker");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Evoker");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
 	public override bool IsAffectedByComms => false;
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
                MiscUtils.AppendOptionsText(GetType());
     }
 
@@ -62,11 +62,11 @@ public sealed class EvokerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
     [HideFromIl2Cpp]
     public List<CustomButtonWikiDescription> Abilities =>
     [
-        new(TouLocale.GetParsed($"ExtensionRole{LocaleKey}Blind", "Blind"),
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}BlindWikiDescription"),
+        new(ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Blind", "Blind"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}BlindWikiDescription"),
             TouExtensionCrewAssets.EvokerBlindButtonSprite),
-            new(TouLocale.GetParsed($"ExtensionRole{LocaleKey}Verify", "Verify"),
-                TouLocale.GetParsed($"ExtensionRole{LocaleKey}VerifyWikiDescription"),
+            new(ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Verify", "Verify"),
+                ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}VerifyWikiDescription"),
                 TouNeutAssets.InquireSprite)
         ];
 
@@ -111,7 +111,7 @@ public static void RpcEvokerBlind(PlayerControl evoker, float duration)
         var stringB = ITownOfUsRole.SetNewTabText(this);
         if (VerifiedRecords.Count != 0)
         {
-            stringB.AppendLine($"\n<b>{TouLocale.Get("ExtensionRoleEvokerTabHeader", "Verified Players:")}</b>");
+            stringB.AppendLine($"\n<b>{MiraLocaleManager.Get("ExtensionRoleEvokerTabHeader", "Verified Players:")}</b>");
             foreach (var record in VerifiedRecords)
             {
                 stringB.AppendLine($"<b><size=70%>{record}</size></b>");

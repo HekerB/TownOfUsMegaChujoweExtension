@@ -21,7 +21,7 @@ public sealed class RcXdDeployButton : TownOfUsKillRoleButton<RcXdRole>, IDiseas
 
     private const float WallDetectRadius = 0.3f;
 
-    public override string Name => TouLocale.Get("ExtensionRoleRcXdDeploy", "Deploy");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleRcXdDeploy", "Deploy");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => Palette.ImpostorRed;
     public override float Cooldown => PlayerControl.LocalPlayer?.GetKillCooldown() ?? 25f;
@@ -51,7 +51,7 @@ public sealed class RcXdDeployButton : TownOfUsKillRoleButton<RcXdRole>, IDiseas
         if (_isNearWall) return false;
 
         if (!OptionGroupSingleton<RcXdOptions>.Instance.CanUseInFirstRound &&
-            TownOfUs.Events.DeathEventHandlers.CurrentRound <= 1)
+            HudManagerHelper.Instance.CurrentRound <= 1)
         {
             return false;
         }
@@ -112,7 +112,7 @@ public sealed class RcXdDeployButton : TownOfUsKillRoleButton<RcXdRole>, IDiseas
         _driving = true;
         _deployGrace = 0.5f;
         OverrideSprite(TouImpAssets.HexBombSprite.LoadAsset());
-        OverrideName(TouLocale.Get("ExtensionRoleRcXdDetonate", "Detonate"));
+        OverrideName(MiraLocaleManager.Get("ExtensionRoleRcXdDetonate", "Detonate"));
 
         // Zablokuj kill na czas jazdy
         PlayerControl.LocalPlayer.killTimer = EffectDuration + 1f;
@@ -139,7 +139,7 @@ public sealed class RcXdDeployButton : TownOfUsKillRoleButton<RcXdRole>, IDiseas
         _isNearWall = false;
         EffectActive = false;
         OverrideSprite(Sprite.LoadAsset());
-        OverrideName(TouLocale.Get("ExtensionRoleRcXdDeploy", "Deploy"));
+        OverrideName(MiraLocaleManager.Get("ExtensionRoleRcXdDeploy", "Deploy"));
         Timer = Cooldown;
         PlayerControl.LocalPlayer.SetKillTimer(PlayerControl.LocalPlayer.GetKillCooldown());
     }

@@ -20,8 +20,8 @@ public sealed class InjectedSlownessModifier(float duration, InjectorEffectDurat
     {
         if (isInjected) return "Injected (Slowness)";
         return durationType == InjectorEffectDurationType.AllGame
-            ? TouLocale.Get("ModifierNameSlowness", "Slowness")
-            : TouLocale.Get("ModifierNameTemporarySlowness", "Temporary slowness");
+            ? MiraLocaleManager.Get("ModifierNameSlowness", "Slowness")
+            : MiraLocaleManager.Get("ModifierNameTemporarySlowness", "Temporary slowness");
     }
 
     public Guid InjectionId { get; set; }
@@ -55,7 +55,7 @@ public sealed class InjectedSlownessModifier(float duration, InjectorEffectDurat
 
     public string GetEffectDescription()
     {
-        return TouLocale.GetParsed("ExtensionInjectorEffectDescriptionSlowness", "0.5x speed");
+        return ExtensionLocale.GetParsed("ExtensionInjectorEffectDescriptionSlowness", "0.5x speed");
     }
 
     public override void OnMeetingStart()

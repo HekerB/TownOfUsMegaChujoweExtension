@@ -1,3 +1,4 @@
+using TownOfUs.Modules;
 using HarmonyLib;
 using MiraAPI.Events.Vanilla.Gameplay;
 using MiraAPI.Events.Vanilla.Player;
@@ -12,6 +13,7 @@ using TownOfUs.Utilities;
 
 namespace TouMegaChujoweExtension.Events.Neutral;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class SerialKillerEvents
 {
     [RegisterEvent]
@@ -60,16 +62,17 @@ public static class SerialKillerEvents
 
         if (source.AmOwner)
         {
-            DeathHandlerModifier.UpdateDeathHandlerImmediate(
-                target,
-                TouLocale.Get("DiedToSerialKiller"),
-                DeathEventHandlers.CurrentRound,
-                (!MeetingHud.Instance && !ExileController.Instance)
+            GameHistory.UpdatePlayerDeathData(
+                player: target,
+                causeOfDeath: MiraLocaleManager.Get("DiedToSerialKiller"),
+                roundOfDeath: HudManagerHelper.Instance.CurrentRound,
+                diedThisRound: (!MeetingHud.Instance && !ExileController.Instance)
                     ? DeathHandlerOverride.SetTrue
                     : DeathHandlerOverride.SetFalse,
-                TouLocale.GetParsed("DiedByStringBasic")
+                killedBy: ExtensionLocale.GetParsed("DiedByStringBasic")
                     .Replace("<player>", source.Data.PlayerName),
-                lockInfo: DeathHandlerOverride.SetTrue
+                lockInfo: DeathHandlerOverride.SetTrue,
+                additionalDelayTime: 0f
             );
         }
     }

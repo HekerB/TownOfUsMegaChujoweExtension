@@ -118,7 +118,7 @@ public static class PerfectCommsIntegration
         bridge.RegisterHostOption(ModId, ApocalypseVoice, Label(TouExtensionColors.Death, "Apocalypse", "Horsemen Radio"), true);
 
         bridge.RegisterHostOption(ModId, EvokerMufflesHearing, Label(TouExtensionColors.Evoker, "Evoker", "Blindness Muffles Hearing"), true);
-        bridge.RegisterHostOption(ModId, MuteMorphedPlayers, Label(Palette.ImpostorRed, TouLocale.Get("ExtensionOptionPCMorphedCamouflagedGroup", "Morphed"), TouLocale.Get("ExtensionOptionPCMorphedCamouflagedMute", "Stay Muted")), true);
+        bridge.RegisterHostOption(ModId, MuteMorphedPlayers, Label(Palette.ImpostorRed, MiraLocaleManager.Get("ExtensionOptionPCMorphedCamouflagedGroup", "Morphed"), MiraLocaleManager.Get("ExtensionOptionPCMorphedCamouflagedMute", "Stay Muted")), true);
         bridge.RegisterHostEnumOption(
             ModId,
             SpiritMasterGhostVoice,
@@ -211,7 +211,8 @@ public static class PerfectCommsIntegration
 
     private static bool IsVoodooMutedForVoice(VoiceContext ctx)
     {
-        bool hasActiveCurse = ctx.Player!.HasModifier<VoodooMutedModifier>();
+        if (ctx.Player == null) return false;
+        bool hasActiveCurse = ctx.Player.HasModifier<VoodooMutedModifier>();
         if (ctx.Phase == VoicePhase.Meeting)
         {
             if (hasActiveCurse)
@@ -227,7 +228,7 @@ public static class PerfectCommsIntegration
             return false;
         }
 
-        if (!ctx.GetOption(VoodooMuteNextRound))
+        if (ctx.Player == null || !ctx.GetOption(VoodooMuteNextRound))
         {
             nextRoundVoodooMutedPlayers.Clear();
             return false;
@@ -270,12 +271,12 @@ public static class PerfectCommsIntegration
     private static object? ResolvePelicanChannelObject(object context)
     {
         var ctx = new VoiceContext(context);
-        if (!ctx.GetOption(PelicanBellyVoice) || !IsLiveVoicePhase(ctx) || ctx.IsDead)
+        if (ctx.Player == null || !ctx.GetOption(PelicanBellyVoice) || !IsLiveVoicePhase(ctx) || ctx.IsDead)
         {
             return null;
         }
 
-        byte playerId = ctx.Player!.PlayerId;
+        byte playerId = ctx.Player.PlayerId;
         byte? pelicanId = PelicanSystem.GetPelicanOf(playerId);
         if (pelicanId.HasValue)
         {
@@ -293,7 +294,7 @@ public static class PerfectCommsIntegration
     private static object? ResolveSpiritMasterChannelObject(object context)
     {
         var ctx = new VoiceContext(context);
-        if (!IsLiveVoicePhase(ctx))
+        if (ctx.Player == null || !IsLiveVoicePhase(ctx))
         {
             return null;
         }
@@ -304,12 +305,12 @@ public static class PerfectCommsIntegration
             return null;
         }
 
-        if (!ctx.IsDead && ctx.Player!.GetRole<SpiritMasterRole>() is { MediatedPlayers.Count: > 0 })
+        if (!ctx.IsDead && ctx.Player.GetRole<SpiritMasterRole>() is { MediatedPlayers.Count: > 0 })
         {
             return Radio($"spirit-master:{ctx.Player.PlayerId}");
         }
 
-        if (ctx.Player!.TryGetModifier<SpiritMasterMediatedModifier>(out var mediated))
+        if (ctx.Player.TryGetModifier<SpiritMasterMediatedModifier>(out var mediated))
         {
             return Radio($"spirit-master:{mediated.SpiritMasterId}");
         }
@@ -320,12 +321,12 @@ public static class PerfectCommsIntegration
     private static object? ResolveLawyerChannelObject(object context)
     {
         var ctx = new VoiceContext(context);
-        if (!ctx.GetOption(LawyerClientVoice) || !IsLiveVoicePhase(ctx) || ctx.IsDead)
+        if (ctx.Player == null || !ctx.GetOption(LawyerClientVoice) || !IsLiveVoicePhase(ctx) || ctx.IsDead)
         {
             return null;
         }
 
-        if (ctx.Player!.IsRole<LawyerRole>() && LawyerUtils.GetClientForLawyer(ctx.Player) != null)
+        if (ctx.Player.IsRole<LawyerRole>() && LawyerUtils.GetClientForLawyer(ctx.Player) != null)
         {
             return Radio($"lawyer:{ctx.Player.PlayerId}");
         }
@@ -337,12 +338,12 @@ public static class PerfectCommsIntegration
     private static object? ResolveRecruitChannelObject(object context)
     {
         var ctx = new VoiceContext(context);
-        if (!ctx.GetOption(RecruitVoice) || !IsLiveVoicePhase(ctx) || ctx.IsDead)
+        if (ctx.Player == null || !ctx.GetOption(RecruitVoice) || !IsLiveVoicePhase(ctx) || ctx.IsDead)
         {
             return null;
         }
 
-        if (ctx.Player!.IsRole<JackalRole>())
+        if (ctx.Player.IsRole<JackalRole>())
         {
             return Radio($"jackal:{ctx.Player.PlayerId}");
         }
@@ -356,7 +357,7 @@ public static class PerfectCommsIntegration
     private static object? ResolveApocalypseChannelObject(object context)
     {
         var ctx = new VoiceContext(context);
-        if (!ctx.GetOption(ApocalypseVoice) || !IsLiveVoicePhase(ctx) || ctx.IsDead)
+        if (ctx.Player == null || !ctx.GetOption(ApocalypseVoice) || !IsLiveVoicePhase(ctx) || ctx.IsDead)
         {
             return null;
         }

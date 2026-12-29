@@ -189,7 +189,7 @@ public static class ForestallerSystem
 
     private static void ShowSabotagesDisabledAnnouncement()
     {
-        var msg = TownOfUs.Modules.Localization.TouLocale.GetParsed(
+        var msg = ExtensionLocale.GetParsed(
             "ExtensionForestallerSabotagesDisabledAnnouncement",
             "Forestaller has completed all tasks. Sabotages are now disabled.");
 

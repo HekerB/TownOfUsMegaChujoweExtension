@@ -20,7 +20,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 
-public sealed class VampireHunterRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITouCrewRole, IWikiDiscoverable, ISpawnChange, IDoomable, IGuessable
+public sealed class VampireHunterRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITouCrewRole, IExtensionRole, IWikiDiscoverable, ISpawnChange, IDoomable, IGuessable
 {
     public int FailedStakes { get; set; }
     public int SuccessfulStakes { get; set; }
@@ -35,13 +35,13 @@ public sealed class VampireHunterRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITo
 
 	public DoomableType DoomHintType => DoomableType.Relentless;
     public string LocaleKey => "VampireHunter";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Vampire Hunter");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Vampire Hunter");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
                MiscUtils.AppendOptionsText(GetType());
     }
 
@@ -53,8 +53,8 @@ public sealed class VampireHunterRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITo
             return
             [
                 new(
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}Stake", "Stake"),
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}StakeWikiDescription"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Stake", "Stake"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}StakeWikiDescription"),
                     TouExtensionCrewAssets.StakeButtonIcon)
             ];
         }

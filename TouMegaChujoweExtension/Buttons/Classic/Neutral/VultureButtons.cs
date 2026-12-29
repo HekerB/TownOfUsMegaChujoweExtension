@@ -16,7 +16,7 @@ public sealed class VultureEatButton : TownOfUsRoleButton<VultureRole, DeadBody>
 {
     private bool _isChanneling;
 
-    public override string Name => TouLocale.GetParsed("ExtensionRoleVultureEat", "Eat");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleVultureEat", "Eat");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Vulture;
     public override float Cooldown => Math.Clamp(OptionGroupSingleton<VultureOptions>.Instance.EatCooldown + MapCooldown, 5f, 120f);
@@ -154,7 +154,7 @@ public sealed class VultureEatButton : TownOfUsRoleButton<VultureRole, DeadBody>
 
 public sealed class VultureScavengeButton : TownOfUsRoleButton<VultureRole>
 {
-    public override string Name => TouLocale.GetParsed("ExtensionRoleVultureScavenge", "Scavenge");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleVultureScavenge", "Scavenge");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Vulture;
     public override float Cooldown => Math.Clamp(OptionGroupSingleton<VultureOptions>.Instance.ScavengeCooldown.Value + MapCooldown, 5f, 120f);

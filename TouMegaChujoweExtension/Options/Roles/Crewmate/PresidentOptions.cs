@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Crewmate;
 
 public sealed class PresidentOptions : AbstractOptionGroup<PresidentRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRolePresident", "President");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRolePresident", "President");
 
     [ModdedNumberOption("ExtensionOptionPresidentStartingVoteBank", 0f, 10f, 1f, MiraNumberSuffixes.None)]
     public float StartingVoteBank { get; set; } = 2f;

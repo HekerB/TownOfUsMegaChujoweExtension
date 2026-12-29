@@ -24,7 +24,8 @@ public sealed class SpitefulModifierOptions : AbstractOptionGroup<SpitefulModifi
 {
     public override string GroupName => "Spiteful";
     public override Color GroupColor => Palette.ImpostorRoleHeaderRed;
-    public override bool ShowInModifiersMenu => true;
+    public override MenuCategory ParentMenu => MenuCategory.Modifiers;
+    public override Func<bool> GroupVisible => () => TownOfUs.Options.RoleOptions.IsClassicRoleAssignment;
     public override uint GroupPriority => 51;
 
     public ModdedNumberOption SpitefulImpact { get; } =
@@ -38,7 +39,7 @@ public sealed class SpitefulModifierOptions : AbstractOptionGroup<SpitefulModifi
     ];
 
     public ModdedEnumOption<SpitefulEffectType> SpitefulEffectType { get; } =
-        new("ExtensionModifierSpitefulEffectType", SpitefulEffectTypeEnum.IncreasedCooldowns, SpitefulEffectTypeValues);
+        new("ExtensionModifierSpitefulEffectType", SpitefulEffectTypeEnum.IncreasedCooldowns, allowedValues: null, values: SpitefulEffectTypeValues);
 
     private static readonly string[] SpitefulDurationTypeValues =
     [
@@ -47,7 +48,7 @@ public sealed class SpitefulModifierOptions : AbstractOptionGroup<SpitefulModifi
     ];
 
     public ModdedEnumOption<SpitefulDurationType> SpitefulDurationType { get; } =
-        new("ExtensionModifierSpitefulDurationType", SpitefulDurationTypeEnum.RestOfGame, SpitefulDurationTypeValues);
+        new("ExtensionModifierSpitefulDurationType", SpitefulDurationTypeEnum.RestOfGame, allowedValues: null, values: SpitefulDurationTypeValues);
 
     public ModdedNumberOption SpitefulRoundCount { get; } =
         new("ExtensionModifierSpitefulRoundCount", 1f, 1f, 5f, 1f, MiraNumberSuffixes.None)

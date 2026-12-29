@@ -16,19 +16,19 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 
-public sealed class FalconRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class FalconRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Insight;
     public string LocaleKey => "Falcon";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
 	public override bool IsAffectedByComms => false;
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     [HideFromIl2Cpp]
@@ -39,8 +39,8 @@ public sealed class FalconRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
             return
             [
                 new(
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}Zoom", "Zoom"),
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}ZoomWikiDescription"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Zoom", "Zoom"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}ZoomWikiDescription"),
                     TouExtensionCrewAssets.ZoomOutButtonSprite)
             ];
         }

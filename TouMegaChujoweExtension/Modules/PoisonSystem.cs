@@ -57,8 +57,6 @@ public static class PoisonSystem
 
     public static bool IsRemoteKill { get; set; }
 
-    private static Vector3 _originalLightOffset;
-    private static bool _lightMoved;
 
     public static bool IsSeeking { get; set; }
     public static int StartSeekingFrame { get; set; } = -1;
@@ -569,7 +567,7 @@ public static class PoisonSystem
 
         try
         {
-            var format = TouLocale.Get("ExtensionPoisonerNotificationPoisoned", "You have poisoned {0}!");
+            var format = MiraLocaleManager.Get("ExtensionPoisonerNotificationPoisoned", "You have poisoned {0}!");
             var message = string.Format(format, target.Data.PlayerName);
             Coroutines.Start(CoShowPoisonedNotificationThreeTimes(message));
         }
@@ -586,7 +584,7 @@ public static class PoisonSystem
 
         try
         {
-            var format = TouLocale.Get("ExtensionPoisonerNotificationVictimPoisoned", "You have been poisoned! You will die in {0} seconds.");
+            var format = MiraLocaleManager.Get("ExtensionPoisonerNotificationVictimPoisoned", "You have been poisoned! You will die in {0} seconds.");
             var secondsText = secondsUntilDeath.ToString("0.#", CultureInfo.InvariantCulture);
             var message = string.Format(CultureInfo.InvariantCulture, format, secondsText);
             Coroutines.Start(CoShowPoisonedNotificationThreeTimes(message));
@@ -637,7 +635,7 @@ public static class PoisonSystem
 
         try
         {
-            var format = TouLocale.Get("ExtensionPoisonerNotificationTargetDied", "Your poisoned target {0} has died!");
+            var format = MiraLocaleManager.Get("ExtensionPoisonerNotificationTargetDied", "Your poisoned target {0} has died!");
             var message = string.Format(format, targetName);
             Coroutines.Start(CoShowTargetDiedNotificationThreeTimes(message));
         }
@@ -715,6 +713,5 @@ public static class PoisonSystem
     public static void FullReset()
     {
         RoundReset();
-        _lightMoved = false;
     }
 }

@@ -38,7 +38,7 @@ public sealed class VoodooBlindModifier(PlayerControl voodooMaster, float durati
             !VoodooMaster.AmOwner)
         {
             var notification = Helpers.CreateAndShowNotification(
-                $"<b>{Palette.ImpostorRed.ToTextColor()}{TouLocale.Get("ExtensionVoodooBlindAlert", "You have been cursed by the Voodoo Master!")}</color></b>",
+                $"<b>{Palette.ImpostorRed.ToTextColor()}{MiraLocaleManager.Get("ExtensionVoodooBlindAlert", "You have been cursed by the Voodoo Master!")}</color></b>",
                 Color.white,
                 new Vector3(0f, 1f, -20f),
                 spr: TouExtensionIcons.VoodooRoleIcon.LoadAsset());
@@ -64,7 +64,7 @@ public sealed class VoodooBlindModifier(PlayerControl voodooMaster, float durati
             VisionPerc = 0f;
         }
 
-        if (!EclipseBack)
+        if (EclipseBack == null || !EclipseBack)
         {
             return;
         }
@@ -90,7 +90,7 @@ public sealed class VoodooBlindModifier(PlayerControl voodooMaster, float durati
 
         VisionPerc = 1f;
 
-        if (EclipseBack)
+        if (EclipseBack != null && EclipseBack)
         {
             EclipseBack.Destroy();
         }

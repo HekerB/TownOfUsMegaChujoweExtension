@@ -9,7 +9,7 @@ namespace TouMegaChujoweExtension.Modifiers.Neutral;
 
 public sealed class JackalShieldModifier : BaseModifier
 {
-    public override string ModifierName => TouLocale.Get("ExtensionJackalShieldModifierTitle");
+    public override string ModifierName => MiraLocaleManager.Get("ExtensionJackalShieldModifierTitle");
     public override bool HideOnUi => false;
     public override LoadableAsset<Sprite> ModifierIcon => TouRoleIcons.Jackal;
 
@@ -18,7 +18,7 @@ public sealed class JackalShieldModifier : BaseModifier
     public string LocaleKey => "JackalShield";
     
     // BaseModifier usually uses GetDescription() for UI
-    public override string GetDescription() => TouLocale.Get("ExtensionJackalShieldModifierDesc");
+    public override string GetDescription() => MiraLocaleManager.Get("ExtensionJackalShieldModifierDesc");
 
     public override Color FreeplayFileColor => TouExtensionColors.Jackal;
 }

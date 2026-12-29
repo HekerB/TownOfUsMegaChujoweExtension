@@ -16,21 +16,21 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 
-public sealed class MirageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable, IUnguessable
+public sealed class MirageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable, IUnguessable
 {
     public DoomableType DoomHintType => DoomableType.Insight;
     internal static readonly Dictionary<byte, List<string>> TriggeredRoles = [];
 
     public string LocaleKey => "Mirage";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public override bool IsAffectedByComms => false;
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     [HideFromIl2Cpp]
@@ -41,8 +41,8 @@ public sealed class MirageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
             return
             [
                 new(
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}Decoy", "Decoy"),
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}DecoyWikiDescription"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Decoy", "Decoy"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}DecoyWikiDescription"),
                     TouExtensionCrewAssets.DecoyButtonSprite)
             ];
         }
@@ -175,7 +175,7 @@ public sealed class MirageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
         {
             Coroutines.Start(MiscUtils.CoFlash(TouExtensionColors.Mirage));
             TouAudio.PlaySound(TouAudio.DiscoveredSound);
-            var msg = TouLocale.GetParsed("ExtensionRoleMirageInteractorTriggered", "You interacted with a decoy!");
+            var msg = ExtensionLocale.GetParsed("ExtensionRoleMirageInteractorTriggered", "You interacted with a decoy!");
             var notif = Helpers.CreateAndShowNotification(
                 msg,
                 Color.white,
@@ -191,7 +191,7 @@ public sealed class MirageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
             Coroutines.Start(MiscUtils.CoFlash(TouExtensionColors.Mirage));
             TouAudio.PlaySound(TouAudio.DiscoveredSound);
 
-            var msg = TouLocale.Get("ExtensionRoleMirageOwnerTriggered", "Your decoy was triggered!");
+            var msg = MiraLocaleManager.Get("ExtensionRoleMirageOwnerTriggered", "Your decoy was triggered!");
 
             var notif = Helpers.CreateAndShowNotification(
                 msg,

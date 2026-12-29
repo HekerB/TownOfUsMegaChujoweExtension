@@ -16,17 +16,17 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 
-public sealed class CharlatanRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class CharlatanRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Trickster;
     public string LocaleKey => "Charlatan";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     public Color RoleColor => TouExtensionColors.Charlatan;
@@ -52,14 +52,14 @@ public sealed class CharlatanRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOf
             if (options.DeceiveEnabled)
             {
                 abilities.Add(new(
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}Deceive", "Deceive"),
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}DeceiveWikiDescription"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Deceive", "Deceive"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}DeceiveWikiDescription"),
                     TouExtensionImpAssets.DeceiveButtonSprite));
             }
 
             abilities.Add(new(
-                TouLocale.GetParsed($"ExtensionRole{LocaleKey}Conceal", "Conceal"),
-                TouLocale.GetParsed($"ExtensionRole{LocaleKey}ConcealWikiDescription"),
+                ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Conceal", "Conceal"),
+                ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}ConcealWikiDescription"),
                 TouExtensionImpAssets.ConcealButtonSprite));
 
             return abilities;

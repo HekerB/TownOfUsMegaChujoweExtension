@@ -18,7 +18,7 @@ public sealed class WitchSpellButton : TownOfUsKillRoleButton<WitchRole, PlayerC
     private PlayerControl? _spellTarget;
     private float _spellStartTime;
 
-    public override string Name => TouLocale.Get("ExtensionRoleWitchSpell", "Spell");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleWitchSpell", "Spell");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Witch;
     public override float Cooldown
@@ -167,7 +167,7 @@ public sealed class WitchSpellButton : TownOfUsKillRoleButton<WitchRole, PlayerC
     public override bool CanUse()
     {
         var options = OptionGroupSingleton<WitchOptions>.Instance;
-        if (!options.CanSpellFirstRound && TownOfUs.Events.DeathEventHandlers.CurrentRound <= 1)
+        if (!options.CanSpellFirstRound && HudManagerHelper.Instance.CurrentRound <= 1)
         {
             return false;
         }

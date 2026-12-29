@@ -17,7 +17,7 @@ public enum VampireHunterBecomes
 
 public sealed class VampireHunterOptions : AbstractOptionGroup<VampireHunterRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleVampireHunter", "Vampire Hunter");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleVampireHunter", "Vampire Hunter");
 
     [ModdedNumberOption("ExtensionOptionVHStakeCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float StakeCooldown { get; set; } = 25f;
@@ -34,7 +34,7 @@ public sealed class VampireHunterOptions : AbstractOptionGroup<VampireHunterRole
     [ModdedToggleOption("ExtensionOptionVHSelfKillOnFailure")]
     public bool SelfKillOnFailure { get; set; } = false;
 
-    [ModdedEnumOption("ExtensionOptionVHBecomesOnVampDeath", typeof(VampireHunterBecomes))]
+    [ModdedEnumOption<VampireHunterBecomes>("ExtensionOptionVHBecomesOnVampDeath")]
     public VampireHunterBecomes BecomeOnVampireDeath { get; set; } = VampireHunterBecomes.Crewmate;
 
     [ModdedNumberOption("ExtensionOptionVHMinVampires", 1f, 5f, 1f, MiraNumberSuffixes.None)]

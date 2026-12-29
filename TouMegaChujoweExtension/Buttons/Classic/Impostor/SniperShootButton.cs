@@ -18,7 +18,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Impostor;
 public sealed class SniperShootButton : TownOfUsRoleButton<SniperRole>, IDiseaseableButton
 {
     private const float CancelLockDuration = 2f;
-    public override string Name => TouLocale.GetParsed("ExtensionRoleSniperShoot", "Snipe");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleSniperShoot", "Snipe");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => Palette.ImpostorRed;
     public override float Cooldown => GameOptionsManager.Instance.currentNormalGameOptions.KillCooldown;
@@ -117,7 +117,7 @@ public sealed class SniperShootButton : TownOfUsRoleButton<SniperRole>, IDisease
             {
                 EndAiming(true);
                 ShowAimingPenaltyNotification(
-                    TouLocale.Get("SniperAimingExpiredPenalty", "Aiming expired! Penalty cooldown applied."));
+                    MiraLocaleManager.Get("SniperAimingExpiredPenalty", "Aiming expired! Penalty cooldown applied."));
             }
             else
             {
@@ -134,7 +134,7 @@ public sealed class SniperShootButton : TownOfUsRoleButton<SniperRole>, IDisease
                         Button.SetDisabled();
                     }
                     Button.SetFillUp(_aimTimer, _aimDuration);
-                    var format = _aimTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                    var format = _aimTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                         ? "0.0"
                         : "0";
                     Button.cooldownTimerText.text = _aimTimer.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);
@@ -208,7 +208,7 @@ public sealed class SniperShootButton : TownOfUsRoleButton<SniperRole>, IDisease
             {
                 EndAiming(true);
                 ShowAimingPenaltyNotification(
-                    TouLocale.Get("SniperAimingCancelledPenalty", "Aiming cancelled! Penalty cooldown applied."));
+                    MiraLocaleManager.Get("SniperAimingCancelledPenalty", "Aiming cancelled! Penalty cooldown applied."));
             }
             return;
         }
@@ -222,7 +222,7 @@ public sealed class SniperShootButton : TownOfUsRoleButton<SniperRole>, IDisease
         _cancelUnlockTime = Time.time + CancelLockDuration;
 
         OverrideSprite(TouExtensionImpAssets.SniperShootButtonSprite.LoadAsset());
-        OverrideName(TouLocale.GetParsed("ExtensionRoleSniperAiming", "Aiming"));
+        OverrideName(ExtensionLocale.GetParsed("ExtensionRoleSniperAiming", "Aiming"));
 
         if (OptionGroupSingleton<SniperOptions>.Instance.AimZoomEnabled)
         {
@@ -246,7 +246,7 @@ public sealed class SniperShootButton : TownOfUsRoleButton<SniperRole>, IDisease
         SniperSystem.IsAiming = false;
         ClearOutline();
         OverrideSprite(TouExtensionImpAssets.SniperShootButtonSprite.LoadAsset());
-        OverrideName(TouLocale.GetParsed("ExtensionRoleSniperShoot", "Snipe"));
+        OverrideName(ExtensionLocale.GetParsed("ExtensionRoleSniperShoot", "Snipe"));
 
         DoZoomIn();
 

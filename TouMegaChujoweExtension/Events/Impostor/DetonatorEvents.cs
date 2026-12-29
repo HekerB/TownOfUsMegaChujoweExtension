@@ -6,6 +6,7 @@ using MiraAPI.Hud;
 
 namespace TouMegaChujoweExtension.Events.Impostor;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class DetonatorEvents
 {
     [RegisterEvent]

@@ -12,7 +12,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Impostor;
 
 public sealed class HackerJamButton : TownOfUsRoleButton<HackerRole>
 {
-    public override string Name => TouLocale.GetParsed("ExtensionRoleHackerJam", "Jam");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleHackerJam", "Jam");
     public override BaseKeybind Keybind => OptionGroupSingleton<HackerOptions>.Instance.SimpleModeJamOnly
         ? Keybinds.SecondaryAction
         : Keybinds.ModifierAction;

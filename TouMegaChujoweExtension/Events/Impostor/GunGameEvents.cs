@@ -11,6 +11,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Events.Impostor;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class GunGameEvents
 {
     private static float lastMutationTime;

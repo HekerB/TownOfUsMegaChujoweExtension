@@ -26,7 +26,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Neutral;
 
 public sealed class JackalKillButton : TownOfUsKillRoleButton<JackalRole, PlayerControl>, IDiseaseableButton, IKillButton
 {
-    public override string Name => TouLocale.Get("ExtensionRoleJackalAssassination", "Assassinate");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleJackalAssassination", "Assassinate");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Jackal;
     public override LoadableAsset<Sprite> Sprite => TouNeutAssets.PestKillSprite;
@@ -136,7 +136,7 @@ public sealed class JackalKillButton : TownOfUsKillRoleButton<JackalRole, Player
             Button.gameObject.SetActive(false);
         }
 
-        OverrideName(TouLocale.Get("ExtensionRoleJackalAssassination", "Assassinate"));
+        OverrideName(MiraLocaleManager.Get("ExtensionRoleJackalAssassination", "Assassinate"));
     }
 
     private static bool AreSidekicksAlive()

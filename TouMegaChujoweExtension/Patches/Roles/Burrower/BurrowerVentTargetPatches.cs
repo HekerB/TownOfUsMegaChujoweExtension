@@ -8,11 +8,11 @@ namespace TouMegaChujoweExtension.Patches.Roles.Burrower;
 [HarmonyPatch]
 public static class BurrowerVentTargetPatches
 {
-    [HarmonyPatch(typeof(PlumberBlockButton), nameof(PlumberBlockButton.GetTarget))]
+    [HarmonyPatch(typeof(TownOfUs.Buttons.TownOfUsVentRoleButton<PlumberRole>), nameof(PlumberBlockButton.GetTarget))]
     [HarmonyPostfix]
-    public static void PlumberBlockButtonGetTargetPostfix(PlumberBlockButton __instance, ref Vent? __result)
+    public static void PlumberBlockButtonGetTargetPostfix(TownOfUs.Buttons.TownOfUsVentRoleButton<PlumberRole> __instance, ref Vent? __result)
     {
-        if (__result != null && !BurrowerSystem.IsBurrowerVent(__result))
+        if (__instance is not PlumberBlockButton || (__result != null && !BurrowerSystem.IsBurrowerVent(__result)))
         {
             return;
         }

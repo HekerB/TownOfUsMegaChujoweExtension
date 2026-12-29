@@ -45,10 +45,11 @@ public sealed class SidekickModifier : AllianceGameModifier, IWikiDiscoverable
         JackalId = jackalId;
     }
 
-    public override string LocaleKey => "Sidekick";
-    public override string GetDescription() => TouLocale.GetParsed("SidekickTabDescription");
+    public override string IdPrefix => "TouMegaChujoweExtension.Modifier";
+    public override string IdPart => "Sidekick";
+    public override string GetDescription() => ExtensionLocale.GetParsed("SidekickTabDescription");
 
-    public static string ShortName => TouLocale.Get("ExtensionModifierSidekickShortName");
+    public static string ShortName => MiraLocaleManager.Get("ExtensionModifierSidekickShortName");
 
     public override int GetAssignmentChance() => 0;
 
@@ -57,7 +58,7 @@ public sealed class SidekickModifier : AllianceGameModifier, IWikiDiscoverable
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed("SidekickWikiDescription") +
+        return ExtensionLocale.GetParsed("SidekickWikiDescription") +
                MiscUtils.AppendOptionsText(GetType());
     }
 
@@ -137,7 +138,7 @@ public sealed class SidekickModifier : AllianceGameModifier, IWikiDiscoverable
         try
         {
             var notification = MiraAPI.Utilities.Helpers.CreateAndShowNotification(
-                TouLocale.Get("ExtensionSidekickRecruitedAlert"),
+                MiraLocaleManager.Get("ExtensionSidekickRecruitedAlert"),
                 TouExtensionColors.Jackal,
                 spr: TouRoleIcons.Jackal.LoadAsset()
             );

@@ -10,9 +10,8 @@ namespace TouMegaChujoweExtension.Options.Roles.Crewmate;
 
 public sealed class MayorExtensionOptions : AbstractOptionGroup
 {
-    public override string GroupName => TownOfUs.Modules.Localization.TouLocale.Get("TOUMCEBetterRolePrefix") + TownOfUs.Modules.Localization.TouLocale.Get("Mayor");
+    public override string GroupName => MiraLocaleManager.Get("TOUMCEBetterRolePrefix") + MiraLocaleManager.Get("Mayor");
     public override Color GroupColor => TownOfUsColors.Mayor;
-    public override bool ShowInModifiersMenu => false;
     public override MenuCategory ParentMenu => MenuCategory.CustomOne;
     public override uint GroupPriority => 104;
 

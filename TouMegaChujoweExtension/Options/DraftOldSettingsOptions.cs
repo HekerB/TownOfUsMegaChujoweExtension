@@ -9,7 +9,7 @@ namespace TouMegaChujoweExtension.Options;
 
 public sealed class DraftOldSettingsOptions : AbstractOptionGroup
 {
-    public override string GroupName => TouLocale.Get("ExtensionDraftOldSettingsGroup", "Old Draft Settings");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionDraftOldSettingsGroup", "Old Draft Settings");
     public override uint GroupPriority => 105;
     public override Color GroupColor => TownOfUsColors.Neutral;
     public override Func<bool> GroupVisible => () => OptionGroupSingleton<DraftModeOptions>.Instance.IsOldDraft;

@@ -76,8 +76,8 @@ public static class DraftGameModePatch
 
         var isDraftMode = IsDraftMode();
         var desiredText = isDraftMode
-            ? $"<color=#00FF00>{TouLocale.Get("ExtensionDraftModeHeader", "DRAFT MODE")}</color>"
-            : $"<color=#FF0000>{TouLocale.Get("ExtensionDraftModeVanillaMode", "VANILLA MODE")}</color>";
+            ? $"<color=#00FF00>{MiraLocaleManager.Get("ExtensionDraftModeHeader", "DRAFT MODE")}</color>"
+            : $"<color=#FF0000>{MiraLocaleManager.Get("ExtensionDraftModeVanillaMode", "VANILLA MODE")}</color>";
         if (_lastDraftMode == isDraftMode && _cachedModeText.text == desiredText)
         {
             return;

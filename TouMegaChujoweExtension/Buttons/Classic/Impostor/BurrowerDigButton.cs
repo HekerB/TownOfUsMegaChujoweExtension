@@ -35,13 +35,13 @@ public sealed class BurrowerDigButton : TownOfUsRoleButton<BurrowerRole>
             if (role != null && role.IsPreparingDig)
             {
                 return role.CanCancelPreparingDig()
-                    ? TouLocale.Get("ExtensionRoleBurrowerCancel", "Cancel")
-                    : TouLocale.Get("ExtensionRoleBurrowerDig", "Dig");
+                    ? MiraLocaleManager.Get("ExtensionRoleBurrowerCancel", "Cancel")
+                    : MiraLocaleManager.Get("ExtensionRoleBurrowerDig", "Dig");
             }
 
             return role != null && role.IsUnderground
-                ? TouLocale.Get("ExtensionRoleBurrowerEscape", "Escape")
-                : TouLocale.Get("ExtensionRoleBurrowerDig", "Dig");
+                ? MiraLocaleManager.Get("ExtensionRoleBurrowerEscape", "Escape")
+                : MiraLocaleManager.Get("ExtensionRoleBurrowerDig", "Dig");
         }
     }
 
@@ -176,14 +176,14 @@ public sealed class BurrowerDigButton : TownOfUsRoleButton<BurrowerRole>
             if (role != null && role.IsPreparingDig)
             {
                 OverrideName(role.CanCancelPreparingDig()
-                    ? TouLocale.Get("ExtensionRoleBurrowerCancel", "Cancel")
-                    : TouLocale.Get("ExtensionRoleBurrowerDig", "Dig"));
+                    ? MiraLocaleManager.Get("ExtensionRoleBurrowerCancel", "Cancel")
+                    : MiraLocaleManager.Get("ExtensionRoleBurrowerDig", "Dig"));
             }
             else
             {
                 OverrideName(role != null && role.IsUnderground
-                    ? TouLocale.Get("ExtensionRoleBurrowerEscape", "Escape")
-                    : TouLocale.Get("ExtensionRoleBurrowerDig", "Dig"));
+                    ? MiraLocaleManager.Get("ExtensionRoleBurrowerEscape", "Escape")
+                    : MiraLocaleManager.Get("ExtensionRoleBurrowerDig", "Dig"));
             }
         }
 
@@ -194,7 +194,7 @@ public sealed class BurrowerDigButton : TownOfUsRoleButton<BurrowerRole>
 
             if (Button?.cooldownTimerText != null)
             {
-                var format = remaining <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                var format = remaining <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                     ? "0.0"
                     : "0";
                 Button.cooldownTimerText.text = remaining.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);
@@ -211,7 +211,7 @@ public sealed class BurrowerDigButton : TownOfUsRoleButton<BurrowerRole>
 
             if (Button?.cooldownTimerText != null)
             {
-                var format = remaining <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                var format = remaining <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                     ? "0.0"
                     : "0";
                 Button.cooldownTimerText.text = remaining.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);

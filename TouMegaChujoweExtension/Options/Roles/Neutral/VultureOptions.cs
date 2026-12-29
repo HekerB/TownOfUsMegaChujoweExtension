@@ -9,7 +9,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Neutral;
 
 public sealed class VultureOptions : AbstractOptionGroup<VultureRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleVulture", "Vulture");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleVulture", "Vulture");
 
     [ModdedNumberOption("ExtensionOptionVultureBodiesToWin", 1f, 15f, 1f, MiraNumberSuffixes.None)]
     public float BodiesToWin { get; set; } = 3f;
@@ -36,7 +36,7 @@ public sealed class VultureOptions : AbstractOptionGroup<VultureRole>
             Visible = () => OptionGroupSingleton<VultureOptions>.Instance.ScavengeEnabled,
         };
 
-    public ModdedEnumOption OnLoseBecomes { get; } =
-        new("ExtensionOptionVultureOnLoseBecomes", (int)BecomeOptions.Crew, typeof(BecomeOptions),
-            ["CrewmateKeyword", "TouRoleAmnesiac", "TouRoleSurvivor", "TouRoleMercenary", "TouRoleJester"]);
+    public ModdedEnumOption<BecomeOptions> OnLoseBecomes { get; } =
+        new("ExtensionOptionVultureOnLoseBecomes", BecomeOptions.Crew,
+            allowedValues: null, values: ["CrewmateKeyword", "TouRoleAmnesiac", "TouRoleSurvivor", "TouRoleMercenary", "TouRoleJester"]);
 }

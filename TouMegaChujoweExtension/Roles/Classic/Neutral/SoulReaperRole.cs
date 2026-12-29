@@ -31,23 +31,23 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
-public sealed class SoulCollectorRole(IntPtr cppPtr)
-    : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class SoulReaperRole(IntPtr cppPtr)
+    : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public static bool PendingDeathAnnouncement { get; set; }
     public static bool DeathAnnounced { get; set; }
 
     public DoomableType DoomHintType => DoomableType.Death;
     public string LocaleKey => "SoulCollector";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Soul Collector");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Soul Reaper");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public int SoulsCollected { get; set; }
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     [HideFromIl2Cpp]
@@ -57,8 +57,8 @@ public sealed class SoulCollectorRole(IntPtr cppPtr)
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.Get("ExtensionRoleSoulCollectorReap", "Reap"),
-            TouLocale.Get("ExtensionRoleSoulCollectorReapWikiDescription", "Mark a player. If they die before the mark expires, gain one soul."),
+            MiraLocaleManager.Get("ExtensionRoleSoulCollectorReap", "Reap"),
+            MiraLocaleManager.Get("ExtensionRoleSoulCollectorReapWikiDescription", "Mark a player. If they die before the mark expires, gain one soul."),
             TouNeutAssets.ReapSprite)
     ];
 
@@ -87,7 +87,7 @@ public sealed class SoulCollectorRole(IntPtr cppPtr)
         var possibleTargets = PlayerControl.AllPlayerControls.ToArray()
             .Count(x => x != null && !x.HasDied() && x.PlayerId != soulCollector.PlayerId);
 
-        var soulCollectorRole = soulCollector.GetRole<SoulCollectorRole>();
+        var soulCollectorRole = soulCollector.GetRole<SoulReaperRole>();
         var soulsCollected = soulCollectorRole?.SoulsCollected ?? 0;
 
         return Math.Min(configuredSoulGoal, soulsCollected + possibleTargets);
@@ -176,7 +176,7 @@ public sealed class SoulCollectorRole(IntPtr cppPtr)
             target == null ||
             target.HasDied() ||
             target == soulCollector ||
-            soulCollector.Data?.Role is not SoulCollectorRole)
+            soulCollector.Data?.Role is not SoulReaperRole)
         {
             return;
         }
@@ -194,14 +194,14 @@ public sealed class SoulCollectorRole(IntPtr cppPtr)
 
         target.AddModifier<SoulReapedModifier>(
             soulCollector.PlayerId,
-            DeathEventHandlers.CurrentRound,
+            HudManagerHelper.Instance.CurrentRound,
             (int)options.ReapDurationRounds);
     }
 
     [MethodRpc((uint)ExtensionRpc.SoulCollectorSetSouls, LocalHandling = Reactor.Networking.Rpc.RpcLocalHandling.Before)]
     public static void RpcSetSouls(PlayerControl soulCollector, int souls)
     {
-        if (soulCollector == null || soulCollector.Data?.Role is not SoulCollectorRole role)
+        if (soulCollector == null || soulCollector.Data?.Role is not SoulReaperRole role)
         {
             return;
         }
@@ -217,9 +217,9 @@ public sealed class SoulCollectorRole(IntPtr cppPtr)
             return;
         }
 
-        if (soulCollector.Data?.Role is not DeathRole)
+        if (soulCollector.Data?.Role is not DeathbringerRole)
         {
-            soulCollector.ChangeRole(RoleId.Get<DeathRole>());
+            soulCollector.ChangeRole(RoleId.Get<DeathbringerRole>());
         }
 
         if (OptionGroupSingleton<SoulCollectorOptions>.Instance.AnnounceDeath)
@@ -242,8 +242,8 @@ public sealed class SoulCollectorRole(IntPtr cppPtr)
 
         PendingDeathAnnouncement = false;
         DeathAnnounced = true;
-        var msg = TouLocale.GetParsed("ExtensionRoleSoulCollectorDeathAnnouncement", "The final soul has been claimed.\\%nl\\%\\%color=#202020FF\\%Death\\%/color\\%, Horseman of the Apocalypse, has emerged!");
-        var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TownOfUsColors.SoulCollector)}>{TouLocale.Get("ExtensionRoleSoulCollectorDeathAnnouncementTitle", "Death Warning")}</color>";
+        var msg = ExtensionLocale.GetParsed("ExtensionRoleSoulCollectorDeathAnnouncement", "The final soul has been claimed.\\%nl\\%\\%color=#202020FF\\%Death\\%/color\\%, Horseman of the Apocalypse, has emerged!");
+        var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TownOfUsColors.SoulCollector)}>{MiraLocaleManager.Get("ExtensionRoleSoulCollectorDeathAnnouncementTitle", "Death Warning")}</color>";
 
         TouMegaChujoweExtension.Modules.RoleAlertUtils.ShowRoleAlert(
             $"<b>{msg.Replace("\n", " ")}</b>",

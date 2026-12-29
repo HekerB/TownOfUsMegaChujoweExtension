@@ -48,8 +48,8 @@ public static class PopeMeetingPatch
         if (!sabotage.IsActive) return;
 
         var reportBuilder = new StringBuilder();
-        var popeName = TouLocale.Get("ExtensionRolePope");
-        var text = TouLocale.GetParsed("ExtensionRolePopeGlobalWarning")
+        var popeName = MiraLocaleManager.Get("ExtensionRolePope");
+        var text = ExtensionLocale.GetParsed("ExtensionRolePopeGlobalWarning")
             .Replace("<role>", $"#{popeName.ToLowerInvariant().Replace(" ", "-")}");
 
         reportBuilder.Append(TownOfUsPlugin.Culture,
@@ -59,7 +59,7 @@ public static class PopeMeetingPatch
 
         if (HudManager.Instance && report.Length > 0)
         {
-            var title = $"<color=#{ColorUtility.ToHtmlStringRGBA(TouExtensionColors.Pope)}>{TouLocale.Get("ExtensionRolePopeMessageTitle")}</color>";
+            var title = $"<color=#{ColorUtility.ToHtmlStringRGBA(TouExtensionColors.Pope)}>{MiraLocaleManager.Get("ExtensionRolePopeMessageTitle")}</color>";
             MiscUtils.AddFakeChat(PlayerControl.LocalPlayer.Data, title, report, false, true);
         }
     }

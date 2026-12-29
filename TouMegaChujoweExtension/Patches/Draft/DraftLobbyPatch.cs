@@ -17,7 +17,7 @@ namespace TouMegaChujoweExtension.Patches.Draft;
 [HarmonyPatch]
 public static class DraftLobbyPatch
 {
-    private static string Localize(string key, string fallback) => TouLocale.Get(key, fallback);
+    private static string Localize(string key, string fallback) => MiraLocaleManager.Get(key, fallback);
 
     // === UI ===
     private static GameObject? _draftContainer;
@@ -439,6 +439,12 @@ public static class DraftLobbyPatch
             }
         }
 
+        if (allPlayers.Count == 0)
+        {
+            _draftInProgress = false;
+            return;
+        }
+
         if (options.IsRoleListDraft)
         {
             var slotCount = Mathf.Min(allPlayers.Count, DraftSystem.MaxRoleListSlots);
@@ -500,6 +506,7 @@ public static class DraftLobbyPatch
 
             var remainingPlayers = new List<byte>(allPlayers);
             var skippedPlayers = new List<byte>();
+            var allowSkippedPlayers = false;
 
             while (impostors.Count < impostorCount && (remainingPlayers.Count > 0 || skippedPlayers.Count > 0))
             {
@@ -509,13 +516,15 @@ public static class DraftLobbyPatch
                     remainingPlayers.AddRange(skippedPlayers);
                     skippedPlayers.Clear();
                     remainingPlayers.Shuffle();
+                    allowSkippedPlayers = true;
                 }
 
                 int num = random.Next(remainingPlayers.Count);
                 byte playerId = remainingPlayers[num];
                 var pc = PlayerControl.AllPlayerControls.ToArray().FirstOrDefault(p => p.PlayerId == playerId);
 
-                bool shouldSkip = pc != null && lastImps.Contains(playerId) && random.NextDouble() < biasPercent;
+                bool shouldSkip = !allowSkippedPlayers && pc != null &&
+                                  lastImps.Contains(playerId) && random.NextDouble() < biasPercent;
 
                 if (shouldSkip)
                 {
@@ -1787,8 +1796,8 @@ public static class DraftLobbyPatch
         }
 
         ShowHudGroup(hud.MapButton?.transform.parent?.gameObject);
-        ShowHudGroup(TownOfUs.Patches.HudManagerPatches.UiTopRight);
-        ShowHudGroup(TownOfUs.Patches.HudManagerPatches.ExtraUiTopRight);
+        ShowHudGroup(MiraAPI.Hud.MiraHudHelper.UiTopRight);
+        ShowHudGroup(MiraAPI.Hud.MiraHudHelper.ExtraUiTopRight);
 
         if (GameSettingMenu.Instance == null && Minigame.Instance == null)
         {
@@ -2721,6 +2730,7 @@ public static class DraftLobbyPatch
         PlayPickSound();
         _draftInProgress = false;
         _draftCompletedWaitingForStart = true;
+        DraftSystem.IsRunning = false;
         DraftSystem.DraftComplete = true;
         _pickTimer = 0f;
 
@@ -2926,6 +2936,16 @@ public static class DraftLobbyPatch
             _countdownSoundTimer = 1f;
         }
 
+        if (AmongUsClient.Instance.AmHost && !DraftSystem.IsMyTurn && _pickTimer >= maxTime + 2f)
+        {
+            var isImp = DraftSystem.ImpostorPlayerIds.Contains(picker.Value);
+            var automaticPick = DraftSystem.PickRandomRole(isImp);
+            if (automaticPick != null)
+            {
+                DraftNetworking.CommitPick(picker.Value, (ushort)automaticPick.Role);
+            }
+        }
+
         if (DraftSystem.IsMyTurn && !_pickLocked && _pickTimer >= maxTime)
         {
             if (PlayerControl.LocalPlayer == null) return;
@@ -3007,9 +3027,13 @@ public static class DraftLobbyPatch
 
         _disconnectedDuringDraft.Add(pid);
         DraftSystem.PickOrder.Remove(pid);
+        if (DraftSystem.DraftPicks.Remove(pid, out var departedRole))
+        {
+            DraftSystem.AlreadyPicked.Remove(departedRole);
+        }
         DraftSystem.PlayerFactions.Remove(pid);
 
-        if (DraftSystem.ImpostorPlayerIds.Contains(pid) && !DraftSystem.DraftPicks.ContainsKey(pid))
+        if (DraftSystem.ImpostorPlayerIds.Contains(pid))
         {
             byte? newImpostor = null;
             foreach (var remainingPid in DraftSystem.PickOrder)

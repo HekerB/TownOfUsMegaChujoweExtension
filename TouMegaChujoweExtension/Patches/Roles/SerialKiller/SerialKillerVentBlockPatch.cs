@@ -4,6 +4,7 @@ using MiraAPI.Modifiers;
 
 namespace TouMegaChujoweExtension.Patches.Roles.SerialKiller;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class SerialKillerVentBlockPatch
 {
     [RegisterEvent]

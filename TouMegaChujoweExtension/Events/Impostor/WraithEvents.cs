@@ -3,6 +3,7 @@ using MiraAPI.Events;
 
 namespace TouMegaChujoweExtension.Events.Impostor;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class WraithEvents
 {
     [RegisterEvent]

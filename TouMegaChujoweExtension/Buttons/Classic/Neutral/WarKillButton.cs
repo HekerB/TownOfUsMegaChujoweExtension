@@ -110,7 +110,7 @@ public sealed class WarKillButton : TownOfUsRoleButton<WarRole, PlayerControl>, 
                 Button.SetFillUp(remaining, spreeDuration);
                 Button.cooldownTimerText.text = remaining.ToString(CooldownTimerFormatString, NumberFormatInfo.InvariantInfo);
                 Button.cooldownTimerText.gameObject.SetActive(true);
-                Button.buttonLabelText.text = TouLocale.GetParsed("ExtensionRoleWarSpreeKill", "Spree Kill");
+                Button.buttonLabelText.text = ExtensionLocale.GetParsed("ExtensionRoleWarSpreeKill", "Spree Kill");
             }
 
             return;

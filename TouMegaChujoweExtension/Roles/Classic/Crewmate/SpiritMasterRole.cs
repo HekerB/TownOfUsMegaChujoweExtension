@@ -20,7 +20,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 
-public sealed class SpiritMasterRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class SpiritMasterRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public override bool IsAffectedByComms => false;
 
@@ -28,13 +28,13 @@ public sealed class SpiritMasterRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITow
 
     public DoomableType DoomHintType => DoomableType.Death;
     public string LocaleKey => "SpiritMaster";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Spirit Master");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Spirit Master");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
                MiscUtils.AppendOptionsText(GetType());
     }
 
@@ -42,8 +42,8 @@ public sealed class SpiritMasterRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITow
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}Mediate", "Mediate"),
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}MediateWikiDescription"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Mediate", "Mediate"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}MediateWikiDescription"),
             TouCrewAssets.MediateSprite)
     ];
 

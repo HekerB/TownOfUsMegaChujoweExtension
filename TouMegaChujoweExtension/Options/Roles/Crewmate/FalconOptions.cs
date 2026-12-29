@@ -7,7 +7,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Crewmate;
 
 public sealed class FalconOptions : AbstractOptionGroup<FalconRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleFalcon", "Falcon");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleFalcon", "Falcon");
 
     [ModdedNumberOption("ExtensionOptionFalconZoomCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float ZoomCooldown { get; set; } = 25f;

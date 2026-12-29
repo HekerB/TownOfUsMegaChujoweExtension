@@ -5,6 +5,7 @@ using MiraAPI.Utilities;
 
 namespace TouMegaChujoweExtension.Events.Crewmate;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class PresidentEvents
 {
     [RegisterEvent]

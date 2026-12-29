@@ -7,6 +7,7 @@ using TownOfUs.Modifiers.Game.Crewmate;
 using TownOfUs.Utilities;
 using TownOfUs.Modifiers;
 using TownOfUs.Modules.Localization;
+using TownOfUs.Modules;
 
 namespace TouMegaChujoweExtension.Events.Impostor;
 
@@ -31,8 +32,8 @@ public static class WitchBaitEvents
                 return false;
             }
 
-            if (target.TryGetModifier<DeathHandlerModifier>(out var deathHandler) &&
-                deathHandler.CauseOfDeath == TouLocale.Get("DiedToWitch"))
+            if (GameHistory.PlayerStats.TryGetValue(target.PlayerId, out var deathStats) &&
+                deathStats.DeathString == MiraLocaleManager.Get("DiedToWitch"))
             {
                 return false;
             }

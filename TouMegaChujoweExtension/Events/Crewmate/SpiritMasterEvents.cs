@@ -5,6 +5,7 @@ using TouMegaChujoweExtension.Roles.Classic.Crewmate;
 
 namespace TouMegaChujoweExtension.Events.Crewmate;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class SpiritMasterEvents
 {
     [RegisterEvent]

@@ -19,8 +19,8 @@ public sealed class InjectedVeryLowVisionModifier(float duration, InjectorEffect
     {
         if (isInjected) return "Injected (Very Low Vision)";
         return durationType == InjectorEffectDurationType.AllGame
-            ? TouLocale.Get("ModifierNameLowVision", "Low vision")
-            : TouLocale.Get("ModifierNameTemporaryLowVision", "Temporary low vision");
+            ? MiraLocaleManager.Get("ModifierNameLowVision", "Low vision")
+            : MiraLocaleManager.Get("ModifierNameTemporaryLowVision", "Temporary low vision");
     }
 
     public Guid InjectionId { get; set; }
@@ -57,7 +57,7 @@ public sealed class InjectedVeryLowVisionModifier(float duration, InjectorEffect
 
     public string GetEffectDescription()
     {
-        return TouLocale.GetParsed("ExtensionInjectorEffectDescriptionVeryLowVision", "0.1x vision");
+        return ExtensionLocale.GetParsed("ExtensionInjectorEffectDescriptionVeryLowVision", "0.1x vision");
     }
 }
 

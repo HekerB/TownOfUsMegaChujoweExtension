@@ -25,7 +25,7 @@ public sealed class BodyguardGuardButton : TownOfUsRoleButton<BodyguardRole, Pla
     private static float BacklashWindow => OptionGroupSingleton<BodyguardOptions>.Instance.BacklashWindow;
     private bool IsInBacklashWindow => Time.time < _backlashEndTime;
 
-    public override string Name => TouLocale.GetParsed("ExtensionRoleBodyguardGuard", "Guard");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleBodyguardGuard", "Guard");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Bodyguard;
     public override float Cooldown => Math.Clamp(MapCooldown, 0.001f, 120f);
@@ -106,7 +106,7 @@ public sealed class BodyguardGuardButton : TownOfUsRoleButton<BodyguardRole, Pla
             if (_stage != Stage.Backlash)
             {
                 _stage = Stage.Backlash;
-                OverrideName(TouLocale.GetParsed("ExtensionRoleBodyguardBacklash", "Backlash"));
+                OverrideName(ExtensionLocale.GetParsed("ExtensionRoleBodyguardBacklash", "Backlash"));
                 if (Button?.graphic != null)
                 {
                     Button.graphic.sprite = TouExtensionCrewAssets.BacklashButtonSprite.LoadAsset();
@@ -122,7 +122,7 @@ public sealed class BodyguardGuardButton : TownOfUsRoleButton<BodyguardRole, Pla
             Info("[BG-Button] Backlash window expired (own timer)");
             _stage = Stage.Guard;
             _backlashEndTime = -1f;
-            OverrideName(TouLocale.GetParsed("ExtensionRoleBodyguardGuard", "Guard"));
+            OverrideName(ExtensionLocale.GetParsed("ExtensionRoleBodyguardGuard", "Guard"));
             if (Button?.graphic != null)
             {
                 Button.graphic.sprite = TouExtensionCrewAssets.GuardButtonSprite.LoadAsset();
@@ -164,7 +164,7 @@ public sealed class BodyguardGuardButton : TownOfUsRoleButton<BodyguardRole, Pla
 
             _stage = Stage.Guard;
             _backlashEndTime = -1f;
-            OverrideName(TouLocale.GetParsed("ExtensionRoleBodyguardGuard", "Guard"));
+            OverrideName(ExtensionLocale.GetParsed("ExtensionRoleBodyguardGuard", "Guard"));
             if (Button?.graphic != null)
             {
                 Button.graphic.sprite = TouExtensionCrewAssets.GuardButtonSprite.LoadAsset();

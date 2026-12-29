@@ -13,9 +13,10 @@ namespace TouMegaChujoweExtension.Modifiers.Game;
 
 public sealed class DrunkModifier : UniversalGameModifier, IUnguessable, IWikiDiscoverable
 {
-    public override string LocaleKey => "Drunk";
-    public override string ModifierName => TouLocale.Get($"ExtensionModifier{LocaleKey}");
-    public override string IntroInfo => TouLocale.GetParsed($"ExtensionModifier{LocaleKey}IntroBlurb");
+    public override string IdPrefix => "TouMegaChujoweExtension.Modifier";
+    public override string IdPart => "Drunk";
+    public override string ModifierName => MiraLocaleManager.Get($"ExtensionModifier{IdPart}");
+    public override string IntroInfo => ExtensionLocale.GetParsed($"ExtensionModifier{IdPart}IntroBlurb");
     public override LoadableAsset<Sprite>? ModifierIcon => TouModifierIcons.Drunk;
 
     private int _meetingsRemaining;
@@ -25,15 +26,15 @@ public sealed class DrunkModifier : UniversalGameModifier, IUnguessable, IWikiDi
 
     public override string GetDescription()
     {
-        return TouLocale.GetParsed($"ExtensionModifier{LocaleKey}TabDescription")
-            .Replace("{meetings}", _meetingsRemaining.ToString());
+        return ExtensionLocale.GetParsed($"ExtensionModifier{IdPart}TabDescription")
+            .Replace("{meetings}", _meetingsRemaining.ToString()).Replace("<meetings>", _meetingsRemaining.ToString());
     }
 
     public string GetAdvancedDescription()
     {
         var options = OptionGroupSingleton<DrunkModifierOptions>.Instance;
-        var description = TouLocale.GetParsed($"ExtensionModifier{LocaleKey}WikiDescription")
-            .Replace("{meetings}", ((int)options.DrunkDuration.Value).ToString());
+        var description = ExtensionLocale.GetParsed($"ExtensionModifier{IdPart}WikiDescription")
+            .Replace("{meetings}", ((int)options.DrunkDuration.Value).ToString()).Replace("<meetings>", ((int)options.DrunkDuration.Value).ToString());
         var optionsText = MiscUtils.AppendOptionsText(GetType());
         if (!string.IsNullOrWhiteSpace(optionsText))
         {
@@ -59,7 +60,7 @@ public sealed class DrunkModifier : UniversalGameModifier, IUnguessable, IWikiDi
 
     public override bool IsModifierValidOn(RoleBehaviour role)
     {
-        if (!base.IsModifierValidOn(role))
+        if (!base.IsModifierValidOn(role) || role.Player.HasModifier<TownOfUs.Modifiers.Game.Universal.DrunkModifier>())
             return false;
 
         var player = role.Player;

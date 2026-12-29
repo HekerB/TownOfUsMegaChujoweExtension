@@ -39,7 +39,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
-public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable,
+public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable,
     IAssignableTargets, ICrewVariant, IDisposable
 {
     private const float NoObjectLastSeconds = 20f;
@@ -75,7 +75,7 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
 
     public void AssignTargets()
     {
-        if (!OptionGroupSingleton<RoleOptions>.Instance.IsClassicRoleAssignment)
+        if (!RoleOptions.IsClassicRoleAssignment)
         {
             return;
         }
@@ -171,14 +171,14 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
     public RoleBehaviour CrewVariant => RoleManager.Instance.GetRole((RoleTypes)RoleId.Get<SnitchRole>());
     public DoomableType DoomHintType => DoomableType.Trickster;
     public string LocaleKey => "Lawyer";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}");
     public string RoleDescription => ClientString(true);
     public string RoleLongDescription => ClientString();
 
     public string GetAdvancedDescription()
     {
         return
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
             MiscUtils.AppendOptionsText(GetType());
     }
 
@@ -195,8 +195,8 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
 
             return new List<CustomButtonWikiDescription>
             {
-                new(TouLocale.Get("ExtensionRoleLawyerObject", "Object"),
-                    TouLocale.Get("ExtensionRoleLawyerObjectWikiDescription"),
+                new(MiraLocaleManager.Get("ExtensionRoleLawyerObject", "Object"),
+                    MiraLocaleManager.Get("ExtensionRoleLawyerObjectWikiDescription"),
                     TouExtensionAssets.ObjectionButtonSprite)
             };
         }
@@ -208,13 +208,13 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
         if (Client != null)
         {
             desc = capitalize
-                ? TouLocale.GetParsed("ExtensionRoleLawyerIntroBlurb")
-                : TouLocale.GetParsed("ExtensionRoleLawyerTabDescription");
+                ? ExtensionLocale.GetParsed("ExtensionRoleLawyerIntroBlurb")
+                : ExtensionLocale.GetParsed("ExtensionRoleLawyerTabDescription");
             desc = desc.Replace("<client>", Client.Data.PlayerName);
         }
         else
         {
-            desc = TouLocale.GetParsed("ExtensionRoleLawyerIntroBlurb");
+            desc = ExtensionLocale.GetParsed("ExtensionRoleLawyerIntroBlurb");
         }
 
         return capitalize ? desc.ToTitleCase() : desc;
@@ -388,13 +388,13 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
 
     private static bool IsExempt(PlayerVoteArea voteArea)
     {
-        var player = GameData.Instance.GetPlayerById(voteArea.TargetPlayerId)?.Object;
+        var player = GameData.Instance.GetPlayerById(voteArea.PlayerId)?.Object;
         return !player || !player?.Data || player!.Data.Disconnected || player.Data.IsDead;
     }
 
     private bool IsExemptForObjection(PlayerVoteArea voteArea)
     {
-        if (Client == null || Client.HasDied() || voteArea.TargetPlayerId != Client.PlayerId)
+        if (Client == null || Client.HasDied() || voteArea.PlayerId != Client.PlayerId)
         {
             return true;
         }
@@ -404,7 +404,7 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
 
     private void OnObjectClick(PlayerVoteArea voteArea, MeetingHud meeting)
     {
-        if (meeting.state != MeetingHud.VoteStates.Voted && meeting.state != MeetingHud.VoteStates.NotVoted)
+        if (meeting.state != MeetingHud.MeetingStates.Voted && meeting.state != MeetingHud.MeetingStates.NotVoted)
         {
             return;
         }
@@ -431,13 +431,13 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
             return;
         }
 
-        if (voteArea.TargetPlayerId != Client.PlayerId)
+        if (voteArea.PlayerId != Client.PlayerId)
         {
             return;
         }
 
         var hasAnyVotes = meeting.playerStates.Any(pva =>
-    pva.VotedFor != 255 && !pva.AmDead);
+    pva.VotedForId != 255 && !pva.AmDead);
         if (!hasAnyVotes)
         {
             return;
@@ -458,7 +458,7 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
             return false;
         }
 
-        if (meeting.state is not (MeetingHud.VoteStates.Voted or MeetingHud.VoteStates.NotVoted))
+        if (meeting.state is not (MeetingHud.MeetingStates.Voted or MeetingHud.MeetingStates.NotVoted))
         {
             return false;
         }
@@ -523,8 +523,8 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
         }
 
         var lawyerName = lawyer.Data.PlayerName;
-        var title = $"<color=#{TownOfUsColors.Lawyer.ToHtmlStringRGBA()}>{TouLocale.Get("ExtensionRoleLawyer")}</color>";
-        var message = TouLocale.Get("ExtensionLawyerObjectionNotification")
+        var title = $"<color=#{TownOfUsColors.Lawyer.ToHtmlStringRGBA()}>{MiraLocaleManager.Get("ExtensionRoleLawyer")}</color>";
+        var message = MiraLocaleManager.Get("ExtensionLawyerObjectionNotification")
             .Replace("<lawyer>", lawyerName);
 
         MiscUtils.AddFakeChat(lawyer.Data, title, message, false, true);
@@ -579,15 +579,15 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
 
         foreach (var voteArea in meeting.playerStates)
         {
-            if (voteArea.VotedFor != 255 && !voteArea.AmDead)
+            if (voteArea.VotedForId != 255 && !voteArea.AmDead)
             {
-                var voter = MiscUtils.PlayerById(voteArea.TargetPlayerId);
+                var voter = MiscUtils.PlayerById(voteArea.PlayerId);
                 if (voter == null)
                 {
                     continue;
                 }
 
-                var originalVote = voteArea.VotedFor;
+                var originalVote = voteArea.VotedForId;
                 voteArea.UnsetVote();
 
                 var voteData = voter.GetVoteData();
@@ -595,9 +595,9 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
                 voteData.Votes.Clear();
                 voteData.VotesRemaining += removedCount;
 
-                if (!lawyerRole.ObjectedVoters.Contains(voteArea.TargetPlayerId))
+                if (!lawyerRole.ObjectedVoters.Contains(voteArea.PlayerId))
                 {
-                    lawyerRole.ObjectedVoters.Add(voteArea.TargetPlayerId);
+                    lawyerRole.ObjectedVoters.Add(voteArea.PlayerId);
                 }
 
                 var options = OptionGroupSingleton<LawyerOptions>.Instance;
@@ -607,7 +607,7 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
                     
                     if (voter.AmOwner)
                     {
-                        var trackedVote = LawyerVoteBlockPatch.GetCurrentVote(voteArea.TargetPlayerId);
+                        var trackedVote = LawyerVoteBlockPatch.GetCurrentVote(voteArea.PlayerId);
                         if (trackedVote.HasValue && trackedVote.Value != 255)
                         {
                             voteToStore = trackedVote.Value;
@@ -619,7 +619,7 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
                     
                     if (voteToStore != 255)
                     {
-                        LawyerEvents.AddObjectedVoter(voteArea.TargetPlayerId, voteToStore);
+                        LawyerEvents.AddObjectedVoter(voteArea.PlayerId, voteToStore);
                     }
                     else
                     {
@@ -628,7 +628,7 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
 
                 if (voter.AmOwner)
                 {
-                    meeting.ClearVote();
+                    meeting.ClearVote(voteArea.PlayerId, true);
                 }
             }
         }
@@ -722,13 +722,16 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
                 var showAnim = MeetingHud.Instance == null && ExileController.Instance == null;
                 var murderResultFlags = MurderResultFlags.Succeeded | MurderResultFlags.DecisionByHost;
 
-                DeathHandlerModifier.UpdateDeathHandlerImmediate(Player,
-                    TouLocale.Get("ExtensionLawyerDiedClientDeath"),
-                    DeathEventHandlers.CurrentRound,
-                    (!MeetingHud.Instance && !ExileController.Instance)
+                GameHistory.UpdatePlayerDeathData(
+                    player: Player,
+                    causeOfDeath: MiraLocaleManager.Get("ExtensionLawyerDiedClientDeath"),
+                    roundOfDeath: HudManagerHelper.Instance.CurrentRound,
+                    diedThisRound: (!MeetingHud.Instance && !ExileController.Instance)
                         ? DeathHandlerOverride.SetTrue
                         : DeathHandlerOverride.SetFalse,
-                    lockInfo: DeathHandlerOverride.SetTrue);
+                    lockInfo: DeathHandlerOverride.SetTrue,
+                    additionalDelayTime: 0f
+                );
 
                 Player.CustomMurder(
                     Player,
@@ -741,7 +744,7 @@ public sealed class LawyerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
                 return;
             }
 
-            var roleType = ((BecomeOptions)OptionGroupSingleton<LawyerOptions>.Instance.OnClientDeath.Value) switch
+            var roleType = (OptionGroupSingleton<LawyerOptions>.Instance.OnClientDeath.Value) switch
             {
                 BecomeOptions.Crew => (ushort)RoleTypes.Crewmate,
                 BecomeOptions.Jester => RoleId.Get<JesterRole>(),
@@ -861,7 +864,7 @@ public static class LawyerCoroutines
             yield break;
         }
 
-        var voteArea = meeting.playerStates.FirstOrDefault(pva => pva.TargetPlayerId == lawyer.Client.PlayerId);
+        var voteArea = meeting.playerStates.FirstOrDefault(pva => pva.PlayerId == lawyer.Client.PlayerId);
         if (voteArea == null || voteArea.NameText == null)
         {
             yield break;
@@ -921,7 +924,7 @@ public static class LawyerCoroutines
 
             var showButton = !objectionsExhausted &&
                              maxObjections > 0 &&
-                             (meeting.state == MeetingHud.VoteStates.Voted || meeting.state == MeetingHud.VoteStates.NotVoted) &&
+                             (meeting.state == MeetingHud.MeetingStates.Voted || meeting.state == MeetingHud.MeetingStates.NotVoted) &&
                              !LawyerRole.IsInLastSecondsOfVoting(meeting, 20f);
 
             if (buttonGo != null)
@@ -931,7 +934,7 @@ public static class LawyerCoroutines
 
             if (showButton && buttonGo != null)
             {
-                var voteArea = meeting.playerStates.FirstOrDefault(pva => pva.TargetPlayerId == lawyer.Client.PlayerId);
+                var voteArea = meeting.playerStates.FirstOrDefault(pva => pva.PlayerId == lawyer.Client.PlayerId);
                 if (voteArea != null && voteArea.NameText != null)
                 {
                     voteArea.NameText.ForceMeshUpdate();

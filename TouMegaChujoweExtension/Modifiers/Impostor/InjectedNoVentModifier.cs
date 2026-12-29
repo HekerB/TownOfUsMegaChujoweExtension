@@ -64,7 +64,7 @@ public sealed class InjectedNoVentModifier : TimedModifier, IInjectedModifier
 
     public string GetEffectDescription()
     {
-        return TouLocale.GetParsed("ExtensionInjectorEffectDescriptionNoVent", "Cannot vent");
+        return ExtensionLocale.GetParsed("ExtensionInjectorEffectDescriptionNoVent", "Cannot vent");
     }
 }
 

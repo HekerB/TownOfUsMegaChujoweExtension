@@ -12,6 +12,12 @@ public static class DraftRpcPatch
         [HarmonyArgument(0)] byte callId,
         [HarmonyArgument(1)] MessageReader reader)
     {
+        if (callId != (byte)ExtensionRpc.DraftPick &&
+            __instance.OwnerId != AmongUsClient.Instance.HostId)
+        {
+            return;
+        }
+
         switch (callId)
         {
             case (byte)ExtensionRpc.DraftStart:
@@ -22,7 +28,21 @@ public static class DraftRpcPatch
             {
                 var playerId = reader.ReadByte();
                 var roleId = reader.ReadUInt16();
-                DraftNetworking.ReceivePick(playerId, roleId);
+                if (AmongUsClient.Instance.AmHost && __instance.PlayerId == playerId)
+                {
+                    DraftNetworking.CommitPick(playerId, roleId);
+                }
+                break;
+            }
+
+            case (byte)ExtensionRpc.DraftPickOrder:
+            {
+                var playerId = reader.ReadByte();
+                var roleId = reader.ReadUInt16();
+                if (__instance.OwnerId == AmongUsClient.Instance.HostId)
+                {
+                    DraftNetworking.ReceivePick(playerId, roleId);
+                }
                 break;
             }
 

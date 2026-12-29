@@ -10,9 +10,9 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Buttons.Classic.Impostor;
 
-public sealed class WraithDashButton : TownOfUsRoleButton<WraithRole>
+public sealed class WraithDashButton : TownOfUsRoleButton<LanternWraithRole>
 {
-    public override string Name => TouLocale.GetParsed("ExtensionRoleWraithDash", "Dash");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleWraithDash", "Dash");
     public override BaseKeybind Keybind => Keybinds.ModifierAction;
     public override Color TextOutlineColor => TouExtensionColors.Wraith;
     public override float Cooldown

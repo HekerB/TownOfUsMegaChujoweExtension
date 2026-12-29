@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Crewmate;
 
 public sealed class MirageOptions : AbstractOptionGroup<MirageRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleMirage", "Mirage");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleMirage", "Mirage");
 
     [ModdedNumberOption("ExtensionOptionMirageDecoyCooldown", 1f, 60f, 1f, MiraNumberSuffixes.Seconds)]
     public float DecoyCooldown { get; set; } = 25f;
@@ -19,8 +19,7 @@ public sealed class MirageOptions : AbstractOptionGroup<MirageRole>
     [ModdedToggleOption("ExtensionOptionMirageRevealInteractorRole")]
     public bool RevealInteractorRole { get; set; } = false;
 
-    [ModdedEnumOption("ExtensionOptionMirageArrowTarget", typeof(MirageArrowTarget),
-        ["ExtensionOptionMirageArrowTargetEnumMirage", "ExtensionOptionMirageArrowTargetEnumInteractor"])]
+    [ModdedEnumOption<MirageArrowTarget>("ExtensionOptionMirageArrowTarget", allowedValues: null, values: ["ExtensionOptionMirageArrowTargetEnumMirage", "ExtensionOptionMirageArrowTargetEnumInteractor"])]
     public MirageArrowTarget ArrowTarget { get; set; } = MirageArrowTarget.Interactor;
 
     public ModdedNumberOption DecoyDuration { get; } =

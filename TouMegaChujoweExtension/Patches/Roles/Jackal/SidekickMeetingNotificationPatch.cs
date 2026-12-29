@@ -26,12 +26,12 @@ public static class SidekickMeetingNotificationPatch
             _notifiedThisGame = true;
 
             // Show feedback that they were recruited in CHAT (like Lawyer/Lookout)
-            string msg = TouLocale.GetParsed("SidekickIntroBlurb");
+            string msg = ExtensionLocale.GetParsed("SidekickIntroBlurb");
             if (!string.IsNullOrEmpty(msg))
             {
                 MiscUtils.AddTeamChat(
                     local.Data,
-                    $"<color=#{TouExtensionColors.Jackal.ToHtmlStringRGBA()}>{TouLocale.Get("ExtensionRoleJackal")}</color>",
+                    $"<color=#{TouExtensionColors.Jackal.ToHtmlStringRGBA()}>{MiraLocaleManager.Get("ExtensionRoleJackal")}</color>",
                     msg,
                     bubbleType: BubbleType.Other,
                     onLeft: true

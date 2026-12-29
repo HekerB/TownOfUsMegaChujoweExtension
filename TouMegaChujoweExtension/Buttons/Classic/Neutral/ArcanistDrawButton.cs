@@ -23,7 +23,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Neutral;
 
 public sealed class ArcanistDrawButton : TownOfUsRoleButton<ArcanistRole>
 {
-    public override string Name => TouLocale.Get("ExtensionRoleArcanistDraw", "Draw Card");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleArcanistDraw", "Draw Card");
     public override LoadableAsset<Sprite> Sprite => TouExtensionIcons.ArcanistButtonIcon;
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Arcanist;

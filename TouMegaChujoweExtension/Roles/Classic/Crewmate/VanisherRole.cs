@@ -13,18 +13,18 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 
-public sealed class VanisherRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class VanisherRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Insight;
     public override bool IsAffectedByComms => false;
     public string LocaleKey => "Vanisher";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     [HideFromIl2Cpp]
@@ -35,8 +35,8 @@ public sealed class VanisherRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfU
             return
             [
                 new(
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}Vanish", "Vanish"),
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}VanishWikiDescription"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Vanish", "Vanish"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}VanishWikiDescription"),
                     TouCrewAssets.CrewSwoopSprite)
             ];
         }

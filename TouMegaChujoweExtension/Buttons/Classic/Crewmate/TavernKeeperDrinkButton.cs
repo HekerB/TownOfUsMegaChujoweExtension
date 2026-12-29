@@ -18,7 +18,7 @@ public sealed class TavernKeeperDrinkButton : TownOfUsRoleButton<TavernKeeperRol
     private bool _lastMeetingState;
     private bool _waitingForModifier;
 
-    public override string Name => TouLocale.Get("ExtensionRoleTavernKeeperDrink", "Drink");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleTavernKeeperDrink", "Drink");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.TavernKeeper;
     public override int MaxUses => (int)OptionGroupSingleton<TavernKeeperOptions>.Instance.MaxUses;
@@ -99,7 +99,7 @@ public sealed class TavernKeeperDrinkButton : TownOfUsRoleButton<TavernKeeperRol
                 var timeRemaining = activeMod != null ? activeMod.TimeRemaining : duration;
                 Button.SetFillUp(timeRemaining, duration);
 
-                var format = timeRemaining <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                var format = timeRemaining <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                     ? "0.0"
                     : "0";
                 Button.cooldownTimerText.text = timeRemaining.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);

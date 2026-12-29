@@ -13,7 +13,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Impostor;
 
 public sealed class PoisonerPoisonButton : TownOfUsRoleButton<PoisonerRole>, IDiseaseableButton
 {
-    public override string Name => TouLocale.GetParsed("ExtensionRolePoisonerPoison", "Poison");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRolePoisonerPoison", "Poison");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => Palette.ImpostorRed;
     public override float Cooldown
@@ -102,7 +102,7 @@ public sealed class PoisonerPoisonButton : TownOfUsRoleButton<PoisonerRole>, IDi
         player.killTimer = _poisonDuration + 1f;
 
         OverrideSprite(TouExtensionImpAssets.PoisonedButtonSprite.LoadAsset());
-        OverrideName(TouLocale.GetParsed("ExtensionRolePoisonerPoisoning", "Poisoning"));
+        OverrideName(ExtensionLocale.GetParsed("ExtensionRolePoisonerPoisoning", "Poisoning"));
 
         Button?.SetCooldownFill(1f);
     }
@@ -142,7 +142,7 @@ public sealed class PoisonerPoisonButton : TownOfUsRoleButton<PoisonerRole>, IDi
                 PoisonerVineButton.SetOwnCooldown();
 
                 OverrideSprite(TouExtensionImpAssets.PoisonButtonSprite.LoadAsset());
-                OverrideName(TouLocale.GetParsed("ExtensionRolePoisonerPoison", "Poison"));
+                OverrideName(ExtensionLocale.GetParsed("ExtensionRolePoisonerPoison", "Poison"));
             }
             else
             {
@@ -152,7 +152,7 @@ public sealed class PoisonerPoisonButton : TownOfUsRoleButton<PoisonerRole>, IDi
                 {
                     Button.SetEnabled();
                     Button.SetFillUp(_poisonTimer, _poisonDuration);
-                    var format = _poisonTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                    var format = _poisonTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                         ? "0.0"
                         : "0";
                     Button.cooldownTimerText.text = _poisonTimer.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);
@@ -233,7 +233,7 @@ public sealed class PoisonerPoisonButton : TownOfUsRoleButton<PoisonerRole>, IDi
     {
         EndPoisonWindow();
         OverrideSprite(TouExtensionImpAssets.PoisonButtonSprite.LoadAsset());
-        OverrideName(TouLocale.GetParsed("ExtensionRolePoisonerPoison", "Poison"));
+        OverrideName(ExtensionLocale.GetParsed("ExtensionRolePoisonerPoison", "Poison"));
         base.ResetCooldownAndOrEffect();
     }
 

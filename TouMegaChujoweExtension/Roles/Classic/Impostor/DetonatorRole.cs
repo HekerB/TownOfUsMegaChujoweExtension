@@ -28,17 +28,17 @@ using TouMegaChujoweExtension.Buttons.Impostor;
 
 namespace TouMegaChujoweExtension.Roles.Impostor;
 
-public sealed class DetonatorRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class DetonatorRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Relentless;
     public string LocaleKey => "Detonator";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Detonator");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Detonator");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     public Color RoleColor => TouExtensionColors.Detonator;
@@ -61,12 +61,12 @@ public sealed class DetonatorRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOf
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.GetParsed("ExtensionRoleDetonatorAttach", "Attach"),
-            TouLocale.GetParsed("ExtensionRoleDetonatorAttachWikiDescription"),
+            ExtensionLocale.GetParsed("ExtensionRoleDetonatorAttach", "Attach"),
+            ExtensionLocale.GetParsed("ExtensionRoleDetonatorAttachWikiDescription"),
             TouExtensionImpAssets.DetonatorAttachSprite),
         new(
-            TouLocale.GetParsed("ExtensionRoleDetonatorDetonate", "Detonate"),
-            TouLocale.GetParsed("ExtensionRoleDetonatorDetonateWikiDescription"),
+            ExtensionLocale.GetParsed("ExtensionRoleDetonatorDetonate", "Detonate"),
+            ExtensionLocale.GetParsed("ExtensionRoleDetonatorDetonateWikiDescription"),
             TouExtensionImpAssets.DetonatorDetonateSprite)
     ];
 

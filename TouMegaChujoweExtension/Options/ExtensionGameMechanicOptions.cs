@@ -6,7 +6,7 @@ namespace TouMegaChujoweExtension.Options;
 
 public sealed class ExtensionGameMechanicOptions : AbstractOptionGroup
 {
-    public override string GroupName => TouLocale.Get("ExtensionGameMechanicOptionsGroupName", "Game Mechanics");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionGameMechanicOptionsGroupName", "Game Mechanics");
     public override uint GroupPriority => 98;
 
     [ModdedToggleOption("ExtensionOptionGameMechanicApocalypseWinsTogether")]

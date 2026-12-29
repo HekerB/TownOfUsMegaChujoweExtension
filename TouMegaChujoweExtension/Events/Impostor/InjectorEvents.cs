@@ -18,6 +18,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Events.Impostor;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class InjectorEvents
 {
     private static readonly Dictionary<byte, List<PendingInjection>> PendingInjections = [];
@@ -191,11 +192,11 @@ public static class InjectorEvents
             return;
         }
 
-        var baseMessage = TouLocale.GetParsed(notificationKey, notificationKey);
+        var baseMessage = ExtensionLocale.GetParsed(notificationKey, notificationKey);
         var message = string.IsNullOrEmpty(effectDescription) ? baseMessage : $"{baseMessage} ({effectDescription})";
         var injectorColor = ColorUtility.ToHtmlStringRGBA(TouExtensionColors.Injector);
         
-        var localizedPrefix = TouLocale.GetParsed("ExtensionInjectorNotificationPrefix", "Injected {0}:");
+        var localizedPrefix = ExtensionLocale.GetParsed("ExtensionInjectorNotificationPrefix", "Injected {0}:");
         var finalMessage = string.Format(System.Globalization.CultureInfo.InvariantCulture, localizedPrefix, target.Data.PlayerName) + " " + message;
 
         var notif = Helpers.CreateAndShowNotification(
@@ -214,7 +215,7 @@ public static class InjectorEvents
             return;
         }
 
-        var message = TouLocale.GetParsed(notificationKey, notificationKey);
+        var message = ExtensionLocale.GetParsed(notificationKey, notificationKey);
         var injectorColor = ColorUtility.ToHtmlStringRGBA(TouExtensionColors.Injector);
         var notif = Helpers.CreateAndShowNotification(
             $"<b><color=#{injectorColor}>{message}</color></b>",

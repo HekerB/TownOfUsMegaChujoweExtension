@@ -19,7 +19,7 @@ public sealed class PoisonerVineButton : TownOfUsRoleButton<PoisonerRole>, IDise
 {
     private const float CancelLockDuration = 2f;
 
-    public override string Name => TouLocale.GetParsed("ExtensionRolePoisonerVine", "Vine");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRolePoisonerVine", "Vine");
     public override BaseKeybind Keybind => Keybinds.TertiaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Poisoner;
     public override float Cooldown
@@ -138,7 +138,7 @@ public sealed class PoisonerVineButton : TownOfUsRoleButton<PoisonerRole>, IDise
                 PoisonerPoisonButton.SetOwnCooldown();
 
                 OverrideSprite(TouExtensionImpAssets.VineButtonSprite.LoadAsset());
-                OverrideName(TouLocale.GetParsed("ExtensionRolePoisonerVine", "Vine"));
+                OverrideName(ExtensionLocale.GetParsed("ExtensionRolePoisonerVine", "Vine"));
             }
             else
             {
@@ -148,7 +148,7 @@ public sealed class PoisonerVineButton : TownOfUsRoleButton<PoisonerRole>, IDise
                 {
                     Button.SetEnabled();
                     Button.SetFillUp(_vineTimer, _vineDuration);
-                    var format = _vineTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                    var format = _vineTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                         ? "0.0"
                         : "0";
                     Button.cooldownTimerText.text = _vineTimer.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);
@@ -171,7 +171,7 @@ public sealed class PoisonerVineButton : TownOfUsRoleButton<PoisonerRole>, IDise
             {
                 EndSeeking(true);
                 ShowSeekingPenaltyNotification(
-                    TouLocale.Get("PoisonerVineSeekingExpiredPenalty", "Seeking expired! Cooldown applied."));
+                    MiraLocaleManager.Get("PoisonerVineSeekingExpiredPenalty", "Seeking expired! Cooldown applied."));
             }
             else
             {
@@ -188,7 +188,7 @@ public sealed class PoisonerVineButton : TownOfUsRoleButton<PoisonerRole>, IDise
                         Button.SetDisabled();
                     }
                     Button.SetFillUp(_seekingTimer, _seekingDuration);
-                    var format = _seekingTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                    var format = _seekingTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                         ? "0.0"
                         : "0";
                     Button.cooldownTimerText.text = _seekingTimer.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);
@@ -269,7 +269,7 @@ public sealed class PoisonerVineButton : TownOfUsRoleButton<PoisonerRole>, IDise
             {
                 EndSeeking(true);
                 ShowSeekingPenaltyNotification(
-                    TouLocale.Get("PoisonerVineSeekingCancelledPenalty", "Seeking cancelled! Cooldown applied."));
+                    MiraLocaleManager.Get("PoisonerVineSeekingCancelledPenalty", "Seeking cancelled! Cooldown applied."));
             }
             return;
         }
@@ -283,7 +283,7 @@ public sealed class PoisonerVineButton : TownOfUsRoleButton<PoisonerRole>, IDise
         _cancelUnlockTime = Time.time + CancelLockDuration;
 
         OverrideSprite(TouExtensionImpAssets.VineButtonSprite.LoadAsset());
-        OverrideName(TouLocale.GetParsed("ExtensionRolePoisonerSeeking", "Seeking"));
+        OverrideName(ExtensionLocale.GetParsed("ExtensionRolePoisonerSeeking", "Seeking"));
     }
 
     private static void ShowSeekingPenaltyNotification(string message)
@@ -305,7 +305,7 @@ public sealed class PoisonerVineButton : TownOfUsRoleButton<PoisonerRole>, IDise
         if (!_isVining)
         {
             OverrideSprite(TouExtensionImpAssets.VineButtonSprite.LoadAsset());
-            OverrideName(TouLocale.GetParsed("ExtensionRolePoisonerVine", "Vine"));
+            OverrideName(ExtensionLocale.GetParsed("ExtensionRolePoisonerVine", "Vine"));
         }
 
         if (putOnCooldown)
@@ -333,7 +333,7 @@ public sealed class PoisonerVineButton : TownOfUsRoleButton<PoisonerRole>, IDise
         _vineTimer = duration;
         ClearOutline();
         OverrideSprite(TouExtensionImpAssets.VineButtonSprite.LoadAsset());
-        OverrideName(TouLocale.GetParsed("ExtensionRolePoisonerVining", "Vining"));
+        OverrideName(ExtensionLocale.GetParsed("ExtensionRolePoisonerVining", "Vining"));
     }
 
     public void EndVining()

@@ -6,9 +6,9 @@ using TownOfUs.Modules.Localization;
 
 namespace TouMegaChujoweExtension.Options.Roles.Neutral;
 
-public sealed class SoulCollectorOptions : AbstractOptionGroup<SoulCollectorRole>
+public sealed class SoulCollectorOptions : AbstractOptionGroup<SoulReaperRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleSoulCollector", "Soul Collector");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleSoulCollector", "Soul Collector");
 
     [ModdedNumberOption("ExtensionOptionSoulCollectorInstantDeathChance", 0f, 100f, 5f, MiraNumberSuffixes.Percent)]
     public float InstantDeathChance { get; set; } = 0f;

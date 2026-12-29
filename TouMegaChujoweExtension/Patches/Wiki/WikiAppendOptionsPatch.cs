@@ -57,7 +57,7 @@ public static class WikiAppendOptionsPatch
                 var opts = OptionGroupSingleton<ForensicExtensionOptions>.Instance;
                 if (opts != null)
                 {
-                    var title = TouLocale.Get("ExtensionOptionForensicFreezeOnMeeting");
+                    var title = MiraLocaleManager.Get("ExtensionOptionForensicFreezeOnMeeting");
                     __result += $"\n{title}: {(opts.FreezeOnMeeting ? "True" : "False")}";
                 }
             }
@@ -66,7 +66,7 @@ public static class WikiAppendOptionsPatch
                 var opts = OptionGroupSingleton<TimeLordExtensionOptions>.Instance;
                 if (opts != null)
                 {
-                    var title = TouLocale.Get("ExtensionOptionTimeLordRewindSpeed");
+                    var title = MiraLocaleManager.Get("ExtensionOptionTimeLordRewindSpeed");
                     __result += $"\n{title}: {opts.RewindSpeed}x";
                 }
             }
@@ -75,7 +75,7 @@ public static class WikiAppendOptionsPatch
                 var opts = OptionGroupSingleton<MayorExtensionOptions>.Instance;
                 if (opts != null)
                 {
-                    var title = TouLocale.Get("ExtensionOptionMayorVoteCount");
+                    var title = MiraLocaleManager.Get("ExtensionOptionMayorVoteCount");
                     __result += $"\n{title}: {opts.VoteCount}";
                 }
             }
@@ -84,7 +84,7 @@ public static class WikiAppendOptionsPatch
                 var opts = OptionGroupSingleton<MirrorCasterExtensionOptions>.Instance;
                 if (opts != null)
                 {
-                    var title = TouLocale.Get("ExtensionOptionMirrorCasterMoveWhileMenu");
+                    var title = MiraLocaleManager.Get("ExtensionOptionMirrorCasterMoveWhileMenu");
                     __result += $"\n{title}: {(opts.MoveWhileMenu ? "True" : "False")}";
                 }
             }
@@ -93,10 +93,10 @@ public static class WikiAppendOptionsPatch
                 var opts = OptionGroupSingleton<VampireExtendedOptions>.Instance;
                 if (opts != null)
                 {
-                    __result += $"\n{TouLocale.Get("ExtensionOptionVampireCanOnlySabotageLights")}: {(opts.CanOnlySabotageLights ? "True" : "False")}";
+                    __result += $"\n{MiraLocaleManager.Get("ExtensionOptionVampireCanOnlySabotageLights")}: {(opts.CanOnlySabotageLights ? "True" : "False")}";
                     if (opts.CanOnlySabotageLights)
                     {
-                        __result += $"\n{TouLocale.Get("ExtensionOptionVampireOnlyOgCanSabotage")}: {(opts.OnlyOgCanSabotage ? "True" : "False")}";
+                        __result += $"\n{MiraLocaleManager.Get("ExtensionOptionVampireOnlyOgCanSabotage")}: {(opts.OnlyOgCanSabotage ? "True" : "False")}";
                     }
                 }
             }
@@ -112,7 +112,7 @@ public static class WikiAppendOptionsPatch
                 {
                     var builder = new System.Text.StringBuilder();
                     builder.AppendLine(TownOfUs.TownOfUsPlugin.Culture,
-                        $"\n<size=50%> \n</size><b>{TownOfUs.TownOfUsColors.Vigilante.ToTextColor()}{TouLocale.Get("Options")}</color></b>");
+                        $"\n<size=50%> \n</size><b>{TownOfUs.TownOfUsColors.Vigilante.ToTextColor()}{MiraLocaleManager.Get("Options")}</color></b>");
 
                     var generalOptions = new List<string>();
 
@@ -130,10 +130,10 @@ public static class WikiAppendOptionsPatch
                                 title = TranslationController.Instance.GetString(toggleOption.StringName);
                                 valueStr = toggleOption.Value ? "True" : "False";
                                 break;
-                            case ModdedEnumOption enumOption:
+                            case IModdedOption enumOption when enumOption.Data is StringGameSetting:
                                 if (!enumOption.Visible()) continue;
                                 title = TranslationController.Instance.GetString(enumOption.StringName);
-                                valueStr = TouLocale.GetParsed(enumOption.Values[enumOption.Value], enumOption.Values[enumOption.Value]);
+                                valueStr = enumOption.GetDisplayValue();
                                 break;
                             case ModdedNumberOption numberOption:
                                 if (!numberOption.Visible()) continue;

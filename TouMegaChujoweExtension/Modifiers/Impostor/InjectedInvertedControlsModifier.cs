@@ -57,7 +57,7 @@ public sealed class InjectedInvertedControlsModifier : TimedModifier, IVisualApp
 
     public string GetEffectDescription()
     {
-        return TouLocale.GetParsed("ExtensionInjectorEffectDescriptionInvertedControls", "Inverted controls");
+        return ExtensionLocale.GetParsed("ExtensionInjectorEffectDescriptionInvertedControls", "Inverted controls");
     }
 
     public override void OnMeetingStart()

@@ -15,19 +15,19 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 
-public sealed class RcXdRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class RcXdRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     [HideFromIl2Cpp] public RcXdCar? ActiveCar { get; set; }
 
     public DoomableType DoomHintType => DoomableType.Relentless;
     public string LocaleKey => "RcXd";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "RC-XD");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb", "Remote controlled explosive");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription", "Deploy an RC-XD car and drive it into enemies");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "RC-XD");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb", "Remote controlled explosive");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription", "Deploy an RC-XD car and drive it into enemies");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription",
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription",
             "The RC-XD is an Impostor Power role that can deploy and detonate an RC-XD car to kill players around the map. Use arrow keys to steer it and detonate near enemies.") +
                MiscUtils.AppendOptionsText(GetType());
     }
@@ -36,12 +36,12 @@ public sealed class RcXdRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRol
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.GetParsed("ExtensionRoleRcXdDeploy", "Deploy"),
-            TouLocale.GetParsed("ExtensionRoleRcXdDeployWikiDescription"),
+            ExtensionLocale.GetParsed("ExtensionRoleRcXdDeploy", "Deploy"),
+            ExtensionLocale.GetParsed("ExtensionRoleRcXdDeployWikiDescription"),
             TouExtensionImpAssets.RcXdDeployButton),
         new(
-            TouLocale.GetParsed("ExtensionRoleRcXdDetonate", "Detonate"),
-            TouLocale.GetParsed("ExtensionRoleRcXdDetonateWikiDescription"),
+            ExtensionLocale.GetParsed("ExtensionRoleRcXdDetonate", "Detonate"),
+            ExtensionLocale.GetParsed("ExtensionRoleRcXdDetonateWikiDescription"),
             TouExtensionImpAssets.RcXdDetonateButton)
     ];
 

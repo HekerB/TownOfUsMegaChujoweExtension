@@ -14,9 +14,9 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Buttons.Classic.Neutral;
 
-public sealed class DeathKillButton : TownOfUsKillRoleButton<DeathRole, PlayerControl>, IDiseaseableButton, IKillButton
+public sealed class DeathKillButton : TownOfUsKillRoleButton<DeathbringerRole, PlayerControl>, IDiseaseableButton, IKillButton
 {
-    public override string Name => TouLocale.Get("ExtensionRoleSoulCollectorReap", "Reap");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleSoulCollectorReap", "Reap");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Death;
     public override float Cooldown => Math.Clamp(OptionGroupSingleton<SoulCollectorOptions>.Instance.DeathKillCooldown + MapCooldown, 0f, 120f);
@@ -75,8 +75,8 @@ public sealed class DeathKillButton : TownOfUsKillRoleButton<DeathRole, PlayerCo
             return;
         }
 
-        DeathRole.RpcDeathKill(player, Target);
-        DeathRole.RpcMarkDeathBody(player, Target.PlayerId);
+        DeathbringerRole.RpcDeathKill(player, Target);
+        DeathbringerRole.RpcMarkDeathBody(player, Target.PlayerId);
         Timer = Cooldown;
     }
 }

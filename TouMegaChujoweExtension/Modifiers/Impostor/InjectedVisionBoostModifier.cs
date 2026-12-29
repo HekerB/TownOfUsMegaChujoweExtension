@@ -20,8 +20,8 @@ public sealed class InjectedVisionBoostModifier(float duration, InjectorEffectDu
     {
         if (isInjected) return "Injected (Vision Boost)";
         return durationType == InjectorEffectDurationType.AllGame
-            ? TouLocale.Get("ModifierNameVisionBoost", "Vision boost")
-            : TouLocale.Get("ModifierNameTemporaryVisionBoost", "Temporary vision boost");
+            ? MiraLocaleManager.Get("ModifierNameVisionBoost", "Vision boost")
+            : MiraLocaleManager.Get("ModifierNameTemporaryVisionBoost", "Temporary vision boost");
     }
 
     public Guid InjectionId { get; set; }
@@ -58,7 +58,7 @@ public sealed class InjectedVisionBoostModifier(float duration, InjectorEffectDu
 
     public string GetEffectDescription()
     {
-        return TouLocale.GetParsed("ExtensionInjectorEffectDescriptionVisionBoost", "1.5x vision");
+        return ExtensionLocale.GetParsed("ExtensionInjectorEffectDescriptionVisionBoost", "1.5x vision");
     }
 }
 

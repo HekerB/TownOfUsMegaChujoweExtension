@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Neutral;
 
 public sealed class SerialKillerOptions : AbstractOptionGroup<SerialKillerRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleSerialKiller", "Serial Killer");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleSerialKiller", "Serial Killer");
 
     [ModdedToggleOption("ExtensionOptionSerialKillerCanReportBodies")]
     public bool CanReportBodies { get; set; } = false;
@@ -52,8 +52,7 @@ public sealed class SerialKillerOptions : AbstractOptionGroup<SerialKillerRole>
         Visible = () => OptionGroupSingleton<SerialKillerOptions>.Instance.ManiacMode && OptionGroupSingleton<SerialKillerOptions>.Instance.ManiacTimerReductionEnabled
     };
 
-    [ModdedEnumOption("ExtensionOptionSerialKillerVentKillTargets", typeof(VentKillTargets),
-        ["ExtensionOptionSerialKillerVentKillTargetsEnumImpostors",
+    [ModdedEnumOption<VentKillTargets>("ExtensionOptionSerialKillerVentKillTargets", allowedValues: null, values: ["ExtensionOptionSerialKillerVentKillTargetsEnumImpostors",
          "ExtensionOptionSerialKillerVentKillTargetsEnumImpNK",
          "ExtensionOptionSerialKillerVentKillTargetsEnumImpNeutrals",
          "ExtensionOptionSerialKillerVentKillTargetsEnumAny"])]

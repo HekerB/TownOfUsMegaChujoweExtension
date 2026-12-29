@@ -18,6 +18,13 @@ public static class InverterControlsInvertPatch
             return;
         }
 
+        var player = __instance.myPlayer;
+        if (player.HasModifier<TownOfUs.Modifiers.Game.Universal.DrunkModifier>() ||
+            player.HasModifier<TownOfUs.Modifiers.Other.RoleblockedModifier>(modifier => modifier.InvertControls))
+        {
+            return;
+        }
+
         var roleblocked = __instance.myPlayer.GetModifiers<TouMegaChujoweExtension.Modifiers.Crewmate.RoleblockedModifier>().FirstOrDefault();
         if (__instance.myPlayer.HasModifier<InverterDisorientedModifier>() ||
             __instance.myPlayer.HasModifier<DrunkModifier>() ||

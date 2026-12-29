@@ -4,7 +4,7 @@ using MiraAPI.Utilities;
 using System.IO;
 using System.Reflection;
 using System.Xml;
-using TownOfUs.Modules.Localization;
+using MiraAPI.Translation;
 
 namespace TouMegaChujoweExtension.Modules;
 
@@ -17,6 +17,11 @@ public static class ExtensionLocale
         "TouRoleDoomsayer",
         "TouRoleSpellslinger",
     ];
+
+    public static string GetParsed(string key, string? defaultValue = null, Dictionary<string, string>? parseList = null)
+    {
+        return MiraLocaleManager.GetParsed(key, parseList ?? [], defaultValue ?? string.Empty);
+    }
 
     public static void SearchInternalLocale()
     {
@@ -53,20 +58,20 @@ public static class ExtensionLocale
                 }
                 else
                 {
-                    ForceInjectTranslations(plStream, (SupportedLangs)ExtendedLangs.Polish);
+                    ForceInjectTranslations(plStream, MiraLanguage.Polish);
                 }
             }
         }
 
         if (!translateRoleNames)
         {
-            UseEnglishRoleNames(forcePolish ? null : (SupportedLangs)ExtendedLangs.Polish);
+            UseEnglishRoleNames(forcePolish ? null : MiraLanguage.Polish);
         }
     }
 
-    private static void UseEnglishRoleNames(SupportedLangs? targetLang)
+    private static void UseEnglishRoleNames(MiraLanguage? targetLang)
     {
-        if (!TouLocale.TouLocalization.TryGetValue(SupportedLangs.English, out var englishTranslations))
+        if (!MiraLocaleManager.Locale.TryGetValue(MiraLanguage.English, out var englishTranslations))
         {
             return;
         }
@@ -76,8 +81,8 @@ public static class ExtensionLocale
             .ToArray();
 
         var targetLanguages = targetLang.HasValue
-            ? TouLocale.TouLocalization.Where(entry => entry.Key == targetLang.Value)
-            : TouLocale.TouLocalization;
+            ? MiraLocaleManager.Locale.Where(entry => entry.Key == targetLang.Value)
+            : MiraLocaleManager.Locale;
 
         foreach (var translations in targetLanguages)
         {
@@ -101,7 +106,7 @@ public static class ExtensionLocale
                englishTranslations.ContainsKey(key + "TabDescription");
     }
 
-    private static void ForceInjectTranslations(Stream stream, SupportedLangs? targetLang)
+    private static void ForceInjectTranslations(Stream stream, MiraLanguage? targetLang)
     {
         try
         {
@@ -130,23 +135,23 @@ public static class ExtensionLocale
                         if (targetLang.HasValue)
                         {
                             var langEnum = targetLang.Value;
-                            if (!TouLocale.TouLocalization.TryGetValue(langEnum, out var dict))
+                            if (!MiraLocaleManager.Locale.TryGetValue(langEnum, out var dict))
                             {
                                 dict = [];
-                                TouLocale.TouLocalization[langEnum] = dict;
+                                MiraLocaleManager.Locale[langEnum] = dict;
                             }
                             dict[key] = value;
                         }
                         else
                         {
-                            foreach (var langKey in TouLocale.LangList.Keys)
+                            foreach (var langKey in MiraLocaleManager.LangList.Keys)
                             {
-                                var langEnum = (SupportedLangs)langKey;
+                                var langEnum = langKey;
 
-                                if (!TouLocale.TouLocalization.TryGetValue(langEnum, out var dict))
+                                if (!MiraLocaleManager.Locale.TryGetValue(langEnum, out var dict))
                                 {
                                     dict = [];
-                                    TouLocale.TouLocalization[langEnum] = dict;
+                                    MiraLocaleManager.Locale[langEnum] = dict;
                                 }
 
                                 dict[key] = value;

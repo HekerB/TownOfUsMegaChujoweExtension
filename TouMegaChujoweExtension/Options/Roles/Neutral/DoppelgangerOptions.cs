@@ -7,7 +7,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Neutral;
 
 public sealed class DoppelgangerOptions : AbstractOptionGroup<DoppelgangerRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleDoppelganger", "Doppelganger");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleDoppelganger", "Doppelganger");
 
     [ModdedNumberOption("ExtensionOptionDoppelgangerKillCooldown", 5f, 120f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float KillCooldown { get; set; } = 25f;

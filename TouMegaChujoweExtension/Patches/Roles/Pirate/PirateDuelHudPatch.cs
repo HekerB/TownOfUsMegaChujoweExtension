@@ -42,7 +42,7 @@ public static class PirateDuelHudPatch
         }
 
         var duelsNeeded = (int)OptionGroupSingleton<PirateOptions>.Instance.DuelsToWin.Value;
-        var counter = TouLocale.Get("ExtensionPirateDuelsWonCounter", "Duels won: {0} / {1}")
+        var counter = MiraLocaleManager.Get("ExtensionPirateDuelsWonCounter", "Duels won: {0} / {1}")
             .Replace("{0}", pirateRole.DuelsWon.ToString(System.Globalization.CultureInfo.InvariantCulture))
             .Replace("{1}", duelsNeeded.ToString(System.Globalization.CultureInfo.InvariantCulture));
         _duelCounter.text = $"<color=#{ColorUtility.ToHtmlStringRGB(TouExtensionColors.Pirate)}>{counter}</color>";

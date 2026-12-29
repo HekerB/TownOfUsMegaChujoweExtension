@@ -7,6 +7,7 @@ using MiraAPI.Roles;
 
 namespace TouMegaChujoweExtension.Events.Impostor;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class HackerEvents
 {
 

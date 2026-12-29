@@ -13,7 +13,6 @@ using System;
 using TownOfUs.Assets;
 using TownOfUs.Extensions;
 using TownOfUs.Modifiers.Game.Alliance;
-using TownOfUs.Modifiers.Game.Neutral;
 using TownOfUs.Modifiers.Game;
 using TownOfUs.Modifiers;
 using TownOfUs.Modules.Localization;
@@ -30,24 +29,24 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
-public sealed class ShifterRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class ShifterRole(IntPtr cppPtr) : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Trickster;
     public string LocaleKey => "Shifter";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
                MiscUtils.AppendOptionsText(GetType());
     }
 
     [HideFromIl2Cpp]
     public List<CustomButtonWikiDescription> Abilities =>
     [
-        new(TouLocale.GetParsed("ExtensionRoleShifterShift", "Shift"),
-            TouLocale.GetParsed("ExtensionRoleShifterShiftWikiDescription",
+        new(ExtensionLocale.GetParsed("ExtensionRoleShifterShift", "Shift"),
+            ExtensionLocale.GetParsed("ExtensionRoleShifterShiftWikiDescription",
                 "Select a player to steal their role."),
             TouNeutAssets.ShiftSprite)
     ];
@@ -96,7 +95,7 @@ public sealed class ShifterRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
 
     public void OffsetButtons()
     {
-        var canVent = LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = LocalSettingsTabSingleton<TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var shift = MiraAPI.Hud.CustomButtonSingleton<ShifterShiftButton>.Instance;
         Reactor.Utilities.Coroutines.Start(MiscUtils.CoMoveButtonIndex(shift, !canVent));
     }
@@ -242,7 +241,7 @@ public sealed class ShifterRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
 
         if (options.StealModifiers)
         {
-            foreach (var modifier in targetModifiers.Where(modifier => modifier is not DeathHandlerModifier && modifier is not LoverModifier))
+            foreach (var modifier in targetModifiers.Where(modifier => modifier is not LoverModifier))
             {
                 shifter.AddModifier(modifier.GetType());
                 target.RemoveModifier(modifier.GetType());
@@ -284,13 +283,7 @@ public sealed class ShifterRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
             }
         }
 
-        if (target.Data?.Role is not ICustomRole && !target.HasModifier<DeathHandlerModifier>())
-            target.AddModifier<DeathHandlerModifier>();
-
         shifter.ChangeRole(stolenRoleId);
-
-        if (shifter.Data?.Role is not ICustomRole && !shifter.HasModifier<DeathHandlerModifier>())
-            shifter.AddModifier<DeathHandlerModifier>();
 
         wasShifterRole.ShiftUsed = true;
         wasShifterRole.PendingTargetId = byte.MaxValue;

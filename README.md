@@ -29,12 +29,12 @@
 An extension mod for [Town of Us: Mira](https://github.com/AU-Avengers/TOU-Mira) that adds new roles, modifiers, features, and an advanced Draft Mode!
 
 > [!IMPORTANT]
-> **Compatibility Note:** This extension mod is only guaranteed to work with the specific versions of **Town of Us: Mira** listed below. Due to differing releases on PC and Android, versions with an `x` (e.g., `17.3.x`) are compatible with all minor releases for both platforms.
+> This build targets Town of Us: Mira 1.8.1 on Windows with Steam. The table lists the corresponding Among Us versions.
 
 | Extension Version | Among Us Version | TOU: Mira Version | Download Mira |
 |-------------------|------------------|-------------------|---------------|
-| 1.4.3 or newer    | 17.3.x           | 1.6.3             | [Link](https://github.com/AU-Avengers/TOU-Mira/releases/tag/1.6.3) |
-| 1.3.0 or newer    | 17.3.x           | 1.6.2             | [Link](https://github.com/AU-Avengers/TOU-Mira/releases/tag/1.6.2) |
+| 1.4.3 (this build) | 19.1.x           | 1.8.1             | [Link](https://github.com/AU-Avengers/TOU-Mira/releases/tag/1.8.1) |
+| 1.3.0–1.4.2       | 17.3.x           | 1.6.2             | [Link](https://github.com/AU-Avengers/TOU-Mira/releases/tag/1.6.2) |
 | Older than 1.3.0  | 17.3.x           | 1.6.1             | [Link](https://github.com/AU-Avengers/TOU-Mira/releases/tag/1.6.1) |
 | Older than 1.3.0  | 17.3.x           | 1.6.0             | [Link](https://github.com/AU-Avengers/TOU-Mira/releases/tag/1.6.0) |
 
@@ -281,7 +281,7 @@ Use **[Perfect Comms](https://github.com/artriy/Perfect-Comms)** if you want in-
 
 - .NET 6.0
 - Town of Us: Mira 1.6.2 or later
-- MiraAPI 0.4.0 or later
+- MiraAPI 0.6.3 or later
 - Reactor 2.5.0 or later
 
 -----------------------

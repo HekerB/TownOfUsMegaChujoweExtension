@@ -48,7 +48,7 @@ public static class VoodooPatches
         {
             if (noticeText != null)
             {
-                noticeText.text = TouLocale.Get(
+                noticeText.text = MiraLocaleManager.Get(
                     "ExtensionVoodooMuteChatBlocked",
                     "Muted by Voodoo — chat disabled.");
             }
@@ -132,7 +132,7 @@ public static class VoodooMuteMeetingIntroPatch
         var tempPosition = HudManager.Instance.shhhEmblem.transform.localPosition;
         var tempDuration = HudManager.Instance.shhhEmblem.HoldDuration;
         var tempText = HudManager.Instance.shhhEmblem.TextImage.text;
-        var introText = TouLocale.Get("ExtensionVoodooMutedIntro", "YOU ARE MUTED!");
+        var introText = MiraLocaleManager.Get("ExtensionVoodooMutedIntro", "YOU ARE MUTED!");
         HudManager.Instance.shhhEmblem.transform.localPosition = new Vector3(
             HudManager.Instance.shhhEmblem.transform.localPosition.x,
             HudManager.Instance.shhhEmblem.transform.localPosition.y,

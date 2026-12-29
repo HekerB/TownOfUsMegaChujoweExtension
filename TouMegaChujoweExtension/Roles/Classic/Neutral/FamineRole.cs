@@ -20,7 +20,7 @@ using UnityEngine;
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
 public sealed class FamineRole(IntPtr cppPtr)
-    : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IUnguessable
+    : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IUnguessable
 {
     public const string StarvedDeathReason = "Starved";
 
@@ -38,19 +38,19 @@ public sealed class FamineRole(IntPtr cppPtr)
     }
 
 
-    public string YouAreText => TouLocale.Get("YouAre");
-    public string YouWereText => TouLocale.Get("YouWere");
+    public string YouAreText => MiraLocaleManager.Get("YouAre");
+    public string YouWereText => MiraLocaleManager.Get("YouWere");
     public string LocaleKey => "Famine";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Famine");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Famine");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public bool IsGuessable => false;
     public RoleBehaviour AppearAs => RoleManager.Instance.GetRole((RoleTypes)RoleId.Get<BakerRole>());
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription");
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription");
     }
 
     [HideFromIl2Cpp]
@@ -60,8 +60,8 @@ public sealed class FamineRole(IntPtr cppPtr)
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.Get("ExtensionRoleFamineStarve", "Starve"),
-            TouLocale.Get("ExtensionRoleFamineStarveWikiDescription", "Mark a player to starve at the next meeting."),
+            MiraLocaleManager.Get("ExtensionRoleFamineStarve", "Starve"),
+            MiraLocaleManager.Get("ExtensionRoleFamineStarveWikiDescription", "Mark a player to starve at the next meeting."),
             TownOfUs.Assets.TouNeutAssets.ReapSprite)
     ];
 
@@ -107,7 +107,7 @@ public sealed class FamineRole(IntPtr cppPtr)
         stringB.AppendLine(TownOfUsPlugin.Culture,
             $"{RoleColor.ToTextColor()}{YouAreText}<b> {RoleName},\n<size=80%>{RoleDescription}</size></b></color>");
         stringB.AppendLine(TownOfUsPlugin.Culture,
-            $"<size=60%>{TouLocale.Get("Alignment")}: <b>{MiscUtils.GetParsedRoleAlignment(RoleAlignment, true)}</b></size>");
+            $"<size=60%>{MiraLocaleManager.Get("Alignment")}: <b>{MiscUtils.GetParsedRoleAlignment(RoleAlignment, true)}</b></size>");
         stringB.Append("<size=70%>");
         stringB.AppendLine(TownOfUsPlugin.Culture, $"{RoleLongDescription}");
         return stringB;
@@ -115,7 +115,7 @@ public sealed class FamineRole(IntPtr cppPtr)
 
     public void OffsetButtons()
     {
-        var canVent = OptionGroupSingleton<BakerOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = OptionGroupSingleton<BakerOptions>.Instance.CanVent || LocalSettingsTabSingleton<TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var starveButton = MiraAPI.Hud.CustomButtonSingleton<FamineStarveButton>.Instance;
         if (starveButton != null)
         {
@@ -126,8 +126,8 @@ public sealed class FamineRole(IntPtr cppPtr)
     [HideFromIl2Cpp]
     public void TriggerFamineAnnouncement()
     {
-        var msg = TouLocale.GetParsed("ExtensionRoleBakerFamineAnnouncement", "A terrible famine has consumed the Crew.\\%nl\\%\\%color=#023020FF\\%Famine\\%/color\\%, Horseman of the Apocalypse, has emerged!");
-        var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TouExtensionColors.Baker)}>{TouLocale.Get("ExtensionRoleBakerFamineAnnouncementTitle", "Famine Warning")}</color>";
+        var msg = ExtensionLocale.GetParsed("ExtensionRoleBakerFamineAnnouncement", "A terrible famine has consumed the Crew.\\%nl\\%\\%color=#023020FF\\%Famine\\%/color\\%, Horseman of the Apocalypse, has emerged!");
+        var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TouExtensionColors.Baker)}>{MiraLocaleManager.Get("ExtensionRoleBakerFamineAnnouncementTitle", "Famine Warning")}</color>";
 
         TouMegaChujoweExtension.Modules.RoleAlertUtils.ShowRoleAlert(
             $"<b>{msg.Replace("\n", " ").Replace("\\%nl\\%", " ")}</b>",
@@ -270,7 +270,7 @@ public sealed class FamineRole(IntPtr cppPtr)
         Reactor.Utilities.Coroutines.Start(MiscUtils.CoFlash(Color.white, 0.15f, 0.35f));
 
         TouMegaChujoweExtension.Modules.RoleAlertUtils.ShowRoleAlert(
-            TouLocale.Get("ExtensionRoleFamineAllBreadTargetsDead", "All your breaded targets have died. You can now starve anyone!"),
+            MiraLocaleManager.Get("ExtensionRoleFamineAllBreadTargetsDead", "All your breaded targets have died. You can now starve anyone!"),
             Color.white,
             TouExtensionIcons.FamineRoleIcon.LoadAsset());
     }

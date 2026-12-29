@@ -19,7 +19,7 @@ public static class NeutralVentButtonPatch
     private static bool? _lastCanVent;
     private static bool IsMeetingOpen => MeetingHud.Instance != null || ExileController.Instance != null;
     private static bool OffsetButtonsWhenCantVent =>
-        LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        LocalSettingsTabSingleton<TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
 
     private static bool? GetBerserkerVentState(PlayerControl? player)
     {
@@ -160,8 +160,8 @@ public static class NeutralVentButtonPatch
                 outline.a = alpha;
 
                 ventButton.buttonLabelText.text = canVent
-                    ? TouLocale.Get("Vent", "Vent")
-                    : TouLocale.Get("ExtensionRoleCantVent", "Can't Vent");
+                    ? MiraLocaleManager.Get("Vent", "Vent")
+                    : MiraLocaleManager.Get("ExtensionRoleCantVent", "Can't Vent");
 
                 if (!canVent)
                 {

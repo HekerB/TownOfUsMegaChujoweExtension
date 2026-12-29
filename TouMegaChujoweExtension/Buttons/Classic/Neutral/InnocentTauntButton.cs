@@ -27,7 +27,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Neutral;
 
 public sealed class InnocentTauntButton : TownOfUsRoleButton<InnocentRole>
 {
-    public override string Name => TouLocale.Get("ExtensionRoleInnocentTaunt", "Taunt");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleInnocentTaunt", "Taunt");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override float Cooldown => OptionGroupSingleton<InnocentOptions>.Instance.TauntCooldown;
     public override LoadableAsset<Sprite> Sprite => TouNeutAssets.JesterHauntSprite;
@@ -79,7 +79,7 @@ public sealed class InnocentTauntButton : TownOfUsRoleButton<InnocentRole>
             return false;
         }
 
-        if (!OptionGroupSingleton<InnocentOptions>.Instance.CanTauntFirstRound && DeathEventHandlers.CurrentRound <= 1)
+        if (!OptionGroupSingleton<InnocentOptions>.Instance.CanTauntFirstRound && HudManagerHelper.Instance.CurrentRound <= 1)
         {
             return false;
         }
@@ -175,7 +175,7 @@ public sealed class InnocentTauntButton : TownOfUsRoleButton<InnocentRole>
     {
         var playerName = player.Data?.PlayerName ?? player.name;
         var targetName = $"{TouExtensionColors.Innocent.ToTextColor()}{playerName}</color>";
-        var message = TouLocale.Get("ExtensionRoleInnocentTauntedNotif", "{0} has been taunted!")
+        var message = MiraLocaleManager.Get("ExtensionRoleInnocentTauntedNotif", "{0} has been taunted!")
             .Replace("{0}", targetName);
 
         var notif = MiraAPI.Utilities.Helpers.CreateAndShowNotification(
@@ -393,7 +393,7 @@ public sealed class InnocentTauntButton : TownOfUsRoleButton<InnocentRole>
 
             if (EffectActive)
             {
-                Button?.OverrideText(TouLocale.Get("ExtensionRoleInnocentTauntedButton", "Taunted"));
+                Button?.OverrideText(MiraLocaleManager.Get("ExtensionRoleInnocentTauntedButton", "Taunted"));
             }
             else
             {

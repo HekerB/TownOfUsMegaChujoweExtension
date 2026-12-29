@@ -14,13 +14,13 @@ public enum EvokerBlindType
 
 public sealed class EvokerOptions : AbstractOptionGroup<EvokerRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleEvoker", "Evoker");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleEvoker", "Evoker");
 
     public ModdedNumberOption BlindDuration { get; } = new("ExtensionOptionEvokerBlindDuration", 8f, 5f, 30f, 1f, MiraNumberSuffixes.Seconds);
     public ModdedNumberOption BlindCooldown { get; } = new("ExtensionOptionEvokerBlindCooldown", 37.5f, 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds);
 
     public ModdedEnumOption<EvokerBlindType> BlindType { get; } = new("ExtensionOptionEvokerBlindType", EvokerBlindType.Normal,
-    [
+    allowedValues: null, values: [
         "ExtensionOptionEvokerBlindTypeEnumNormal",
         "ExtensionOptionEvokerBlindTypeEnumShowOnlySelf"
     ])

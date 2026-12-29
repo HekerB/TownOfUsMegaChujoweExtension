@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Crewmate;
 
 public sealed class SageOptions : AbstractOptionGroup<SageRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleSage", "Sage");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleSage", "Sage");
 
     [ModdedNumberOption("ExtensionOptionSageMaxCompares", 0f, 15f, 1f, MiraNumberSuffixes.None, "0", true)]
     public float MaxCompares { get; set; } = 5f;

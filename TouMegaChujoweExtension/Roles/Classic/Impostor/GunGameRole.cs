@@ -29,12 +29,12 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 
-public sealed class GunGameRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class GunGameRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public string LocaleKey => "GunGame";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Gun Game");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Gun Game");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
     public Color RoleColor => Palette.ImpostorRed;
     public ModdedRoleTeams Team => ModdedRoleTeams.Impostor;
     public RoleAlignment RoleAlignment => RoleAlignment.ImpostorPower;
@@ -68,7 +68,7 @@ public sealed class GunGameRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUs
         typeof(SniperRole),
         typeof(SpeedyRole),
         typeof(WitchRole),
-        typeof(WraithRole),
+        typeof(LanternWraithRole),
         typeof(TownOfUs.Roles.Impostor.AmbassadorRole),
         typeof(TownOfUs.Roles.Impostor.AmbusherRole),
         typeof(TownOfUs.Roles.Impostor.BlackmailerRole),
@@ -105,7 +105,7 @@ public sealed class GunGameRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUs
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     [HideFromIl2Cpp]
@@ -224,7 +224,7 @@ public sealed class GunGameRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUs
         foreach (var player in PlayerControl.AllPlayerControls)
         {
             var role = player?.GetRoleWhenAlive();
-            if (IsTrackedImpostorRole(role))
+            if (role != null && IsTrackedImpostorRole(role))
             {
                 UsedImpostorRoleIds.Add((ushort)role.Role);
             }
@@ -245,7 +245,7 @@ public sealed class GunGameRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUs
 
     private static string GetProgressText()
     {
-        return TouLocale.GetParsed("ExtensionRoleGunGameProgressRandom", "Mode: Random role after each kill");
+        return ExtensionLocale.GetParsed("ExtensionRoleGunGameProgressRandom", "Mode: Random role after each kill");
     }
 
     [MethodRpc((uint)ExtensionRpc.GunGameMutate, LocalHandling = RpcLocalHandling.Before)]
@@ -316,7 +316,7 @@ public sealed class GunGameRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUs
 
     private static void ShowMutationNotification(ushort nextRoleId)
     {
-        var roleName = TouLocale.Get("RoleImpostor", "Impostor");
+        var roleName = MiraLocaleManager.Get("RoleImpostor", "Impostor");
         var role = RoleManager.Instance.GetRole((RoleTypes)nextRoleId);
         if (role is ITownOfUsRole touRole)
         {
@@ -332,7 +332,7 @@ public sealed class GunGameRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUs
             : TouExtensionIcons.GunGameRoleIcon.LoadAsset();
         var impostorRoleName = $"{Palette.ImpostorRed.ToTextColor()}{roleName}</color>";
 
-        var text = TouLocale.GetParsed("ExtensionRoleGunGameMutationNotification", "ROLE CHANGED! You are now <role>!")
+        var text = ExtensionLocale.GetParsed("ExtensionRoleGunGameMutationNotification", "ROLE CHANGED! You are now <role>!")
             .Replace("<role>", impostorRoleName);
 
         try

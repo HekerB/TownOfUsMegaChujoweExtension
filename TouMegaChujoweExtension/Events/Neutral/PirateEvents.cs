@@ -8,6 +8,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Events.Neutral;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class PirateEvents
 {
     [RegisterEvent]
@@ -28,8 +29,8 @@ public static class PirateEvents
                 if (player.AmOwner)
                 {
                     PlayerControl.LocalPlayer.RpcPlayerExile();
-                    var roleName = TouLocale.Get("ExtensionRolePirate", "Pirate");
-                    var message = TouLocale.Get(
+                    var roleName = MiraLocaleManager.Get("ExtensionRolePirate", "Pirate");
+                    var message = MiraLocaleManager.Get(
                             "ExtensionPirateCompletedDuelsOwner",
                             "You have successfully completed your duels as the {0}! You will now spectate and win with the winning team.")
                         .Replace("{0}", $"{TouExtensionColors.Pirate.ToTextColor()}{roleName}</color>");
@@ -44,8 +45,8 @@ public static class PirateEvents
                 }
                 else
                 {
-                    var roleName = TouLocale.Get("ExtensionRolePirate", "Pirate");
-                    var message = TouLocale.Get(
+                    var roleName = MiraLocaleManager.Get("ExtensionRolePirate", "Pirate");
+                    var message = MiraLocaleManager.Get(
                             "ExtensionPirateCompletedDuelsOther",
                             "The {0}, {1}, has completed all required duels!")
                         .Replace("{0}", $"{TouExtensionColors.Pirate.ToTextColor()}{roleName}</color>")

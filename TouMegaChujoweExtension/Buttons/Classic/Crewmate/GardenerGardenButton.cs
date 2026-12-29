@@ -14,7 +14,7 @@ using UnityEngine;
 public sealed class GardenerGardenButton : TownOfUsRoleButton<GardenerRole>
 {
     public override Color TextOutlineColor => TouExtensionColors.Gardener;
-    public override string Name => TouLocale.Get("ExtensionRoleGardenerGarden", "Garden");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleGardenerGarden", "Garden");
     public override LoadableAsset<Sprite> Sprite => TouExtensionCrewAssets.GardenerButtonSprite;
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override float Cooldown => OptionGroupSingleton<GardenerOptions>.Instance.TrapCooldown;

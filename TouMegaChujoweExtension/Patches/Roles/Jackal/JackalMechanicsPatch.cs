@@ -32,7 +32,7 @@ using TownOfUs.Utilities.Appearances;
 
 namespace TouMegaChujoweExtension.Patches.Roles.Jackal;
 
-[HarmonyPatch]
+[MiraAPI.Events.RegisterEventContainer]
 public static class JackalMechanicsPatch
 {
     public static void ResetShieldState() {}
@@ -183,24 +183,28 @@ public static class JackalMechanicsPatch
                 switch (@event.DeathReason)
                 {
                     case DeathReason.Exile:
-                        DeathHandlerModifier.UpdateDeathHandlerImmediate(
-                            sk,
-                            causeOfDeath: TouLocale.Get("ExtensionSidekickJackalEliminatedDeathReason"),
-                            roundOfDeath: DeathEventHandlers.CurrentRound,
+                        GameHistory.UpdatePlayerDeathData(
+                            player: sk,
+                            causeOfDeath: MiraLocaleManager.Get("ExtensionSidekickJackalEliminatedDeathReason"),
+                            roundOfDeath: HudManagerHelper.Instance.CurrentRound,
                             diedThisRound: DeathHandlerOverride.SetFalse,
                             killedBy: jackalRoleName,
-                            lockInfo: DeathHandlerOverride.SetTrue);
+                            lockInfo: DeathHandlerOverride.SetTrue,
+                            additionalDelayTime: 0f
+                        );
                         sk.Exiled();
                         break;
                     default: // Kill or other
                         sk.RpcCustomMurder(sk, showKillAnim: false);
-                        DeathHandlerModifier.UpdateDeathHandlerImmediate(
-                            sk,
-                            causeOfDeath: TouLocale.Get("ExtensionSidekickJackalEliminatedDeathReason"),
-                            roundOfDeath: DeathEventHandlers.CurrentRound,
+                        GameHistory.UpdatePlayerDeathData(
+                            player: sk,
+                            causeOfDeath: MiraLocaleManager.Get("ExtensionSidekickJackalEliminatedDeathReason"),
+                            roundOfDeath: HudManagerHelper.Instance.CurrentRound,
                             diedThisRound: DeathHandlerOverride.SetTrue,
                             killedBy: jackalRoleName,
-                            lockInfo: DeathHandlerOverride.SetTrue);
+                            lockInfo: DeathHandlerOverride.SetTrue,
+                            additionalDelayTime: 0f
+                        );
                         break;
                 }
             }
@@ -280,13 +284,15 @@ public static class JackalMechanicsPatch
                     recruit.TryGetModifier<SidekickModifier>(out var m) && m != null && m.JackalId == victim.PlayerId)
                 {
                     MiraAPI.Networking.CustomMurderRpc.RpcCustomMurder(recruit, recruit, MeetingCheck.OutsideMeeting, showKillAnim: false);
-                    DeathHandlerModifier.UpdateDeathHandlerImmediate(
-                        recruit,
-                        causeOfDeath: TouLocale.Get("ExtensionSidekickJackalEliminatedDeathReason"),
-                        roundOfDeath: DeathEventHandlers.CurrentRound,
+                    GameHistory.UpdatePlayerDeathData(
+                        player: recruit,
+                        causeOfDeath: MiraLocaleManager.Get("ExtensionSidekickJackalEliminatedDeathReason"),
+                        roundOfDeath: HudManagerHelper.Instance.CurrentRound,
                         diedThisRound: DeathHandlerOverride.SetTrue,
                         killedBy: jackalRoleName,
-                        lockInfo: DeathHandlerOverride.SetTrue);
+                        lockInfo: DeathHandlerOverride.SetTrue,
+                        additionalDelayTime: 0f
+                    );
                 }
             }
         }
@@ -313,7 +319,7 @@ public static class JackalMechanicsPatch
             mod.WasNotified = true;
 
             Helpers.CreateAndShowNotification(
-                TouLocale.Get("ExtensionSidekickRecruitedAlert"),
+                MiraLocaleManager.Get("ExtensionSidekickRecruitedAlert"),
                 TouExtensionColors.Jackal,
                 new Vector3(0f, 1f, -20f),
                 spr: TouExtensionIcons.SidekickModifierIcon.LoadAsset()

@@ -30,20 +30,20 @@ using UnityEngine;
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
 public sealed class BakerRole(IntPtr cppPtr)
-    : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+    : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public static bool PendingFamineAnnouncement { get; set; }
     public static bool FamineAnnounced { get; set; }
 
     public DoomableType DoomHintType => DoomableType.Fearmonger;
     public string LocaleKey => "Baker";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Baker");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Baker");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     [HideFromIl2Cpp]
@@ -53,8 +53,8 @@ public sealed class BakerRole(IntPtr cppPtr)
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.Get("ExtensionRoleBakerGive", "Give"),
-            TouLocale.Get("ExtensionRoleBakerGiveWikiDescription", "Give bread to a player."),
+            MiraLocaleManager.Get("ExtensionRoleBakerGive", "Give"),
+            MiraLocaleManager.Get("ExtensionRoleBakerGiveWikiDescription", "Give bread to a player."),
             TouExtensionNeuAssets.BakerGiveButtonSprite)
     ];
 
@@ -107,7 +107,7 @@ public sealed class BakerRole(IntPtr cppPtr)
 
     public void OffsetButtons()
     {
-        var canVent = OptionGroupSingleton<BakerOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = OptionGroupSingleton<BakerOptions>.Instance.CanVent || LocalSettingsTabSingleton<TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var giveButton = MiraAPI.Hud.CustomButtonSingleton<BakerGiveButton>.Instance;
         if (giveButton != null)
         {
@@ -209,8 +209,8 @@ public sealed class BakerRole(IntPtr cppPtr)
 
         PendingFamineAnnouncement = false;
         FamineAnnounced = true;
-        var msg = TouLocale.GetParsed("ExtensionRoleBakerFamineAnnouncement", "A terrible famine has consumed the Crew.\\%nl\\%\\%color=#023020FF\\%Famine\\%/color\\%, Horseman of the Apocalypse, has emerged!");
-        var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TouExtensionColors.Baker)}>{TouLocale.Get("ExtensionRoleBakerFamineAnnouncementTitle", "Famine Warning")}</color>";
+        var msg = ExtensionLocale.GetParsed("ExtensionRoleBakerFamineAnnouncement", "A terrible famine has consumed the Crew.\\%nl\\%\\%color=#023020FF\\%Famine\\%/color\\%, Horseman of the Apocalypse, has emerged!");
+        var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TouExtensionColors.Baker)}>{MiraLocaleManager.Get("ExtensionRoleBakerFamineAnnouncementTitle", "Famine Warning")}</color>";
         TouMegaChujoweExtension.Modules.RoleAlertUtils.ShowRoleAlert(
             $"<b>{msg.Replace("\n", " ")}</b>",
             Color.white,

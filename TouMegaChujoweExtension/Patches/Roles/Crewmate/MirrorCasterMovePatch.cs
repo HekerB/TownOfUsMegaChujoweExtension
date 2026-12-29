@@ -55,7 +55,7 @@ public static class MirrorCasterMovePatch
                 return;
             }
 
-            if (Minigame.Instance is CustomPlayerMenu || (MapBehaviour.Instance != null && MapBehaviour.Instance.gameObject.activeSelf))
+            if (Minigame.Instance is CustomPhoneMenuComponent || (MapBehaviour.Instance != null && MapBehaviour.Instance.gameObject.activeSelf))
             {
                 var horizontal = Input.GetAxisRaw("Horizontal");
                 var vertical = Input.GetAxisRaw("Vertical");
@@ -88,7 +88,7 @@ public static class MirrorCasterMovePatch
 
     private static bool CanMoveWithOpenMenuInternal(PlayerControl player)
     {
-        var customPlayerMenuOpen = Minigame.Instance is CustomPlayerMenu;
+        var customPlayerMenuOpen = Minigame.Instance is CustomPhoneMenuComponent;
         var mapOpen = MapBehaviour.Instance != null && MapBehaviour.Instance.gameObject.activeSelf;
 
         return player.IsRole<MirrorcasterRole>() &&

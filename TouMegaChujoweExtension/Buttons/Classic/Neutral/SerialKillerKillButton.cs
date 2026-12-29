@@ -62,7 +62,7 @@ public sealed class SerialKillerKillButton : TownOfUsKillRoleButton<SerialKiller
         base.CreateButton(parent);
     }
 
-    public override LoadableAsset<Sprite> Sprite => new LoadableBundleAsset<Sprite>("OfficerShootButton", TouAssets.MainBundle);
+    public override LoadableAsset<Sprite> Sprite => TouCrewAssets.OfficerShootSprite;
 
     public override bool ZeroIsInfinite { get; set; } = true;
 

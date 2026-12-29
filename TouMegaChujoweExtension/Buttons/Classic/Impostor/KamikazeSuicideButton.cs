@@ -16,10 +16,10 @@ public sealed class KamikazeSuicideButton : TownOfUsKillRoleButton<KamikazeRole>
     private GameObject? _radiusSphere;
 
     public bool Usable => OptionGroupSingleton<KamikazeOptions>.Instance.CanSuicideFirstRound ||
-                          TownOfUs.Events.DeathEventHandlers.CurrentRound > 1 ||
+                          HudManagerHelper.Instance.CurrentRound > 1 ||
                           TutorialManager.InstanceExists;
 
-    public override string Name => TouLocale.GetParsed("ExtensionRoleKamikazeSuicide", "Suicide");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleKamikazeSuicide", "Suicide");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => Palette.ImpostorRed;
     public override float Cooldown => PlayerControl.LocalPlayer?.GetKillCooldown() ?? 25f;

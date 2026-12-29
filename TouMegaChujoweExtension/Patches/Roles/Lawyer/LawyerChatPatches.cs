@@ -1,3 +1,4 @@
+using TownOfUs.Modules;
 using MiraAPI.GameOptions;
 using Reactor.Networking.Attributes;
 using Reactor.Utilities.Extensions;
@@ -23,7 +24,7 @@ public static class LawyerChatPatches
         var localPlayer = PlayerControl.LocalPlayer;
 
         var isClientOfThisLawyer = LawyerUtils.IsClientOfLawyer(localPlayer, player.PlayerId);
-        var isDeadAndKnows = DeathHandlerModifier.IsFullyDead(localPlayer) &&
+        var isDeadAndKnows = DeathHistoryUtils.IsFullyDead(localPlayer) &&
                              OptionGroupSingleton<TownOfUs.Options.GeneralOptions>.Instance.TheDeadKnow;
 
         var shouldMarkUnread = false;
@@ -31,7 +32,7 @@ public static class LawyerChatPatches
         if (player.AmOwner)
         {
             MiscUtils.AddTeamChat(player.Data,
-                $"<color=#{TownOfUsColors.Lawyer.ToHtmlStringRGBA()}>{TouLocale.GetParsed("ExtensionLawyerChatTitle").Replace("<player>", player.Data.PlayerName)}</color>",
+                $"<color=#{TownOfUsColors.Lawyer.ToHtmlStringRGBA()}>{ExtensionLocale.GetParsed("ExtensionLawyerChatTitle").Replace("<player>", player.Data.PlayerName)}</color>",
                 text, bubbleType: BubbleType.Other, onLeft: false);
             shouldMarkUnread = true;
         }
@@ -39,7 +40,7 @@ public static class LawyerChatPatches
         else if (isClientOfThisLawyer)
         {
             MiscUtils.AddTeamChat(player.Data,
-                $"<color=#{TownOfUsColors.Lawyer.ToHtmlStringRGBA()}>{TouLocale.GetParsed("ExtensionLawyerChatTitle").Replace("<player>", player.Data.PlayerName)}</color>",
+                $"<color=#{TownOfUsColors.Lawyer.ToHtmlStringRGBA()}>{ExtensionLocale.GetParsed("ExtensionLawyerChatTitle").Replace("<player>", player.Data.PlayerName)}</color>",
                 text, bubbleType: BubbleType.Other, onLeft: true);
             shouldMarkUnread = true;
         }
@@ -60,7 +61,7 @@ public static class LawyerChatPatches
             if (canSee)
             {
                 MiscUtils.AddTeamChat(player.Data,
-                    $"<color=#{TownOfUsColors.Lawyer.ToHtmlStringRGBA()}>{TouLocale.GetParsed("ExtensionLawyerChatTitle").Replace("<player>", player.Data.PlayerName)}</color>",
+                    $"<color=#{TownOfUsColors.Lawyer.ToHtmlStringRGBA()}>{ExtensionLocale.GetParsed("ExtensionLawyerChatTitle").Replace("<player>", player.Data.PlayerName)}</color>",
                     text, bubbleType: BubbleType.Other, onLeft: !player.AmOwner);
                 shouldMarkUnread = true;
             }
@@ -92,7 +93,7 @@ public static class LawyerChatPatches
         var localPlayer = PlayerControl.LocalPlayer;
 
         var isLawyerOfThisClient = LawyerUtils.HasLawyerClientRelationship(localPlayer, player);
-        var isDeadAndKnows = DeathHandlerModifier.IsFullyDead(localPlayer) &&
+        var isDeadAndKnows = DeathHistoryUtils.IsFullyDead(localPlayer) &&
                              OptionGroupSingleton<TownOfUs.Options.GeneralOptions>.Instance.TheDeadKnow;
 
         var shouldMarkUnread = false;
@@ -100,7 +101,7 @@ public static class LawyerChatPatches
         if (player.AmOwner)
         {
             MiscUtils.AddTeamChat(player.Data,
-                $"<color=#{TownOfUsColors.Lawyer.ToHtmlStringRGBA()}>{TouLocale.GetParsed("ExtensionLawyerClientChatTitle").Replace("<player>", player.Data.PlayerName)}</color>",
+                $"<color=#{TownOfUsColors.Lawyer.ToHtmlStringRGBA()}>{ExtensionLocale.GetParsed("ExtensionLawyerClientChatTitle").Replace("<player>", player.Data.PlayerName)}</color>",
                 text, bubbleType: BubbleType.Other, onLeft: false);
             shouldMarkUnread = true;
         }
@@ -108,7 +109,7 @@ public static class LawyerChatPatches
         else if (isLawyerOfThisClient)
         {
             MiscUtils.AddTeamChat(player.Data,
-                $"<color=#{TownOfUsColors.Lawyer.ToHtmlStringRGBA()}>{TouLocale.GetParsed("ExtensionLawyerClientChatTitle").Replace("<player>", player.Data.PlayerName)}</color>",
+                $"<color=#{TownOfUsColors.Lawyer.ToHtmlStringRGBA()}>{ExtensionLocale.GetParsed("ExtensionLawyerClientChatTitle").Replace("<player>", player.Data.PlayerName)}</color>",
                 text, bubbleType: BubbleType.Other, onLeft: true);
             shouldMarkUnread = true;
         }
@@ -126,7 +127,7 @@ public static class LawyerChatPatches
             if (canSee)
             {
                 MiscUtils.AddTeamChat(player.Data,
-                    $"<color=#{TownOfUsColors.Lawyer.ToHtmlStringRGBA()}>{TouLocale.GetParsed("ExtensionLawyerClientChatTitle").Replace("<player>", player.Data.PlayerName)}</color>",
+                    $"<color=#{TownOfUsColors.Lawyer.ToHtmlStringRGBA()}>{ExtensionLocale.GetParsed("ExtensionLawyerClientChatTitle").Replace("<player>", player.Data.PlayerName)}</color>",
                     text, bubbleType: BubbleType.Other, onLeft: !player.AmOwner);
                 shouldMarkUnread = true;
             }

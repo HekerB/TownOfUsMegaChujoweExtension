@@ -9,6 +9,7 @@ using TownOfUs.Utilities;
 
 namespace TouMegaChujoweExtension.Events.Impostor;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class VoodooEvents
 {
     [RegisterEvent]

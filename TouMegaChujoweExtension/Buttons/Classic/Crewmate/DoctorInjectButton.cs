@@ -19,7 +19,7 @@ public sealed class DoctorInjectButton : TownOfUsRoleButton<DoctorRole, PlayerCo
     private float _injectTimer;
     private float _injectDuration;
 
-    public override string Name => TouLocale.Get("ExtensionRoleDoctorInject", "Inject");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleDoctorInject", "Inject");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Doctor;
     public override float Cooldown => Math.Clamp(OptionGroupSingleton<DoctorOptions>.Instance.InjectCooldown + MapCooldown, 5f, 120f);
@@ -93,7 +93,7 @@ public sealed class DoctorInjectButton : TownOfUsRoleButton<DoctorRole, PlayerCo
                 SetUses(UsesLeft);
             }
 
-            OverrideName(TouLocale.GetParsed("ExtensionRoleDoctorInjecting", "Injecting"));
+            OverrideName(ExtensionLocale.GetParsed("ExtensionRoleDoctorInjecting", "Injecting"));
             Button?.SetCooldownFill(1f);
         }
         else
@@ -150,7 +150,7 @@ public sealed class DoctorInjectButton : TownOfUsRoleButton<DoctorRole, PlayerCo
             {
                 EndInjectWindow();
                 Timer = Cooldown;
-                OverrideName(TouLocale.Get("ExtensionRoleDoctorInject", "Inject"));
+                OverrideName(MiraLocaleManager.Get("ExtensionRoleDoctorInject", "Inject"));
             }
             else
             {
@@ -160,7 +160,7 @@ public sealed class DoctorInjectButton : TownOfUsRoleButton<DoctorRole, PlayerCo
                 {
                     Button.SetEnabled();
                     Button.SetFillUp(_injectTimer, _injectDuration);
-                    var format = _injectTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                    var format = _injectTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                         ? "0.0"
                         : "0";
                     Button.cooldownTimerText.text = _injectTimer.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);
@@ -217,7 +217,7 @@ public sealed class DoctorInjectButton : TownOfUsRoleButton<DoctorRole, PlayerCo
     public override void ResetCooldownAndOrEffect()
     {
         EndInjectWindow();
-        OverrideName(TouLocale.Get("ExtensionRoleDoctorInject", "Inject"));
+        OverrideName(MiraLocaleManager.Get("ExtensionRoleDoctorInject", "Inject"));
         base.ResetCooldownAndOrEffect();
     }
 }

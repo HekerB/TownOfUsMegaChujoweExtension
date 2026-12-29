@@ -27,7 +27,7 @@ public sealed class DetonatorAttachButton : TownOfUsKillRoleButton<DetonatorRole
     private Image? _cooldownFillImage;
     private ActionButton? _lastButton;
 
-    public override string Name => TouLocale.Get("ExtensionRoleDetonatorAttach", "Attach Bomb");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleDetonatorAttach", "Attach Bomb");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Detonator;
     public override float Cooldown
@@ -107,14 +107,14 @@ public sealed class DetonatorAttachButton : TownOfUsKillRoleButton<DetonatorRole
             _isAttaching = false;
             _attachTarget = null;
             _attachTimer = 0f;
-            OverrideName(TouLocale.Get("ExtensionRoleDetonatorDetonate", "Detonate"));
+            OverrideName(MiraLocaleManager.Get("ExtensionRoleDetonatorDetonate", "Detonate"));
             OverrideSprite(TouExtensionImpAssets.DetonatorDetonateSprite.LoadAsset());
 
             Timer = DetonatorSystem.GetManualDetonateRemainingTime(playerControl.PlayerId);
         }
         else
         {
-            OverrideName(TouLocale.Get("ExtensionRoleDetonatorAttach", "Attach Bomb"));
+            OverrideName(MiraLocaleManager.Get("ExtensionRoleDetonatorAttach", "Attach Bomb"));
             OverrideSprite(TouExtensionImpAssets.DetonatorAttachSprite.LoadAsset());
 
             Timer = playerControl.killTimer;
@@ -174,7 +174,7 @@ public sealed class DetonatorAttachButton : TownOfUsKillRoleButton<DetonatorRole
 
         if (Button.buttonLabelText != null)
         {
-            Button.buttonLabelText.text = hasBomb ? TouLocale.Get("ExtensionRoleDetonatorDetonate", "Detonate") : TouLocale.Get("ExtensionRoleDetonatorAttach", "Attach Bomb");
+            Button.buttonLabelText.text = hasBomb ? MiraLocaleManager.Get("ExtensionRoleDetonatorDetonate", "Detonate") : MiraLocaleManager.Get("ExtensionRoleDetonatorAttach", "Attach Bomb");
             Button.buttonLabelText.color = shouldBeBright ? Color.white : new Color(1f, 1f, 1f, 0.5f);
         }
 

@@ -16,7 +16,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Crewmate;
 
 public sealed class BodyguardKillButton : TownOfUsRoleButton<BodyguardRole, PlayerControl>, IDiseaseableButton, IKillButton
 {
-    public override string Name => TouLocale.GetParsed("ExtensionRoleBodyguardKill", "Kill");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleBodyguardKill", "Kill");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
 
     // dark blue (#0064FF)
@@ -25,7 +25,7 @@ public sealed class BodyguardKillButton : TownOfUsRoleButton<BodyguardRole, Play
     public override float Cooldown => 0.001f;
     public override float InitialCooldown => 0.001f;
 
-    public override LoadableAsset<Sprite> Sprite => new LoadableBundleAsset<Sprite>("OfficerShootButton", TouAssets.MainBundle);
+    public override LoadableAsset<Sprite> Sprite => TouCrewAssets.OfficerShootSprite;
 
     public void SetDiseasedTimer(float multiplier)
     {

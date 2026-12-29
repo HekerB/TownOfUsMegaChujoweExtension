@@ -16,6 +16,7 @@ using HarmonyLib;
 
 namespace TouMegaChujoweExtension.Events.Crewmate;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class TavernKeeperEvents
 {
     [RegisterEvent]

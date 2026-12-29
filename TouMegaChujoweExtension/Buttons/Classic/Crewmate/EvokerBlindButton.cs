@@ -21,7 +21,7 @@ public sealed class EvokerBlindButton : TownOfUsRoleButton<EvokerRole>
     private Image? _cooldownFillImage;
     private ActionButton? _lastButton;
 
-    public override string Name => TouLocale.Get("ExtensionRoleEvokerBlind", "Blind");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleEvokerBlind", "Blind");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Evoker;
     public override LoadableAsset<Sprite> Sprite => TouExtensionCrewAssets.EvokerBlindButtonSprite;

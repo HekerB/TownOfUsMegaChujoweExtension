@@ -55,8 +55,8 @@ public static class FortellerObserveHintCapPatch
                 hintType = doomableRole.DoomHintType;
             }
 
-            var fallback = TouLocale.GetParsed("TouRoleDoomsayerRoleHintDefault");
-            var hint = TouLocale.GetParsed($"TouRoleDoomsayerRoleHint{hintType}");
+            var fallback = ExtensionLocale.GetParsed("TouRoleDoomsayerRoleHintDefault");
+            var hint = ExtensionLocale.GetParsed($"TouRoleDoomsayerRoleHint{hintType}");
 
             if (hint.Contains("STRMISS"))
             {
@@ -110,7 +110,7 @@ public static class FortellerObserveHintCapPatch
         if (HudManager.Instance && report.Length > 0)
         {
             var hexColor = ColorUtility.ToHtmlStringRGBA(TownOfUsColors.Doomsayer);
-            var title = $"<color=#{hexColor}>{TouLocale.Get("TouRoleDoomsayerMessageTitle")}</color>";
+            var title = $"<color=#{hexColor}>{MiraLocaleManager.Get("TouRoleDoomsayerMessageTitle")}</color>";
             MiscUtils.AddFakeChat(player.Data, title, report, false, true);
         }
 

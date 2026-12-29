@@ -152,13 +152,13 @@ public sealed class VoodooDollButton : TownOfUsRoleButton<VoodooMasterRole, Play
 
     public void UpdateUsesDisplay()
     {
-        if (Button == null || Role == null)
+        if (Button == null || PlayerControl.LocalPlayer?.Data?.Role is not VoodooMasterRole role)
         {
             return;
         }
 
-        var maxUses = Role.GetMaxUses(Role.SelectedEffect);
-        UsesLeft = Role.GetUsesLeft(Role.SelectedEffect);
+        var maxUses = role.GetMaxUses(role.SelectedEffect);
+        UsesLeft = role.GetUsesLeft(role.SelectedEffect);
         Button.SetUsesRemaining(UsesLeft);
 
         if (Button.usesRemainingSprite != null)
@@ -218,12 +218,12 @@ public sealed class VoodooDollButton : TownOfUsRoleButton<VoodooMasterRole, Play
 
     private static string GetButtonName(VoodooEffect effect)
     {
-        return TouLocale.Get($"ExtensionVoodooEffect{effect}", effect.ToString());
+        return MiraLocaleManager.Get($"ExtensionVoodooEffect{effect}", effect.ToString());
     }
 
     private void UpdateActiveEffectTimer(PlayerControl playerControl)
     {
-        if (Button == null || Role == null)
+        if (Button == null || PlayerControl.LocalPlayer?.Data?.Role is not VoodooMasterRole role)
         {
             return;
         }
@@ -241,7 +241,7 @@ public sealed class VoodooDollButton : TownOfUsRoleButton<VoodooMasterRole, Play
             return;
         }
 
-        var format = timeRemaining <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+        var format = timeRemaining <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
             ? "0.0"
             : "0";
         Button.cooldownTimerText.text = timeRemaining.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);

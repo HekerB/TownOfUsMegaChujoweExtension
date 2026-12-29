@@ -89,12 +89,7 @@ public static class TouExtensionAnims
         3, 10,
         190f);
 */
-	
-	private static Sprite[]? _jokerPiPBorderFrames;
 
-	public static Sprite[] JokerPiPBorderFrames => _jokerPiPBorderFrames ??= LoadSpriteSheet(
-    "TouMegaChujoweExtension.Resources.Anims.Joker_PIP_Border.png",
-    3, 1, 100f);
 
     private static Material? _gardenerMaterial;
     public static Material GardenerMaterial

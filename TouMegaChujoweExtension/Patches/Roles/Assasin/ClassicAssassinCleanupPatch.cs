@@ -7,6 +7,7 @@ using TownOfUs.Roles.Neutral;
 
 namespace TouMegaChujoweExtension.Patches.Roles.Assasin;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class ClassicAssassinCleanupPatch
 {
     [RegisterEvent]

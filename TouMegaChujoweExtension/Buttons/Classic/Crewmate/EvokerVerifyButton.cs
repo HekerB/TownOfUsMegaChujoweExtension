@@ -22,7 +22,7 @@ public sealed class EvokerVerifyButton : TownOfUsRoleButton<EvokerRole>
     private PlayerControl? _lastOutlined;
     private bool _wasActive;
 
-    public override string Name => TouLocale.Get("ExtensionRoleEvokerVerify", "Verify");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleEvokerVerify", "Verify");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Evoker;
     public override LoadableAsset<Sprite> Sprite => TouCrewAssets.ExamineSprite;

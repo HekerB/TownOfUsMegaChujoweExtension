@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class PoisonerOptions : AbstractOptionGroup<PoisonerRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRolePoisoner", "Poisoner");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRolePoisoner", "Poisoner");
 
     [ModdedToggleOption("ExtensionOptionPoisonerCanVent")]
     public bool CanVent { get; set; } = true;

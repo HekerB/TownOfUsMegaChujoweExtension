@@ -4,56 +4,51 @@ using MiraAPI.GameOptions;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Utilities;
 using TownOfUs.Modules.Localization;
-using TownOfUs.Utilities;
 using UnityEngine;
 
 namespace TouMegaChujoweExtension.Options;
 
 public sealed class DraftRoleListSettingsOptions : AbstractOptionGroup
 {
-    public override string GroupName => TouLocale.Get("ExtensionDraftRoleListSettingsGroup", "Draft Role List Settings");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionDraftRoleListSettingsGroup", "Draft Role List Settings");
     public override uint GroupPriority => 104;
     public override Color GroupColor => new Color32(255, 182, 200, 255);
     public override Func<bool> GroupVisible => () => OptionGroupSingleton<DraftModeOptions>.Instance.IsRoleListDraft;
 
-    private static string CrewNeuName =>
-        $"<color=#8CFFFF>{TouLocale.Get("ExtensionDraftHudCrewmate", "Crewmate")}</color> + " +
-        $"<color=#B8B8B8>{TouLocale.Get("Neutral", "Neutral")}</color>";
-
     private static readonly string[] RoleListOptionNames =
     [
-        MiscUtils.GetParsedRoleBucket("CrewInvestigative"),
-        MiscUtils.GetParsedRoleBucket("CrewKilling"),
-        MiscUtils.GetParsedRoleBucket("CrewProtective"),
-        MiscUtils.GetParsedRoleBucket("CrewPower"),
-        MiscUtils.GetParsedRoleBucket("CrewSupport"),
+        "CrewInvestigative",
+        "CrewKilling",
+        "CrewProtective",
+        "CrewPower",
+        "CrewSupport",
 
-        MiscUtils.GetParsedRoleBucket("CommonCrew"),
-        MiscUtils.GetParsedRoleBucket("SpecialCrew"),
-        MiscUtils.GetParsedRoleBucket("RandomCrew"),
+        "CommonCrew",
+        "SpecialCrew",
+        "RandomCrew",
 
-        MiscUtils.GetParsedRoleBucket("NeutralBenign"),
-        MiscUtils.GetParsedRoleBucket("NeutralEvil"),
-        MiscUtils.GetParsedRoleBucket("NeutralKilling"),
-        MiscUtils.GetParsedRoleBucket("NeutralOutlier"),
+        "NeutralBenign",
+        "NeutralEvil",
+        "NeutralKilling",
+        "NeutralOutlier",
 
-        MiscUtils.GetParsedRoleBucket("CommonNeutral"),
-        MiscUtils.GetParsedRoleBucket("SpecialNeutral"),
-        MiscUtils.GetParsedRoleBucket("WildcardNeutral"),
-        MiscUtils.GetParsedRoleBucket("RandomNeutral"),
+        "CommonNeutral",
+        "SpecialNeutral",
+        "WildcardNeutral",
+        "RandomNeutral",
 
-        MiscUtils.GetParsedRoleBucket("ImpConcealing"),
-        MiscUtils.GetParsedRoleBucket("ImpKilling"),
-        MiscUtils.GetParsedRoleBucket("ImpPower"),
-        MiscUtils.GetParsedRoleBucket("ImpSupport"),
+        "ImpConcealing",
+        "ImpKilling",
+        "ImpPower",
+        "ImpSupport",
 
-        MiscUtils.GetParsedRoleBucket("CommonImp"),
-        MiscUtils.GetParsedRoleBucket("SpecialImp"),
-        MiscUtils.GetParsedRoleBucket("RandomImp"),
+        "CommonImp",
+        "SpecialImp",
+        "RandomImp",
 
-        MiscUtils.GetParsedRoleBucket("NonImp"),
-        MiscUtils.GetParsedRoleBucket("Any"),
-        CrewNeuName
+        "NonImp",
+        "Any",
+        "ExtensionDraftCrewNeutral"
     ];
 
     public ModdedEnumOption<DraftRoleListOption> Slot1 { get; } = CreateSlotOption(1, DraftRoleListOption.ImpRandom);
@@ -100,7 +95,7 @@ public sealed class DraftRoleListSettingsOptions : AbstractOptionGroup
 
     private static ModdedEnumOption<DraftRoleListOption> CreateSlotOption(int slot, DraftRoleListOption defaultValue)
     {
-        return new($"{TouLocale.Get("ExtensionDraftOptionSlot", "Slot")} {slot}", defaultValue, RoleListOptionNames)
+        return new($"ExtensionDraftOptionSlot{slot}", defaultValue, allowedValues: null, values: RoleListOptionNames)
         {
             Visible = () => SlotVisible(slot)
         };

@@ -6,7 +6,7 @@ using TouMegaChujoweExtension.Roles.Classic.Neutral;
 using TownOfUs.Modules.Localization;
 using TownOfUs.Roles.Neutral;
 using UnityEngine;
-using ExtensionSoulCollectorRole = TouMegaChujoweExtension.Roles.Classic.Neutral.SoulCollectorRole;
+using ExtensionSoulCollectorRole = TouMegaChujoweExtension.Roles.Classic.Neutral.SoulReaperRole;
 
 namespace TouMegaChujoweExtension.Modules;
 
@@ -33,7 +33,7 @@ public static class ApocalypseUtils
             return false;
         }
 
-        if (role is PlaguebearerRole or PestilenceRole or BakerRole or FamineRole or ExtensionSoulCollectorRole or DeathRole or BerserkerRole)
+        if (role is PlaguebearerRole or PestilenceRole or BakerRole or FamineRole or ExtensionSoulCollectorRole or DeathbringerRole or BerserkerRole)
         {
             return true;
         }
@@ -61,13 +61,13 @@ public static class ApocalypseUtils
 
         return role switch
         {
-            BakerRole => TouLocale.Get("ExtensionRoleBaker", "Baker"),
-            FamineRole => TouLocale.Get("ExtensionRoleFamine", "Famine"),
-            ExtensionSoulCollectorRole => TouLocale.Get("ExtensionRoleSoulCollector", "Soul Collector"),
-            DeathRole => TouLocale.Get("ExtensionRoleDeath", "Death"),
+            BakerRole => MiraLocaleManager.Get("ExtensionRoleBaker", "Baker"),
+            FamineRole => MiraLocaleManager.Get("ExtensionRoleFamine", "Famine"),
+            ExtensionSoulCollectorRole => MiraLocaleManager.Get("ExtensionRoleSoulCollector", "Soul Collector"),
+            DeathbringerRole => MiraLocaleManager.Get("ExtensionRoleDeath", "Death"),
             BerserkerRole berserker => berserker.IsWar
-                ? TouLocale.Get("ExtensionRoleWar", "War")
-                : TouLocale.Get("ExtensionRoleBerserker", "Berserker"),
+                ? MiraLocaleManager.Get("ExtensionRoleWar", "War")
+                : MiraLocaleManager.Get("ExtensionRoleBerserker", "Berserker"),
             _ => role is ICustomRole customRole
                 ? customRole.RoleName
                 : role.name
@@ -87,7 +87,7 @@ public static class ApocalypseUtils
             BakerRole => TouExtensionColors.Baker,
             FamineRole => TouExtensionColors.Famine,
             ExtensionSoulCollectorRole => TouExtensionColors.SoulCollector,
-            DeathRole => TouExtensionColors.Death,
+            DeathbringerRole => TouExtensionColors.Death,
             BerserkerRole berserker => berserker.IsWar ? TouExtensionColors.War : TouExtensionColors.Berserker,
             _ => role.TeamColor
         };

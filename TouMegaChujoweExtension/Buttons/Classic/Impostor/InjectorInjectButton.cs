@@ -19,7 +19,7 @@ public sealed class InjectorInjectButton : TownOfUsKillRoleButton<InjectorRole, 
     private float _injectTimer;
     private float _injectDuration;
 
-    public override string Name => TouLocale.Get("ExtensionRoleInjectorInject", "Inject");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleInjectorInject", "Inject");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Injector;
     public override float Cooldown
@@ -137,7 +137,7 @@ public sealed class InjectorInjectButton : TownOfUsKillRoleButton<InjectorRole, 
                 SetUses(UsesLeft);
             }
 
-            OverrideName(TouLocale.GetParsed("ExtensionRoleInjectorInjecting", "Injecting"));
+            OverrideName(ExtensionLocale.GetParsed("ExtensionRoleInjectorInjecting", "Injecting"));
             Button?.SetCooldownFill(1f);
         }
         else
@@ -196,7 +196,7 @@ public sealed class InjectorInjectButton : TownOfUsKillRoleButton<InjectorRole, 
             {
                 EndInjectWindow();
                 Timer = Cooldown;
-                OverrideName(TouLocale.Get("ExtensionRoleInjectorInject", "Inject"));
+                OverrideName(MiraLocaleManager.Get("ExtensionRoleInjectorInject", "Inject"));
             }
             else
             {
@@ -206,7 +206,7 @@ public sealed class InjectorInjectButton : TownOfUsKillRoleButton<InjectorRole, 
                 {
                     Button.SetEnabled();
                     Button.SetFillUp(_injectTimer, _injectDuration);
-                    var format = _injectTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                    var format = _injectTimer <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                         ? "0.0"
                         : "0";
                     Button.cooldownTimerText.text = _injectTimer.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);
@@ -261,7 +261,7 @@ public sealed class InjectorInjectButton : TownOfUsKillRoleButton<InjectorRole, 
     public override void ResetCooldownAndOrEffect()
     {
         EndInjectWindow();
-        OverrideName(TouLocale.Get("ExtensionRoleInjectorInject", "Inject"));
+        OverrideName(MiraLocaleManager.Get("ExtensionRoleInjectorInject", "Inject"));
         base.ResetCooldownAndOrEffect();
     }
 }

@@ -4,6 +4,7 @@ using MiraAPI.Modifiers;
 
 namespace TouMegaChujoweExtension.Events.Impostor;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class LuckyEvents
 {
     [RegisterEvent]

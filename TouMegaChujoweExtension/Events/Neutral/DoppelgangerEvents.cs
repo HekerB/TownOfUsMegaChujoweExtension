@@ -1,3 +1,4 @@
+using TownOfUs.Modules;
 using MiraAPI.Events.Vanilla.Gameplay;
 using MiraAPI.Events.Vanilla.Meeting;
 using MiraAPI.Events.Vanilla.Player;
@@ -12,6 +13,7 @@ using TownOfUs.Utilities;
 
 namespace TouMegaChujoweExtension.Events.Neutral;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class DoppelgangerEvents
 {
     [RegisterEvent]
@@ -92,16 +94,17 @@ public static class DoppelgangerEvents
 
         if (source.AmOwner)
         {
-            DeathHandlerModifier.UpdateDeathHandlerImmediate(
-                target,
-                TouLocale.Get("DiedToDoppelganger"),
-                DeathEventHandlers.CurrentRound,
-                (!MeetingHud.Instance && !ExileController.Instance)
+            GameHistory.UpdatePlayerDeathData(
+                player: target,
+                causeOfDeath: MiraLocaleManager.Get("DiedToDoppelganger"),
+                roundOfDeath: HudManagerHelper.Instance.CurrentRound,
+                diedThisRound: (!MeetingHud.Instance && !ExileController.Instance)
                     ? DeathHandlerOverride.SetTrue
                     : DeathHandlerOverride.SetFalse,
-                TouLocale.GetParsed("DiedByStringBasic")
+                killedBy: ExtensionLocale.GetParsed("DiedByStringBasic")
                     .Replace("<player>", source.Data.PlayerName),
-                lockInfo: DeathHandlerOverride.SetTrue
+                lockInfo: DeathHandlerOverride.SetTrue,
+                additionalDelayTime: 0f
             );
         }
     }

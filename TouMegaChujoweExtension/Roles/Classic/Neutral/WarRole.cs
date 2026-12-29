@@ -24,19 +24,20 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
-public sealed class WarRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable, IUnguessable
+public sealed class WarRole(IntPtr cppPtr) : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable, IUnguessable
 {
     public DoomableType DoomHintType => DoomableType.Fearmonger;
-    public string RoleName => TouLocale.Get("ExtensionRoleWar", "War");
-    public string RoleDescription => TouLocale.GetParsed("ExtensionRoleWarIntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed("ExtensionRoleWarTabDescription");
+    public string LocaleKey => "War";
+    public string RoleName => MiraLocaleManager.Get("ExtensionRoleWar", "War");
+    public string RoleDescription => ExtensionLocale.GetParsed("ExtensionRoleWarIntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed("ExtensionRoleWarTabDescription");
 
-    public string YouAreText => TouLocale.Get("YouAre");
-    public string YouWereText => TouLocale.Get("YouWere");
+    public string YouAreText => MiraLocaleManager.Get("YouAre");
+    public string YouWereText => MiraLocaleManager.Get("YouWere");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed("ExtensionRoleWarWikiDescription");
+        return ExtensionLocale.GetParsed("ExtensionRoleWarWikiDescription");
 
 
     }
@@ -83,7 +84,7 @@ public sealed class WarRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole,
         }
 
         var task = PlayerTask.GetOrCreateTask<ImportantTextTask>(playerControl, 0);
-        task.Text = $"{TownOfUsColors.Neutral.ToTextColor()}{TouLocale.GetParsed("NeutralKillingTaskHeader")}</color>";
+        task.Text = $"{TownOfUsColors.Neutral.ToTextColor()}{ExtensionLocale.GetParsed("NeutralKillingTaskHeader")}</color>";
     }
 
     public bool WinConditionMet()
@@ -118,7 +119,7 @@ public sealed class WarRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole,
     public void OffsetButtons()
     {
         var canVent = CanVentByState() ||
-                      LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+                      LocalSettingsTabSingleton<TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var kill = MiraAPI.Hud.CustomButtonSingleton<WarKillButton>.Instance;
         if (kill != null)
         {
@@ -129,8 +130,8 @@ public sealed class WarRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole,
     [HideFromIl2Cpp]
     public void TriggerWarAnnouncement()
     {
-        var msg = TouLocale.GetParsed("ExtensionRoleBerserkerWarAnnouncement", "War has consumed the battlefield.\\%nl\\%\\%color=#EEEEEEFF\\%War\\%/color\\%, Horseman of the Apocalypse, has emerged!");
-        var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TouExtensionColors.War)}>{TouLocale.Get("ExtensionRoleBerserkerWarAnnouncementTitle", "War Warning")}</color>";
+        var msg = ExtensionLocale.GetParsed("ExtensionRoleBerserkerWarAnnouncement", "War has consumed the battlefield.\\%nl\\%\\%color=#EEEEEEFF\\%War\\%/color\\%, Horseman of the Apocalypse, has emerged!");
+        var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TouExtensionColors.War)}>{MiraLocaleManager.Get("ExtensionRoleBerserkerWarAnnouncementTitle", "War Warning")}</color>";
 
         TouMegaChujoweExtension.Modules.RoleAlertUtils.ShowRoleAlert(
             $"<b>{msg.Replace("\n", " ").Replace("\\%nl\\%", " ")}</b>",
@@ -266,7 +267,7 @@ public sealed class WarRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole,
         stringB.AppendLine(TownOfUsPlugin.Culture,
             $"{RoleColor.ToTextColor()}{YouAreText}<b> {RoleName},\n<size=80%>{RoleDescription}</size></b></color>");
         stringB.AppendLine(TownOfUsPlugin.Culture,
-            $"<size=60%>{TouLocale.Get("Alignment")}: <b>{MiscUtils.GetParsedRoleAlignment(RoleAlignment, true)}</b></size>");
+            $"<size=60%>{MiraLocaleManager.Get("Alignment")}: <b>{MiscUtils.GetParsedRoleAlignment(RoleAlignment, true)}</b></size>");
         stringB.Append("<size=70%>");
         stringB.AppendLine(TownOfUsPlugin.Culture, $"{RoleLongDescription}");
         return stringB;

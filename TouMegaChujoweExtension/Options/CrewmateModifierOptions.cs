@@ -10,7 +10,8 @@ public sealed class CrewmateModifierOptions : AbstractOptionGroup
 {
     public override string GroupName => "Crewmate Modifiers";
     public override Color GroupColor => Palette.CrewmateRoleHeaderBlue;
-    public override bool ShowInModifiersMenu => true;
+    public override MenuCategory ParentMenu => MenuCategory.Modifiers;
+    public override Func<bool> GroupVisible => () => TownOfUs.Options.RoleOptions.IsClassicRoleAssignment;
     public override uint GroupPriority => 2;
 
     [ModdedNumberOption("Publicity Amount", 0, 1)]

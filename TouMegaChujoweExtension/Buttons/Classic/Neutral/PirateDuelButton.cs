@@ -12,7 +12,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Neutral;
 
 public sealed class PirateDuelButton : TownOfUsRoleButton<PirateRole, PlayerControl>
 {
-    public override string Name => TouLocale.GetParsed("ExtensionRolePirateDuel", "Duel");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRolePirateDuel", "Duel");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override float Cooldown => Math.Clamp(OptionGroupSingleton<PirateOptions>.Instance.DuelCooldown + MapCooldown, 5f, 120f);
     public override float EffectDuration => 0f;

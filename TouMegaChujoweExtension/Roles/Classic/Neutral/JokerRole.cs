@@ -1,3 +1,4 @@
+using TownOfUs.Modules;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -29,13 +30,13 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
-public sealed class JokerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable, IContinuesGame
+public sealed class JokerRole(IntPtr cppPtr) : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable, IContinuesGame
 {
     public DoomableType DoomHintType => DoomableType.Fearmonger;
     public string LocaleKey => "Joker";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Joker");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Joker");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public bool MetWinCon { get; set; }
     public bool ContinuesGame => !Player.HasDied() &&
@@ -44,7 +45,7 @@ public sealed class JokerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRol
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     [HideFromIl2Cpp]
@@ -53,8 +54,8 @@ public sealed class JokerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRol
     [HideFromIl2Cpp]
     public List<CustomButtonWikiDescription> Abilities =>
     [
-        new(TouLocale.GetParsed("ExtensionRoleJokerPlaceCloneWiki", "Place Clone"),
-            TouLocale.GetParsed("ExtensionRoleJokerPlaceCloneWikiDescription"),
+        new(ExtensionLocale.GetParsed("ExtensionRoleJokerPlaceCloneWiki", "Place Clone"),
+            ExtensionLocale.GetParsed("ExtensionRoleJokerPlaceCloneWikiDescription"),
             TouExtensionNeuAssets.JokerCloneButtonSprite)
     ];
 
@@ -81,20 +82,20 @@ public sealed class JokerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRol
 
         stringBuilder.AppendLine(string.Format(
             CultureInfo.InvariantCulture,
-            TouLocale.Get("ExtensionRoleJokerTabClonesKilled", "Clones Killed: {0} / {1}"),
+            MiraLocaleManager.Get("ExtensionRoleJokerTabClonesKilled", "Clones Killed: {0} / {1}"),
             currentKills,
             killsNeeded));
 
         var cloneLocations = GetCloneLocationText(Player.PlayerId);
         if (!string.IsNullOrWhiteSpace(cloneLocations))
         {
-            stringBuilder.AppendLine(TouLocale.Get("ExtensionRoleJokerTabCloneLocations", "Clone Locations: {0}")
+            stringBuilder.AppendLine(MiraLocaleManager.Get("ExtensionRoleJokerTabCloneLocations", "Clone Locations: {0}")
                 .Replace("{0}", cloneLocations));
         }
 
         if (MetWinCon)
         {
-            stringBuilder.AppendLine(TouLocale.Get("ExtensionRoleJokerTabObjectiveComplete", "<b>Objective Complete!</b>"));
+            stringBuilder.AppendLine(MiraLocaleManager.Get("ExtensionRoleJokerTabObjectiveComplete", "<b>Objective Complete!</b>"));
         }
 
         return stringBuilder;
@@ -205,13 +206,14 @@ public sealed class JokerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRol
 
             if (options.WinMode == JokerWinOptions.WinWithWinners && jokerPlayer.AmOwner)
             {
-                DeathHandlerModifier.RpcUpdateLocalDeathHandler(
-                    PlayerControl.LocalPlayer,
-                    "DiedToWinning",
-                    DeathEventHandlers.CurrentRound,
-                    DeathHandlerOverride.SetFalse,
+                GameHistory.RpcUpdateLocalDeathHandler(
+                    player: PlayerControl.LocalPlayer,
+                    causeOfDeath: "DiedToWinning",
+                    roundOfDeath: HudManagerHelper.Instance.CurrentRound,
+                    diedThisRound: DeathHandlerOverride.SetFalse,
                     killedBy: PlayerControl.LocalPlayer,
-                    lockInfo: DeathHandlerOverride.SetTrue);
+                    lockInfo: DeathHandlerOverride.SetTrue
+                );
             }
         }
 
@@ -240,7 +242,7 @@ public sealed class JokerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRol
             Coroutines.Start(MiscUtils.CoFlash(TouExtensionColors.Joker));
 
             Helpers.CreateAndShowNotification(
-                FormatJokerNotification(TouLocale.GetParsed("ExtensionRoleJokerFooledNotif", "You've been fooled!")),
+                FormatJokerNotification(ExtensionLocale.GetParsed("ExtensionRoleJokerFooledNotif", "You've been fooled!")),
                 Color.white,
                 new Vector3(0f, 1f, -20f),
                 spr: TouExtensionIcons.JokerRoleIcon.LoadAsset())?.AdjustNotification();
@@ -257,7 +259,7 @@ public sealed class JokerRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRol
             Coroutines.Start(MiscUtils.CoFlash(TouExtensionColors.Joker));
 
             var room = MiscUtils.GetRoomName(clonePosition);
-            var text = TouLocale.GetParsed("ExtensionRoleJokerCloneKilledNotif", "Your clone was killed in {0}! ({1}/{2})")
+            var text = ExtensionLocale.GetParsed("ExtensionRoleJokerCloneKilledNotif", "Your clone was killed in {0}! ({1}/{2})")
                 .Replace("{0}", room)
                 .Replace("{1}", currentKills.ToString(CultureInfo.InvariantCulture))
                 .Replace("{2}", killsNeeded.ToString(CultureInfo.InvariantCulture));

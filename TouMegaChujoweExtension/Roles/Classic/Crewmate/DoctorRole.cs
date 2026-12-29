@@ -27,17 +27,17 @@ using Reactor.Utilities;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 
-public sealed class DoctorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class DoctorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Insight;
     public string LocaleKey => "Doctor";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Doctor");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Doctor");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     public Color RoleColor => TouExtensionColors.Doctor;
@@ -55,8 +55,8 @@ public sealed class DoctorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsR
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.GetParsed("ExtensionRoleDoctorInject", "Inject"),
-            TouLocale.GetParsed("ExtensionRoleDoctorInjectWikiDescription"),
+            ExtensionLocale.GetParsed("ExtensionRoleDoctorInject", "Inject"),
+            ExtensionLocale.GetParsed("ExtensionRoleDoctorInjectWikiDescription"),
             TouMegaChujoweExtension.Assets.TouExtensionCrewAssets.DoctorInjectButtonSprite)
     ];
 

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 
 namespace TouMegaChujoweExtension.Patches.Roles.President;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class PresidentVoteResultsHandler
 {
     [RegisterEvent]

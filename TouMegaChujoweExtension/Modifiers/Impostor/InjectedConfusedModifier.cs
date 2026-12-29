@@ -135,7 +135,7 @@ public sealed class InjectedConfusedModifier : DisabledModifier, IInjectedModifi
 
     public string GetEffectDescription()
     {
-        return TouLocale.GetParsed("ExtensionInjectorEffectDescriptionConfused", "Hallucinations, cannot report");
+        return ExtensionLocale.GetParsed("ExtensionInjectorEffectDescriptionConfused", "Hallucinations, cannot report");
     }
 }
 

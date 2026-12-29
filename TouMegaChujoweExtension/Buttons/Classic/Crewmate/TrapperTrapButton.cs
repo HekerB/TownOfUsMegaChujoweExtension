@@ -10,9 +10,9 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Buttons.Classic.Crewmate;
 
-public sealed class TrapperTrapButton : TownOfUsRoleButton<TrapperRole, Vent>
+public sealed class TrapperTrapButton : TownOfUsRoleButton<VentTrapperRole, Vent>
 {
-    public override string Name => TouLocale.GetParsed("ExtensionRoleTrapperTrap", "Trap");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleTrapperTrap", "Trap");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Trapper;
     public override float Cooldown => Math.Clamp(OptionGroupSingleton<TrapperOptions>.Instance.TrapCooldown + MapCooldown, 5f, 120f);
@@ -81,7 +81,7 @@ public sealed class TrapperTrapButton : TownOfUsRoleButton<TrapperRole, Vent>
             return;
         }
 
-        TrapperRole.RpcTrapperPlaceTrap(PlayerControl.LocalPlayer, Target.Id);
+        VentTrapperRole.RpcTrapperPlaceTrap(PlayerControl.LocalPlayer, Target.Id);
     }
 
     private static bool HasClearPathToVent(PlayerControl player, Vent vent)

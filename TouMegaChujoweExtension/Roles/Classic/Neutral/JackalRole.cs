@@ -37,7 +37,7 @@ using TownOfUs.Events;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
-public sealed class JackalRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable, TownOfUs.Extensions.ISpawnChange, IContinuesGame, IUnlovable
+public sealed class JackalRole(IntPtr cppPtr) : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable, TownOfUs.Extensions.ISpawnChange, IContinuesGame, IUnlovable
 {
     public bool IsUnlovable => true;
 
@@ -73,9 +73,10 @@ public sealed class JackalRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
         }
         return WinConditionMet();
     }
-    public string RoleName => TouLocale.Get("ExtensionRoleJackal");
-    public string RoleDescription => TouLocale.GetParsed("ExtensionRoleJackalIntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed("ExtensionRoleJackalTabDescription");
+    public string LocaleKey => "Jackal";
+    public string RoleName => MiraLocaleManager.Get("ExtensionRoleJackal");
+    public string RoleDescription => ExtensionLocale.GetParsed("ExtensionRoleJackalIntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed("ExtensionRoleJackalTabDescription");
     public string IntroInfo => RoleDescription;
     public string LoreInfo => RoleLongDescription;
     public Color RoleColor { get; } = TouExtensionColors.Jackal;
@@ -84,11 +85,11 @@ public sealed class JackalRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
     [HideFromIl2Cpp]
     public List<CustomButtonWikiDescription> Abilities =>
     [
-        new(TouLocale.GetParsed("ExtensionRoleJackalAssassination"),
-            TouLocale.GetParsed("ExtensionRoleJackalAssassinationWikiDescription"),
+        new(ExtensionLocale.GetParsed("ExtensionRoleJackalAssassination"),
+            ExtensionLocale.GetParsed("ExtensionRoleJackalAssassinationWikiDescription"),
             TouNeutAssets.PestKillSprite),
-        new(TouLocale.GetParsed("ExtensionRoleJackalRecruits"),
-            TouLocale.GetParsed("ExtensionRoleJackalRecruitsWikiDescription"),
+        new(ExtensionLocale.GetParsed("ExtensionRoleJackalRecruits"),
+            ExtensionLocale.GetParsed("ExtensionRoleJackalRecruitsWikiDescription"),
             TouExtensionIcons.SidekickModifierIcon)
     ];
 
@@ -116,7 +117,7 @@ public sealed class JackalRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
     {
         if (OptionGroupSingleton<JackalOptions>.Instance == null) return;
         var canVent = OptionGroupSingleton<JackalOptions>.Instance.CanVent ||
-                      (LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance != null && LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value);
+                      (LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance != null && LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value);
         var kill = MiraAPI.Hud.CustomButtonSingleton<JackalKillButton>.Instance;
         if (kill != null)
         {
@@ -168,6 +169,7 @@ public sealed class JackalRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
         Reactor.Utilities.Coroutines.Start(CoOnRecruitDie());
     }
 
+    [HideFromIl2Cpp]
     private System.Collections.IEnumerator CoOnRecruitDie()
     {
         yield return new WaitForSeconds(0.1f);
@@ -203,10 +205,10 @@ public sealed class JackalRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
                 {
                     if (OptionGroupSingleton<JackalOptions>.Instance != null)
                     {
-                        string msg = TouLocale.Get("ExtensionJackalKillAbilityAlert");
+                        string msg = MiraLocaleManager.Get("ExtensionJackalKillAbilityAlert");
                         if (OptionGroupSingleton<JackalOptions>.Instance.ShieldWhileSidekicksAlive)
                         {
-                            msg += "\n" + TouLocale.Get("ExtensionJackalShieldLostAlert");
+                            msg += "\n" + MiraLocaleManager.Get("ExtensionJackalShieldLostAlert");
                         }
 
                         var notification = MiraAPI.Utilities.Helpers.CreateAndShowNotification(
@@ -237,7 +239,7 @@ public sealed class JackalRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed("ExtensionRoleJackalWikiDescription") +
+        return ExtensionLocale.GetParsed("ExtensionRoleJackalWikiDescription") +
                MiscUtils.AppendOptionsText(GetType());
     }
 

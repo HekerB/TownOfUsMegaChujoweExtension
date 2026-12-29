@@ -9,7 +9,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Crewmate;
 
 public sealed class TavernKeeperOptions : AbstractOptionGroup<TavernKeeperRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleTavernKeeper", "Tavern Keeper");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleTavernKeeper", "Tavern Keeper");
 
     [ModdedNumberOption("ExtensionOptionTavernKeeperCooldown", 5f, 50f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float DrinkCooldown { get; set; } = 30f;

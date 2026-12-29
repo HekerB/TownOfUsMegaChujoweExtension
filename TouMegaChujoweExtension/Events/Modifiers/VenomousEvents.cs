@@ -10,6 +10,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Events.Modifiers;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class VenomousEvents
 {
     private static MethodInfo? _startRottingMethod;

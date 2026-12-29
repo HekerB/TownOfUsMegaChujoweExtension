@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class InverterOptions : AbstractOptionGroup<InverterRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleInverter", "Inverter");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleInverter", "Inverter");
 
     [ModdedNumberOption("ExtensionOptionInverterDisorientCooldown", 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float DisorientCooldown { get; set; } = 30f;

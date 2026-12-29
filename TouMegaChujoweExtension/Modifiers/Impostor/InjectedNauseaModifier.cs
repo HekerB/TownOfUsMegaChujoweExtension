@@ -145,7 +145,7 @@ public sealed class InjectedNauseaModifier : TimedModifier, IVisualAppearance, I
 
     public string GetEffectDescription()
     {
-        return TouLocale.GetParsed("ExtensionInjectorEffectDescriptionNausea", "0.7x speed, 0.7x vision, camera shake");
+        return ExtensionLocale.GetParsed("ExtensionInjectorEffectDescriptionNausea", "0.7x speed, 0.7x vision, camera shake");
     }
 }
 

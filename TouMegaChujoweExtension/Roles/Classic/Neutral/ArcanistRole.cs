@@ -28,13 +28,13 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
-public sealed class ArcanistRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class ArcanistRole(IntPtr cppPtr) : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Insight;
     public string LocaleKey => "Arcanist";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Arcanist");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Arcanist");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
     public Color RoleColor => TouExtensionColors.Arcanist;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
     public RoleAlignment RoleAlignment => RoleAlignment.NeutralOutlier;
@@ -43,7 +43,7 @@ public sealed class ArcanistRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUs
     public string GetAdvancedDescription()
     {
         var sb = new System.Text.StringBuilder();
-        sb.AppendLine(TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription"));
+        sb.AppendLine(ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription"));
         sb.AppendLine(" ");
 
         var options = MiscUtils.GetModdedOptionsForRole(typeof(ArcanistRole));
@@ -65,10 +65,10 @@ public sealed class ArcanistRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUs
                         title = TranslationController.Instance.GetString(toggleOption.StringName);
                         valueStr = toggleOption.Value ? "True" : "False";
                         break;
-                    case MiraAPI.GameOptions.OptionTypes.ModdedEnumOption enumOption:
+                    case IModdedOption enumOption when enumOption.Data is StringGameSetting:
                         if (!enumOption.Visible()) continue;
                         title = TranslationController.Instance.GetString(enumOption.StringName);
-                        valueStr = TouLocale.GetParsed(enumOption.Values[enumOption.Value], enumOption.Values[enumOption.Value]);
+                        valueStr = enumOption.GetDisplayValue();
                         break;
                     case MiraAPI.GameOptions.OptionTypes.ModdedNumberOption numberOption:
                         if (!numberOption.Visible()) continue;
@@ -116,7 +116,7 @@ public sealed class ArcanistRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUs
             int count = weightOptions.Count;
             if (count > 0)
             {
-                sb.AppendLine(TownOfUs.TownOfUsPlugin.Culture, $"<b>{TouLocale.Get("ExtensionArcanistTarotCardsHeader", "Tarot Cards:")}</b>");
+                sb.AppendLine(TownOfUs.TownOfUsPlugin.Culture, $"<b>{MiraLocaleManager.Get("ExtensionArcanistTarotCardsHeader", "Tarot Cards:")}</b>");
                 sb.AppendLine("<align=left>");
                 int half = (count + 1) / 2;
                 for (int i = 0; i < half; i++)
@@ -146,12 +146,13 @@ public sealed class ArcanistRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUs
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.Get("ExtensionRoleArcanistDraw", "Draw Card"),
-            TouLocale.GetParsed("ExtensionRoleArcanistDrawWikiDescription"),
+            MiraLocaleManager.Get("ExtensionRoleArcanistDraw", "Draw Card"),
+            ExtensionLocale.GetParsed("ExtensionRoleArcanistDrawWikiDescription"),
             TouExtensionIcons.ArcanistButtonIcon)
     ];
 
     public int CardsLeft { get; set; } = 10;
+    [HideFromIl2Cpp]
     public HashSet<TarotCard> DisabledCards { get; } = [];
 
     public override void Initialize(PlayerControl player)
@@ -257,12 +258,12 @@ public sealed class ArcanistRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUs
 
     private static void ProcessCardEffect(PlayerControl player, TarotCard card, ushort subRole, byte targetId)
     {
-        var cardName = TouLocale.Get($"TarotCard{card}", card.ToString());
-        var msg = TouLocale.GetParsed("ExtensionArcanistCardDrawn", $"You drew {cardName}!").Replace("{0}", cardName);
+        var cardName = MiraLocaleManager.Get($"TarotCard{card}", card.ToString());
+        var msg = ExtensionLocale.GetParsed("ExtensionArcanistCardDrawn", $"You drew {cardName}!").Replace("{0}", cardName);
 
         if (card == TarotCard.Death && subRole == 1)
         {
-            msg = TouLocale.Get("ExtensionArcanistDeathLuckyDay", "It's your lucky day!.");
+            msg = MiraLocaleManager.Get("ExtensionArcanistDeathLuckyDay", "It's your lucky day!.");
         }
 
         if (player.AmOwner)
@@ -278,7 +279,7 @@ public sealed class ArcanistRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUs
         switch (card)
         {
             case TarotCard.Justice:
-                var revealMsg = TouLocale.GetParsed("ExtensionArcanistJusticeReveal", "{0} is the Arcanist!").Replace("{0}", player.Data.PlayerName);
+                var revealMsg = ExtensionLocale.GetParsed("ExtensionArcanistJusticeReveal", "{0} is the Arcanist!").Replace("{0}", player.Data.PlayerName);
                 MiscUtils.AddFakeChat(player.Data, "<color=#FF0000>System</color>", revealMsg, false, true);
                 break;
             case TarotCard.TheLovers:
@@ -434,7 +435,7 @@ public sealed class ArcanistRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUs
                 DevilActivated = false;
                 if (PlayerControl.LocalPlayer != null && PlayerControl.LocalPlayer.Data != null)
                 {
-                    MiscUtils.AddFakeChat(PlayerControl.LocalPlayer.Data, "<color=#FF0000>System</color>", TouLocale.Get("ExtensionArcanistDevilMeeting", "Someone has made a deal with the Devil and become a Lawyer!"), false, true);
+                    MiscUtils.AddFakeChat(PlayerControl.LocalPlayer.Data, "<color=#FF0000>System</color>", MiraLocaleManager.Get("ExtensionArcanistDevilMeeting", "Someone has made a deal with the Devil and become a Lawyer!"), false, true);
                 }
             }
         }
@@ -498,8 +499,8 @@ public sealed class ArcanistRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUs
         var button = MiraAPI.Hud.CustomButtonSingleton<TouMegaChujoweExtension.Buttons.Classic.Neutral.ArcanistDrawButton>.Instance;
         if (button != null) button.Timer = 5f;
 
-        var cardName = TouLocale.Get($"TarotCard{card}", card.ToString());
-        var msg = TouLocale.GetParsed("ExtensionArcanistDuplicateRole", $"{cardName}: Role already exists! Card removed from deck.");
+        var cardName = MiraLocaleManager.Get($"TarotCard{card}", card.ToString());
+        var msg = ExtensionLocale.GetParsed("ExtensionArcanistDuplicateRole", $"{cardName}: Role already exists! Card removed from deck.");
         Helpers.CreateAndShowNotification(
             $"<b><color=#FF0000>{msg}</color></b>",
             Color.white,

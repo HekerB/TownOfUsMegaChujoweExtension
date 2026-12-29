@@ -79,6 +79,7 @@ public static class PresidentDuplicateVotePatch
     }
 }
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class PresidentSelectHandler
 {
     [RegisterEvent]

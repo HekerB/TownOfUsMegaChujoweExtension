@@ -11,7 +11,8 @@ public sealed class NeutralModifierOptions : AbstractOptionGroup
 {
     public override string GroupName => "Neutral Modifiers";
     public override Color GroupColor => TownOfUsColors.Neutral;
-    public override bool ShowInModifiersMenu => true;
+    public override MenuCategory ParentMenu => MenuCategory.Modifiers;
+    public override Func<bool> GroupVisible => () => TownOfUs.Options.RoleOptions.IsClassicRoleAssignment;
     public override uint GroupPriority => 4;
 
     [ModdedNumberOption("ExtensionModifierVenomousAmount", 0, 15)]

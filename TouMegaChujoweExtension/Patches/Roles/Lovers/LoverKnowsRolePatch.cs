@@ -15,6 +15,7 @@ using TownOfUs.Roles.Other;
 using TownOfUs.Options;
 using TownOfUs.Modifiers;
 using TownOfUs.Modifiers.Neutral;
+using TownOfUs.Modules;
 using TownOfUs.Options.Roles.Crewmate;
 using UnityEngine;
 using TouMegaChujoweExtension.Options;
@@ -24,7 +25,7 @@ using TMPro;
 
 namespace TouMegaChujoweExtension.Patches.Roles.Lovers;
 
-[HarmonyPatch(typeof(HudManagerPatches), nameof(HudManagerPatches.UpdateRoleNameText))]
+[HarmonyPatch(typeof(HudManagerHelper), nameof(HudManagerHelper.UpdateRoleNameText))]
 public static class LoverKnowsRolePatch
 {
     [HarmonyPostfix]
@@ -47,7 +48,7 @@ public static class LoverKnowsRolePatch
         {
             foreach (var playerVA in MeetingHud.Instance.playerStates)
             {
-                if (playerVA != null && playerVA.TargetPlayerId == otherLover.PlayerId)
+                if (playerVA != null && playerVA.PlayerId == otherLover.PlayerId)
                 {
                     UpdateLoverNameTextMeeting(playerVA, otherLover);
                 }
@@ -61,7 +62,7 @@ public static class LoverKnowsRolePatch
 
     private static void UpdateLoverNameTextMeeting(PlayerVoteArea playerVA, PlayerControl otherLover)
     {
-        var colorPlayerNames = LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.ColorPlayerNameToggle.Value;
+        var colorPlayerNames = LocalSettingsTabSingleton<TouLocalTabPlayers>.Instance.ColorPlayerNameToggle.Value;
         var playerName = otherLover.GetDefaultAppearance().PlayerName ?? "Unknown";
         var playerColor = Color.white;
 
@@ -81,15 +82,14 @@ public static class LoverKnowsRolePatch
             roleName += "<size=80%><color=#FFFFFF> (<color=#A22929>OG</color>)</color></size>";
         }
 
-        var taskOpt = OptionGroupSingleton<TaskTrackingOptions>.Instance;
-        if (taskOpt.ShowTaskInMeetings && (otherLover.IsCrewmate() || otherLover.Data.Role is SpectreRole))
+        if ((otherLover.IsCrewmate() || otherLover.Data.Role is SpectreRole))
         {
             roleName += $" <size=80%>{otherLover.TaskInfo()}</size>";
         }
 
-        if (otherLover.Data.IsDead && otherLover.TryGetModifier<DeathHandlerModifier>(out var deathMod))
+        if (otherLover.Data.IsDead && GameHistory.PlayerStats.TryGetValue(otherLover.PlayerId, out var deathStats))
         {
-            var deathReason = $"<size=60%>『{Color.yellow.ToTextColor()}{deathMod.CauseOfDeath}</color>』</size>\n";
+            var deathReason = $"<size=60%>『{Color.yellow.ToTextColor()}{deathStats.DeathString}</color>』</size>\n";
             roleName = $"{deathReason}{roleName}";
         }
 
@@ -111,12 +111,12 @@ public static class LoverKnowsRolePatch
 
     private static void UpdateLoverNameTextInGame(PlayerControl otherLover)
     {
-        var colorPlayerNames = LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.ColorPlayerNameToggle.Value;
+        var colorPlayerNames = LocalSettingsTabSingleton<TouLocalTabPlayers>.Instance.ColorPlayerNameToggle.Value;
         var playerName = otherLover.GetAppearance().PlayerName ?? "Unknown";
         var playerColor = Color.white;
 
-        var isVisible = (PlayerControl.LocalPlayer.TryGetModifier<DeathHandlerModifier>(out var deathHandler) &&
-                         !deathHandler.DiedThisRound) || TutorialManager.InstanceExists;
+        var isVisible = (GameHistory.PlayerStats.TryGetValue(PlayerControl.LocalPlayer.PlayerId, out var deathStats) &&
+                         !deathStats.DiedThisRound) || TutorialManager.InstanceExists;
 
         playerColor = playerColor.UpdateTargetColor(otherLover, !isVisible);
         playerName = playerName.UpdateTargetSymbols(otherLover, !isVisible);
@@ -134,16 +134,15 @@ public static class LoverKnowsRolePatch
             roleName += "<size=80%><color=#FFFFFF> (<color=#A22929>OG</color>)</color></size>";
         }
 
-        var taskOpt = OptionGroupSingleton<TaskTrackingOptions>.Instance;
-        if (taskOpt.ShowTaskRound && (otherLover.IsCrewmate() || otherLover.Data.Role is SpectreRole))
+        if ((otherLover.IsCrewmate() || otherLover.Data.Role is SpectreRole))
         {
             roleName += $" <size=80%>{otherLover.TaskInfo()}</size>";
         }
 
         var canSeeDeathReason = false;
-        if (otherLover.Data.IsDead && isVisible && otherLover.TryGetModifier<DeathHandlerModifier>(out var deathMod))
+        if (otherLover.Data.IsDead && isVisible && GameHistory.PlayerStats.TryGetValue(otherLover.PlayerId, out var deathMod))
         {
-            var deathReason = $"<size=75%>『{Color.yellow.ToTextColor()}{deathMod.CauseOfDeath}</color>』</size>\n";
+            var deathReason = $"<size=75%>『{Color.yellow.ToTextColor()}{deathMod.DeathString}</color>』</size>\n";
             roleName = $"{deathReason}{roleName}";
             canSeeDeathReason = true;
         }

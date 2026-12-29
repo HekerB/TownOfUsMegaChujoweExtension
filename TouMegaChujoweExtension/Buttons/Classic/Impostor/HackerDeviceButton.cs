@@ -19,7 +19,7 @@ public sealed class HackerDeviceButton : TownOfUsRoleButton<HackerRole>
     private bool _usingAdminMap;
     private HackerInfoSource? _lastLockedSource;
 
-    public override string Name => TouLocale.GetParsed("ExtensionRoleHackerDevice", "Device");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleHackerDevice", "Device");
     public override BaseKeybind Keybind => OptionGroupSingleton<HackerOptions>.Instance.SimpleModeJamOnly
         ? Keybinds.SecondaryAction
         : Keybinds.TertiaryAction;

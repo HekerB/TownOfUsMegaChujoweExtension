@@ -9,7 +9,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class SpeedyOptions : AbstractOptionGroup<SpeedyRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleSpeedy", "Speedy");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleSpeedy", "Speedy");
     public override uint GroupPriority => 5;
 
     [ModdedNumberOption("ExtensionOptionSpeedyAccelerateCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]

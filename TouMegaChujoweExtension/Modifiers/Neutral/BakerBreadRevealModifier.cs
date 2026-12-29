@@ -11,7 +11,7 @@ namespace TouMegaChujoweExtension.Modifiers.Neutral;
 
 public sealed class BakerBreadRevealModifier : BaseRevealModifier
 {
-    public override string ModifierName => TouLocale.Get("ExtensionModifierBakerBreadReveal", "Bread Mark");
+    public override string ModifierName => MiraLocaleManager.Get("ExtensionModifierBakerBreadReveal", "Bread Mark");
     public override string ExtraNameText { get; set; } = $" {TouExtensionColors.Baker.ToTextColor()}⁂</color>";
     public override Color? NameColor { get; set; } = TouExtensionColors.Baker;
 

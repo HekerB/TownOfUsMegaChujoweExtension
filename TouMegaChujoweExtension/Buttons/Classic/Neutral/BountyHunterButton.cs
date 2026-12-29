@@ -21,7 +21,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Neutral;
 
 public sealed class BountyHunterKillButton : TownOfUsKillRoleButton<BountyHunterRole, PlayerControl>, IDiseaseableButton, IKillButton
 {
-    public override string Name => TouLocale.Get("ExtensionRoleBountyHunterKill", "Hunt");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleBountyHunterKill", "Hunt");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
 
 
@@ -36,7 +36,7 @@ public sealed class BountyHunterKillButton : TownOfUsKillRoleButton<BountyHunter
     }
 
     public override float EffectDuration => 0f;
-    public override LoadableAsset<Sprite> Sprite => new LoadableBundleAsset<Sprite>("OfficerShootButton", TouAssets.MainBundle);
+    public override LoadableAsset<Sprite> Sprite => TouCrewAssets.OfficerShootSprite;
     public override Color TextOutlineColor => TouExtensionColors.BountyHunter;
 
     public void SetDiseasedTimer(float multiplier)
@@ -73,7 +73,7 @@ public sealed class BountyHunterKillButton : TownOfUsKillRoleButton<BountyHunter
     public override bool Enabled(RoleBehaviour? role)
     {
         var opts = OptionGroupSingleton<BountyHunterOptions>.Instance;
-        if (!opts.CanKillInRoundOne && TownOfUs.Events.DeathEventHandlers.CurrentRound <= 1)
+        if (!opts.CanKillInRoundOne && HudManagerHelper.Instance.CurrentRound <= 1)
             return false;
 
         return base.Enabled(role) && !PlayerControl.LocalPlayer.Data.IsDead;

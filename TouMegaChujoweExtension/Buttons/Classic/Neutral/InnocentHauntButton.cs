@@ -19,7 +19,7 @@ public sealed class InnocentHauntButton : TownOfUsButton
 {
     public static bool ShowThisRound { get; set; }
 
-    public override string Name => TouLocale.Get("ExtensionRoleInnocentHaunt", "Haunt");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleInnocentHaunt", "Haunt");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Innocent;
     public override float Cooldown => 0.01f;

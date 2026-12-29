@@ -17,6 +17,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Events.Neutral;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class WarEvents
 {
     [RegisterEvent(100)]

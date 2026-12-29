@@ -171,7 +171,7 @@ public sealed class NeutralExtensionWinCondition : IWinCondition, IWinConditionW
         // 10. Death
         foreach (var player in PlayerControl.AllPlayerControls)
         {
-            if (player == null || player.HasDied() || player.Data?.Role is not DeathRole deathRole) continue;
+            if (player == null || player.HasDied() || player.Data?.Role is not DeathbringerRole deathRole) continue;
             if (deathRole.WinConditionMet() && player.Data != null)
             {
                 CustomGameOver.Trigger<ExtensionNeutralGameOver>([player.Data]);
@@ -300,13 +300,14 @@ public sealed class NeutralExtensionWinCondition : IWinCondition, IWinConditionW
             }
 
             jokerRole.MetWinCon = true;
-            TownOfUs.Modifiers.DeathHandlerModifier.RpcUpdateLocalDeathHandler(
-                player,
-                "DiedToWinning",
-                TownOfUs.Events.DeathEventHandlers.CurrentRound,
-                TownOfUs.Modifiers.DeathHandlerOverride.SetFalse,
+            GameHistory.RpcUpdateLocalDeathHandler(
+                player: player,
+                causeOfDeath: "DiedToWinning",
+                roundOfDeath: HudManagerHelper.Instance.CurrentRound,
+                diedThisRound: DeathHandlerOverride.SetFalse,
                 killedBy: player,
-                lockInfo: TownOfUs.Modifiers.DeathHandlerOverride.SetTrue);
+                lockInfo: DeathHandlerOverride.SetTrue
+            );
         }
     }
 
@@ -361,7 +362,7 @@ public sealed class NeutralExtensionWinCondition : IWinCondition, IWinConditionW
     {
         foreach (var player in PlayerControl.AllPlayerControls)
         {
-            if (player == null || player.HasDied() || player.Data?.Role is not DeathRole deathRole) continue;
+            if (player == null || player.HasDied() || player.Data?.Role is not DeathbringerRole deathRole) continue;
             if (deathRole.WinConditionMet()) return true;
         }
 

@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class HackerOptions : AbstractOptionGroup<HackerRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleHacker", "Hacker");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleHacker", "Hacker");
 
     [ModdedNumberOption("ExtensionOptionHackerJamCooldown", 10f, 35f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float JamCooldownSeconds { get; set; } = 25f;

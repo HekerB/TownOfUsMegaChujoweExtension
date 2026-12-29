@@ -7,6 +7,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Patches.Roles.Injector;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class InjectorVentPatch
 {
     [RegisterEvent]

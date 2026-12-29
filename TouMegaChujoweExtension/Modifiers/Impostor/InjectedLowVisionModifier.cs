@@ -56,7 +56,7 @@ public sealed class InjectedLowVisionModifier : TimedModifier, IInjectedModifier
 
     public string GetEffectDescription()
     {
-        return TouLocale.GetParsed("ExtensionInjectorEffectDescriptionLowVision", "0.5x vision");
+        return ExtensionLocale.GetParsed("ExtensionInjectorEffectDescriptionLowVision", "0.5x vision");
     }
 }
 

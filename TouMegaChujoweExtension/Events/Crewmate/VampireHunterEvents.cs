@@ -8,6 +8,7 @@ using TownOfUs.Utilities;
 
 namespace TouMegaChujoweExtension.Events.Crewmate;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class VampireHunterEvents
 {
     [RegisterEvent]
