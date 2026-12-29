@@ -15,6 +15,7 @@ using TownOfUs.Utilities;
 
 namespace TouMegaChujoweExtension.Events.Impostor;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class AstralEvents
 {
     private static readonly HashSet<byte> _killInProgress = [];

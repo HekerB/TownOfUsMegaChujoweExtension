@@ -9,7 +9,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class VoodooMasterOptions : AbstractOptionGroup<VoodooMasterRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleVoodooMaster", "Voodoo Master");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleVoodooMaster", "Voodoo Master");
 
     [ModdedNumberOption("ExtensionOptionVoodooMasterCurseCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float CurseCooldown { get; set; } = 30f;

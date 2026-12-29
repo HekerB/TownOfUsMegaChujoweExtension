@@ -73,7 +73,7 @@ public sealed class VoodooMutedModifier : BaseModifier
             return;
         }
 
-        if (meetingInstance.state != MeetingHud.VoteStates.Animating && !shookAlready)
+        if (meetingInstance.state != MeetingHud.MeetingStates.Animating && !shookAlready)
         {
             shookAlready = true;
             meetingInstance.StartCoroutine(Effects.SwayX(bmOverlay.transform));
@@ -119,11 +119,11 @@ public sealed class VoodooMutedModifier : BaseModifier
         }
 
         shownMuteNotificationThisMeeting = true;
-        var alertText = TouLocale.Get(
+        var alertText = MiraLocaleManager.Get(
             "ExtensionVoodooMuteAlert",
             "You have been cursed by the Voodoo Master. Only you can see this, and you are muted this meeting!");
         var chatTitle =
-            $"{Palette.ImpostorRed.ToTextColor()}{TouLocale.Get("ExtensionVoodooMuteWarningTitle", "Voodoo Warning")}</color>";
+            $"{Palette.ImpostorRed.ToTextColor()}{MiraLocaleManager.Get("ExtensionVoodooMuteWarningTitle", "Voodoo Warning")}</color>";
 
         MiscUtils.AddFakeChat(Player.Data, chatTitle, alertText, false, true);
 
@@ -152,7 +152,7 @@ public sealed class VoodooMutedModifier : BaseModifier
             return;
         }
 
-        voteArea = meetingInstance.playerStates.FirstOrDefault(x => x.TargetPlayerId == Player.PlayerId);
+        voteArea = meetingInstance.playerStates.FirstOrDefault(x => x.PlayerId == Player.PlayerId);
         if (voteArea == null || voteArea.XMark == null)
         {
             return;

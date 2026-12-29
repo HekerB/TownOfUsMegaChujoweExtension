@@ -15,17 +15,17 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 
-public sealed class WraithRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class LanternWraithRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Hunter;
     public string LocaleKey => "Wraith";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Lantern Wraith");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     public Color RoleColor => TouExtensionColors.Wraith;
@@ -49,12 +49,12 @@ public sealed class WraithRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsR
             return
             [
                 new(
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}Dash", "Dash"),
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}DashWikiDescription"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Dash", "Dash"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}DashWikiDescription"),
                     TouImpAssets.SprintSprite),
                 new(
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}Lantern", "Lantern"),
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}LanternWikiDescription"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Lantern", "Lantern"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}LanternWikiDescription"),
                     TouExtensionImpAssets.LanternButtonSprite)
             ];
         }
@@ -74,7 +74,7 @@ public sealed class WraithRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsR
     [MethodRpc((uint)ExtensionRpc.WraithPlaceLantern)]
     public static void RpcWraithPlaceLantern(PlayerControl wraith, Vector2 pos)
     {
-        if (wraith?.Data?.Role is not WraithRole)
+        if (wraith?.Data?.Role is not LanternWraithRole)
         {
             return;
         }
@@ -91,7 +91,7 @@ public sealed class WraithRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsR
     [MethodRpc((uint)ExtensionRpc.WraithReturnLantern)]
     public static void RpcWraithReturnLantern(PlayerControl wraith, Vector2 pos)
     {
-        if (wraith?.Data?.Role is not WraithRole)
+        if (wraith?.Data?.Role is not LanternWraithRole)
         {
             return;
         }

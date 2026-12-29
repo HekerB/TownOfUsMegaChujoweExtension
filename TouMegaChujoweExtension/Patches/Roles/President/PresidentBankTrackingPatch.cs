@@ -6,6 +6,7 @@ using System.Collections.Generic;
 
 namespace TouMegaChujoweExtension.Patches.Roles.President;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class PresidentBankTracking
 {
     private const byte BlackmailVoteId = 252;

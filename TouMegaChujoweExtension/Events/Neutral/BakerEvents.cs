@@ -24,6 +24,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Events.Neutral;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class BakerEvents
 {
     public static readonly HashSet<byte> PendingStarvationDeaths = [];
@@ -87,7 +88,7 @@ public static class BakerEvents
 
         var victimName = $"{TouExtensionColors.Baker.ToTextColor()}{victim.Data.PlayerName}</color>";
         RoleAlertUtils.ShowRoleAlert(
-            TouLocale.Get("ExtensionRoleBakerBreadTargetDiedNotif", "{0} died with your bread!")
+            MiraLocaleManager.Get("ExtensionRoleBakerBreadTargetDiedNotif", "{0} died with your bread!")
                 .Replace("{0}", victimName),
             Color.white,
             TouExtensionIcons.BakerRoleIcon.LoadAsset());

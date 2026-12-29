@@ -39,7 +39,7 @@ public sealed class JokerPlaceCloneButton : TownOfUsRoleButton<JokerRole>
 
     public static JokerPlaceCloneButton? LocalInstance { get; private set; }
 
-    public override string Name => TouLocale.Get("ExtensionRoleJokerPlaceClone", "Place Clone");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleJokerPlaceClone", "Place Clone");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Joker;
     public override float Cooldown => OptionGroupSingleton<JokerOptions>.Instance.CloneCooldown + MapCooldown;
@@ -104,14 +104,14 @@ public sealed class JokerPlaceCloneButton : TownOfUsRoleButton<JokerRole>
             _stage = Stage.Preview;
             _previewCloneIndex = previewIndex;
             Timer = 0f;
-            OverrideName(TouLocale.Get("Confirm", "Confirm"));
+            OverrideName(MiraLocaleManager.Get("Confirm", "Confirm"));
             return;
         }
 
         if (hasActive && Time.time < _removeUnlockAt)
         {
             _stage = Stage.ActiveLocked;
-            OverrideName(TouLocale.Get("ExtensionRoleJokerPlaceClone", "Place Clone"));
+            OverrideName(MiraLocaleManager.Get("ExtensionRoleJokerPlaceClone", "Place Clone"));
             return;
         }
 
@@ -119,13 +119,13 @@ public sealed class JokerPlaceCloneButton : TownOfUsRoleButton<JokerRole>
         {
             _stage = Stage.ActiveFull;
             Timer = 0f;
-            OverrideName(TouLocale.Get("Cancel", "Cancel"));
+            OverrideName(MiraLocaleManager.Get("Cancel", "Cancel"));
             return;
         }
 
         _stage = Stage.Select;
         _previewCloneIndex = -1;
-        OverrideName(TouLocale.Get("ExtensionRoleJokerPlaceClone", "Place Clone"));
+        OverrideName(MiraLocaleManager.Get("ExtensionRoleJokerPlaceClone", "Place Clone"));
     }
 
     public override void ClickHandler()
@@ -207,7 +207,7 @@ public sealed class JokerPlaceCloneButton : TownOfUsRoleButton<JokerRole>
                         if (_previewCloneIndex >= 0)
                         {
                             _stage = Stage.Preview;
-                            OverrideName(TouLocale.Get("Confirm", "Confirm"));
+                            OverrideName(MiraLocaleManager.Get("Confirm", "Confirm"));
                         }
                     }
                 });
@@ -239,7 +239,7 @@ public sealed class JokerPlaceCloneButton : TownOfUsRoleButton<JokerRole>
         if (_previewCloneIndex < 0)
         {
             _stage = Stage.Select;
-            OverrideName(TouLocale.Get("ExtensionRoleJokerPlaceClone", "Place Clone"));
+            OverrideName(MiraLocaleManager.Get("ExtensionRoleJokerPlaceClone", "Place Clone"));
             return;
         }
 
@@ -255,7 +255,7 @@ public sealed class JokerPlaceCloneButton : TownOfUsRoleButton<JokerRole>
         _removeUnlockAt = Time.time + PostPlaceLockSeconds;
         _stage = Stage.ActiveLocked;
         Timer = Cooldown;
-        OverrideName(TouLocale.Get("ExtensionRoleJokerPlaceClone", "Place Clone"));
+        OverrideName(MiraLocaleManager.Get("ExtensionRoleJokerPlaceClone", "Place Clone"));
     }
 
     public void ResetStage()
@@ -287,7 +287,7 @@ public sealed class JokerPlaceCloneButton : TownOfUsRoleButton<JokerRole>
         _stage = Stage.Select;
         _isTabletOpen = false;
         _removeUnlockAt = 0f;
-        OverrideName(TouLocale.Get("ExtensionRoleJokerPlaceClone", "Place Clone"));
+        OverrideName(MiraLocaleManager.Get("ExtensionRoleJokerPlaceClone", "Place Clone"));
     }
 
     private static bool HasCloneSpace(byte ownerId)

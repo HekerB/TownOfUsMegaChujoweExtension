@@ -15,7 +15,7 @@ public enum DraftPoolMode
 
 public sealed class DraftModeOptions : AbstractOptionGroup
 {
-    public override string GroupName => TouLocale.Get("ExtensionDraftModeGroupName", "Draft Mode");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionDraftModeGroupName", "Draft Mode");
     public override uint GroupPriority => 100;
     public override Func<bool> GroupVisible => () => true;
 
@@ -32,7 +32,7 @@ public sealed class DraftModeOptions : AbstractOptionGroup
     ];
 
     public ModdedEnumOption<DraftPoolMode> PoolMode { get; } =
-        new("ExtensionDraftOptionPoolMode", DraftPoolMode.RoleList, DraftPoolModeNames)
+        new("ExtensionDraftOptionPoolMode", DraftPoolMode.RoleList, allowedValues: null, values: DraftPoolModeNames)
         {
             Visible = () => OptionGroupSingleton<DraftModeOptions>.Instance.EnableDraftMode
         };

@@ -58,8 +58,8 @@ public static class JackalIntroPatch
     {
         if (instance == null) return;
 
-        var headerText = TouLocale.Get("ExtensionJackalSidekickIntroHeader");
-        var jackalInfo = TouLocale.GetParsed("SidekickIntroBlurb");
+        var headerText = MiraLocaleManager.Get("ExtensionJackalSidekickIntroHeader");
+        var jackalInfo = ExtensionLocale.GetParsed("SidekickIntroBlurb");
         var recruitName = SidekickModifier.ShortName;
         
         if (instance.YouAreText != null && !string.IsNullOrEmpty(headerText))
@@ -111,7 +111,7 @@ public static class JackalIntroPatch
                     try
                     {
                         var notification = Helpers.CreateAndShowNotification(
-                            TouLocale.Get("ExtensionSidekickRecruitedAlert"),
+                            MiraLocaleManager.Get("ExtensionSidekickRecruitedAlert"),
                             TouExtensionColors.Jackal,
                             new Vector3(0f, 1f, -20f),
                             spr: TouExtensionIcons.SidekickModifierIcon.LoadAsset()
@@ -135,7 +135,7 @@ public static class JackalIntroPatch
             try
             {
                 var notification = Helpers.CreateAndShowNotification(
-                    TouLocale.Get("ExtensionSidekickRecruitedAlert"),
+                    MiraLocaleManager.Get("ExtensionSidekickRecruitedAlert"),
                     TouExtensionColors.Jackal,
                     new Vector3(0f, 1f, -20f),
                     spr: TouExtensionIcons.SidekickModifierIcon.LoadAsset()

@@ -35,7 +35,7 @@ public sealed class ExtensionNeutralGameOver : CustomGameOver
         if (isJackalWin)
         {
             _roleColor = TouExtensionColors.Jackal;
-            _winText = $"{TouLocale.Get("ExtensionRoleJackal", "Infiltrator")} {TouLocale.Get("ExtensionJackalWins", "Wins")}";
+            _winText = $"{MiraLocaleManager.Get("ExtensionRoleJackal", "Infiltrator")} {MiraLocaleManager.Get("ExtensionJackalWins", "Wins")}";
             return true;
         }
 
@@ -45,7 +45,7 @@ public sealed class ExtensionNeutralGameOver : CustomGameOver
         if (isApocalypseWin)
         {
             _roleColor = TouExtensionColors.Death;
-            _winText = TouLocale.Get("ExtensionApocalypseWins", "Apocalypse Wins");
+            _winText = MiraLocaleManager.Get("ExtensionApocalypseWins", "Apocalypse Wins");
             return true;
         }
 
@@ -57,18 +57,18 @@ public sealed class ExtensionNeutralGameOver : CustomGameOver
 
         _winText = role switch
         {
-            PopeRole => $"{TouLocale.Get("ExtensionRolePope", "Pope")} {TouLocale.Get("ExtensionPopeWins", "Wins")}",
-            PelicanRole => $"{TouLocale.Get("ExtensionRolePelican", "Pelican")} {TouLocale.Get("ExtensionPelicanWins", "Wins")}",
-            PirateRole => $"{TouLocale.Get("ExtensionRolePirate", "Pirate")} {TouLocale.Get("ExtensionPirateWins", "Wins")}",
-            LawyerRole => TouLocale.Get("ExtensionLawyerWins", "Lawyer & Client Win"),
-            TouMegaChujoweExtension.Roles.Classic.Neutral.InnocentRole => $"{TouLocale.Get("ExtensionRoleInnocent", "Innocent")} {TouLocale.Get("ExtensionInnocentWins", "Wins")}",
-            BountyHunterRole => $"{TouLocale.Get("ExtensionRoleBountyHunter", "Bounty Hunter")} {TouLocale.Get("ExtensionBountyHunterWins", "Wins")}",
-            JokerRole => $"{TouLocale.Get("ExtensionRoleJoker", "Joker")} {TouLocale.Get("ExtensionJokerWins", "Wins")}",
-            BakerRole or FamineRole => TouLocale.Get("ExtensionBakerFamineWins", "Baker / Famine Wins"),
-            TouMegaChujoweExtension.Roles.Classic.Neutral.SoulCollectorRole or DeathRole => TouLocale.Get("ExtensionSoulCollectorDeathWins", "Soul Collector / Death Wins"),
-            BerserkerRole => TouLocale.Get("ExtensionBerserkerWarWins", "Berserker / War Wins"),
-            WarRole => TouLocale.Get("ExtensionBerserkerWarWins", "Berserker / War Wins"),
-            _ => TouLocale.GetParsed("ExtensionNeutralWinsFormat", "{0} Wins").Replace("{0}", role.GetRoleName())
+            PopeRole => $"{MiraLocaleManager.Get("ExtensionRolePope", "Pope")} {MiraLocaleManager.Get("ExtensionPopeWins", "Wins")}",
+            PelicanRole => $"{MiraLocaleManager.Get("ExtensionRolePelican", "Pelican")} {MiraLocaleManager.Get("ExtensionPelicanWins", "Wins")}",
+            PirateRole => $"{MiraLocaleManager.Get("ExtensionRolePirate", "Pirate")} {MiraLocaleManager.Get("ExtensionPirateWins", "Wins")}",
+            LawyerRole => MiraLocaleManager.Get("ExtensionLawyerWins", "Lawyer & Client Win"),
+            TouMegaChujoweExtension.Roles.Classic.Neutral.InnocentRole => $"{MiraLocaleManager.Get("ExtensionRoleInnocent", "Innocent")} {MiraLocaleManager.Get("ExtensionInnocentWins", "Wins")}",
+            BountyHunterRole => $"{MiraLocaleManager.Get("ExtensionRoleBountyHunter", "Bounty Hunter")} {MiraLocaleManager.Get("ExtensionBountyHunterWins", "Wins")}",
+            JokerRole => $"{MiraLocaleManager.Get("ExtensionRoleJoker", "Joker")} {MiraLocaleManager.Get("ExtensionJokerWins", "Wins")}",
+            BakerRole or FamineRole => MiraLocaleManager.Get("ExtensionBakerFamineWins", "Baker / Famine Wins"),
+            TouMegaChujoweExtension.Roles.Classic.Neutral.SoulReaperRole or DeathbringerRole => MiraLocaleManager.Get("ExtensionSoulCollectorDeathWins", "Soul Collector / Death Wins"),
+            BerserkerRole => MiraLocaleManager.Get("ExtensionBerserkerWarWins", "Berserker / War Wins"),
+            WarRole => MiraLocaleManager.Get("ExtensionBerserkerWarWins", "Berserker / War Wins"),
+            _ => ExtensionLocale.GetParsed("ExtensionNeutralWinsFormat", "{0} Wins").Replace("{0}", role.GetRoleName())
         };
 
         return true;

@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class RcXdOptions : AbstractOptionGroup<RcXdRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleRcXd", "RC-XD");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleRcXd", "RC-XD");
 
     [ModdedNumberOption("ExtensionOptionRcXdMaxDeploys", 0f, 15f, 1f, MiraNumberSuffixes.None, "0", true)]
     public float MaxDeploys { get; set; } = 3f;

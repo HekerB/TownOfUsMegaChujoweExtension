@@ -1,5 +1,6 @@
 using AmongUs.GameOptions;
 using HarmonyLib;
+using MiraAPI.Modifiers;
 using MiraAPI.Roles;
 using MiraAPI.Utilities;
 using TownOfUs.Patches;
@@ -12,26 +13,22 @@ namespace TouMegaChujoweExtension.Patches.Draft;
 [HarmonyPatch]
 public static class DraftRoleManagerPatch
 {
-    [HarmonyPatch(typeof(TouRoleManagerPatches), "AssignRoles")]
+    [HarmonyPatch(typeof(RoleManager), nameof(RoleManager.SelectRoles))]
     [HarmonyPrefix]
-    [HarmonyPriority(Priority.First)]
+    [HarmonyPriority(Priority.First + 1)]
     public static bool BlockNormalRandomRoles()
     {
         if (!AmongUsClient.Instance.AmHost) return true;
-        if (!DraftSystem.DraftComplete) return true;
+        if (!DraftSystem.DraftActiveThisRound || !DraftSystem.DraftComplete) return true;
 
-        ApplyDraftRoles();
-        return false;
-    }
-    [HarmonyPatch(typeof(TouRoleManagerPatches), "AssignRolesFromRoleList")]
-    [HarmonyPrefix]
-    [HarmonyPriority(Priority.First)]
-    public static bool BlockRoleListRandomRoles()
-    {
-        System.Console.WriteLine(DraftSystem.DraftComplete);
-        if (!AmongUsClient.Instance.AmHost) return true;
-        if (!DraftSystem.DraftComplete) return true;
-        System.Console.WriteLine("HERE");
+        GameManager.Instance.LogicOptions.SyncOptions();
+        ModifierManager.MiraAssignsModifiers = false;
+        MiraAPI.Patches.Roles.SelectRolesPatch.ApiHandlesRoleSelect = false;
+        foreach (var modifier in MiscUtils.AllBaseGameModifiers)
+        {
+            modifier.BeforeModifierSpawns();
+        }
+
         ApplyDraftRoles();
         return false;
     }

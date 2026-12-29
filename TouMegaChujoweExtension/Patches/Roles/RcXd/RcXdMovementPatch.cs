@@ -140,24 +140,3 @@ public static class RcXdVentBlockPatch
         __result = float.MaxValue;
     }
 }
-
-[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.NetTransform))]
-public static class RcXdTransportSafety
-{
-    // Backup
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

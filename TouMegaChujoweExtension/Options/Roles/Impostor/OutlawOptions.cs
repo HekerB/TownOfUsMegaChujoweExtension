@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class OutlawOptions : AbstractOptionGroup<OutlawRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleOutlaw", "Outlaw");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleOutlaw", "Outlaw");
 
     [ModdedNumberOption("ExtensionOptionOutlawKillCooldown", 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float KillCooldown { get; set; } = 25f;

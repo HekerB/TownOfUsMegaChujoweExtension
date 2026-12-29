@@ -22,17 +22,17 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
-public sealed class PelicanRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class PelicanRole(IntPtr cppPtr) : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Fearmonger;
     public string LocaleKey => "Pelican";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Pelican");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Pelican");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
                MiscUtils.AppendOptionsText(GetType());
     }
 
@@ -40,8 +40,8 @@ public sealed class PelicanRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.GetParsed("ExtensionRolePelicanSwallow", "Swallow"),
-            TouLocale.GetParsed("ExtensionRolePelicanSwallowWikiDescription",
+            ExtensionLocale.GetParsed("ExtensionRolePelicanSwallow", "Swallow"),
+            ExtensionLocale.GetParsed("ExtensionRolePelicanSwallowWikiDescription",
                 "Swallow a nearby player. They are hidden and trapped in your stomach until the next meeting (digested) or until you die (released)."),
             TouExtensionNeuAssets.PelicanSwallowButtonSprite)
     ];
@@ -118,7 +118,7 @@ public sealed class PelicanRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
 
     public void OffsetButtons()
     {
-        var canVent = OptionGroupSingleton<PelicanOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = OptionGroupSingleton<PelicanOptions>.Instance.CanVent || LocalSettingsTabSingleton<TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var swallow = MiraAPI.Hud.CustomButtonSingleton<PelicanSwallowButton>.Instance;
         Reactor.Utilities.Coroutines.Start(MiscUtils.CoMoveButtonIndex(swallow, !canVent));
     }

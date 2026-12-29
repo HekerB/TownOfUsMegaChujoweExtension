@@ -7,6 +7,7 @@ using MiraAPI.Hud;
 
 namespace TouMegaChujoweExtension.Events.Crewmate;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class TrapperEvents
 {
     [RegisterEvent]

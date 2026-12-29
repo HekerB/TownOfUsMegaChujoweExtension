@@ -62,7 +62,7 @@ public sealed class InjectedNoReportModifier : DisabledModifier, IInjectedModifi
 
     public string GetEffectDescription()
     {
-        return TouLocale.GetParsed("ExtensionInjectorEffectDescriptionNoReport", "Cannot report bodies");
+        return ExtensionLocale.GetParsed("ExtensionInjectorEffectDescriptionNoReport", "Cannot report bodies");
     }
 }
 

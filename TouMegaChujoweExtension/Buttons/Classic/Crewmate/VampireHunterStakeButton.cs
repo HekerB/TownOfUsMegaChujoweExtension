@@ -32,7 +32,7 @@ public sealed class StakeButton : TownOfUsRoleButton<VampireHunterRole>, IDiseas
     private static bool _firstRound = true;
     public static List<byte> HunterKilledVictims = new();
 
-    public override string Name => TouLocale.Get("ExtensionRoleVampireHunterStake", "Stake");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleVampireHunterStake", "Stake");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override Color TextOutlineColor => TouExtensionColors.VampireHunter;
     public override LoadableAsset<Sprite> Sprite => TouExtensionCrewAssets.StakeButtonIcon;
@@ -106,7 +106,7 @@ public sealed class StakeButton : TownOfUsRoleButton<VampireHunterRole>, IDiseas
             if (player.AmOwner)
             {
                 Helpers.CreateAndShowNotification(
-                    TouLocale.Get("DiedToExtensionRoleVampireHunterStaked"),
+                    MiraLocaleManager.Get("DiedToExtensionRoleVampireHunterStaked"),
                     Color.white,
                     new Vector3(0f, 1f, -20f),
                     spr: TouExtensionIcons.VampireHunterRoleIcon.LoadAsset())?.AdjustNotification();

@@ -4,9 +4,9 @@
     "net6.0": {
       "AllOfUs.MiraAPI": {
         "type": "Direct",
-        "requested": "[0.4.0, )",
-        "resolved": "0.4.0",
-        "contentHash": "lO0z7VRvdNhoU04CmAKXfe0hFM2OqM6KaludD3wiT9OBvTYP+Hbep7Ira+G8EXPe44oHGLvqvp0/5jqDnxvNsA==",
+        "requested": "[0.6.3-dev, 0.6.3-dev]",
+        "resolved": "0.6.3-dev",
+        "contentHash": "ILcTt6qk5qjJVglu2khICzLuLRjrVwncqlIn91drm/jMudU0YvtDfbq42+ta6DymJX7uWSVejqEsfbj9k7Uh4g==",
         "dependencies": {
           "BepInEx.Unity.IL2CPP": "6.0.0-be.735",
           "Reactor": "2.5.0-ci.371"
@@ -14,9 +14,9 @@
       },
       "AmongUs.GameLibs.Steam": {
         "type": "Direct",
-        "requested": "[2025.9.9, )",
-        "resolved": "2025.9.9",
-        "contentHash": "cTDFYQ7awW2pDhqX3ADtQHBTJN3JvuWkOcleQMkdBbNJEVW/kwUu4btdCn6a8hYQXQZ3eocYI/vhwXs3lhiNkA=="
+        "requested": "[2026.9.29, )",
+        "resolved": "2026.9.29",
+        "contentHash": "LhZAevu5OV03KpFLjqXRb9RP2rrWbm8xemdIyNFQVPOVwV0etInH2BZFpDBBIrSnqGzCWa7qOHBhIaVDIfk/jA=="
       },
       "BepInEx.IL2CPP.MSBuild": {
         "type": "Direct",
@@ -58,11 +58,10 @@
       },
       "TownOfUsMira": {
         "type": "Direct",
-        "requested": "[1.6.3-dev, 1.6.3-dev]",
-        "resolved": "1.6.3-dev",
-        "contentHash": "T8emKBz3l1N1VzxfJV990/abltmO45QmM1ci8Y6MYOb732Cp6rVEEd7uN9R6zdefDI1JcgN2LCsC11UTxgxz7g==",
+        "requested": "[1.8.1-dev, 1.8.1-dev]",
+        "resolved": "1.8.1-dev",
+        "contentHash": "RFb4532T+gEbar8WkTFUWeRCMz/7D/+B+TXpJVY7DgeR91LeR4iS6zYXsGtRL4Lh/MKqERkRNAcwgb+GGgbMjw==",
         "dependencies": {
-          "AllOfUs.MiraAPI": "0.4.0",
           "BepInEx.Unity.IL2CPP": "6.0.0-be.735",
           "Reactor": "2.5.0-ci.371"
         }

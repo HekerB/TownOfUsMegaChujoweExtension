@@ -21,17 +21,17 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 
-public sealed class KamikazeRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class KamikazeRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Relentless;
     public string LocaleKey => "Kamikaze";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
                MiscUtils.AppendOptionsText(GetType());
     }
 
@@ -55,8 +55,8 @@ public sealed class KamikazeRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfU
             return
             [
                 new(
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}Suicide", "Suicide"),
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}SuicideWikiDescription"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Suicide", "Suicide"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}SuicideWikiDescription"),
                     TouExtensionImpAssets.KamikazeSuicideButtonSprite),
             ];
         }

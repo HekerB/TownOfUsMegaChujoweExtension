@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Neutral;
 
 public sealed class ShifterOptions : AbstractOptionGroup<ShifterRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleShifter", "Shifter");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleShifter", "Shifter");
 
     [ModdedNumberOption("ExtensionOptionShifterCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float ShiftCooldown { get; set; } = 25f;
@@ -22,8 +22,7 @@ public sealed class ShifterOptions : AbstractOptionGroup<ShifterRole>
     [ModdedToggleOption("ExtensionOptionShifterWinsWithCrew")]
     public bool WinsWithCrew { get; set; } = true;
 
-    [ModdedEnumOption("ExtensionOptionShifterShiftedBecomes", typeof(ShiftedBecomesOption),
-        ["ExtensionOptionShifterBecomesAmnesiac",
+    [ModdedEnumOption<ShiftedBecomesOption>("ExtensionOptionShifterShiftedBecomes", allowedValues: null, values: ["ExtensionOptionShifterBecomesAmnesiac",
          "ExtensionOptionShifterBecomesJester",
          "ExtensionOptionShifterBecomesSurvivor",
          "ExtensionOptionShifterBecomesMercenary",

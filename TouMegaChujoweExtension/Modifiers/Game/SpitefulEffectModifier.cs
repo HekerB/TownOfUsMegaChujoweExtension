@@ -81,9 +81,9 @@ public sealed class SpitefulEffectModifier : BaseModifier, IVisualAppearance
     {
         return _effectType switch
         {
-            SpitefulEffectType.LowerVision => TouLocale.Get("ExtensionModifierSpitefulEffectLowerVision"),
-            SpitefulEffectType.Slowness => TouLocale.Get("ExtensionModifierSpitefulEffectSlowness"),
-            SpitefulEffectType.IncreasedCooldowns => TouLocale.Get("ExtensionModifierSpitefulEffectIncreasedCooldowns"),
+            SpitefulEffectType.LowerVision => MiraLocaleManager.Get("ExtensionModifierSpitefulEffectLowerVision"),
+            SpitefulEffectType.Slowness => MiraLocaleManager.Get("ExtensionModifierSpitefulEffectSlowness"),
+            SpitefulEffectType.IncreasedCooldowns => MiraLocaleManager.Get("ExtensionModifierSpitefulEffectIncreasedCooldowns"),
             _ => string.Empty
         };
     }

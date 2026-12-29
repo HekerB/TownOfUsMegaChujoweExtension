@@ -11,7 +11,7 @@ namespace TouMegaChujoweExtension.Modifiers.Neutral;
 /// </summary>
 public sealed class SerialKillerReductionModifier(float reductionAmount) : BaseModifier
 {
-    public override string ModifierName => TouLocale.Get("ExtensionModifierSerialKillerReduction", "Cooldown Reduction");
+    public override string ModifierName => MiraLocaleManager.Get("ExtensionModifierSerialKillerReduction", "Cooldown Reduction");
     public override bool HideOnUi => true;
     [HideFromIl2Cpp] public bool IsHiddenFromList => true;
     public float ReductionAmount { get; set; } = reductionAmount;

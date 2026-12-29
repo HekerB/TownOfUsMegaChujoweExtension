@@ -10,7 +10,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Neutral;
 
 public sealed class ArcanistOptions : AbstractOptionGroup<ArcanistRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleArcanist", "Arcanist");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleArcanist", "Arcanist");
 
     [ModdedNumberOption("ExtensionOptionArcanistCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float Cooldown { get; set; } = 13f;

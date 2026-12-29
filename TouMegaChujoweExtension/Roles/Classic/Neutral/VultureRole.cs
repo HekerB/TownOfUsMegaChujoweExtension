@@ -32,17 +32,17 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
-public sealed class VultureRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable, ISpawnChange
+public sealed class VultureRole(IntPtr cppPtr) : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable, ISpawnChange
 {
     public DoomableType DoomHintType => DoomableType.Fearmonger;
     public string LocaleKey => "Vulture";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     public Color RoleColor => TouExtensionColors.Vulture;
@@ -71,8 +71,8 @@ public sealed class VultureRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
             var abilities = new List<CustomButtonWikiDescription>
             {
                 new(
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}Eat", "Eat"),
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}EatWikiDescription"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Eat", "Eat"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}EatWikiDescription"),
                     TouExtensionNeuAssets.VultureEatButtonSprite)
             };
 
@@ -80,8 +80,8 @@ public sealed class VultureRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
             if (options.ScavengeEnabled && options.ScavengeDuration.Value > 0f)
             {
                 abilities.Add(new(
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}Scavenge", "Scavenge"),
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}ScavengeWikiDescription"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Scavenge", "Scavenge"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}ScavengeWikiDescription"),
                     TouExtensionNeuAssets.VultureScavengeButtonSprite));
             }
 
@@ -123,7 +123,7 @@ public sealed class VultureRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
 
     public void OffsetButtons()
     {
-        var canVent = OptionGroupSingleton<VultureOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = OptionGroupSingleton<VultureOptions>.Instance.CanVent || LocalSettingsTabSingleton<TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var scavenge = MiraAPI.Hud.CustomButtonSingleton<VultureScavengeButton>.Instance;
         var eat = MiraAPI.Hud.CustomButtonSingleton<VultureEatButton>.Instance;
         
@@ -250,7 +250,7 @@ public sealed class VultureRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsR
         if (role.IsWinConditionImpossible() && !Vulture.HasDied())
         {
             var options = OptionGroupSingleton<VultureOptions>.Instance;
-            var roleType = ((BecomeOptions)options.OnLoseBecomes.Value) switch
+            var roleType = (options.OnLoseBecomes.Value) switch
             {
                 BecomeOptions.Crew => (ushort)RoleTypes.Crewmate,
                 BecomeOptions.Jester => RoleId.Get<JesterRole>(),

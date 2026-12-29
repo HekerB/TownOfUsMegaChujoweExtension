@@ -413,7 +413,7 @@ public static class DraftSystem
 
     private static bool CanCurrentPickerTakeLoner()
     {
-        var myId = PlayerControl.LocalPlayer?.PlayerId;
+        var myId = CurrentPicker ?? PlayerControl.LocalPlayer?.PlayerId;
 
         if (!myId.HasValue || LonerReducedImpostorSlot)
         {
@@ -622,17 +622,73 @@ public static class DraftSystem
     {
         var options = OptionGroupSingleton<DraftModeOptions>.Instance;
 
-        return options.PoolMode.Value switch
+        var roles = options.PoolMode.Value switch
         {
             DraftPoolMode.MinMax => SelectMinMaxRolesToOffer(),
             DraftPoolMode.RoleList => SelectRoleListRolesToOffer(),
             _ => SelectOldRolesToOffer(isImpostor)
         };
+
+        if (roles.Count == 0)
+        {
+            var fallback = isImpostor ? RoleTypes.Impostor : RoleTypes.Crewmate;
+            roles.Add(RoleManager.Instance.GetRole(fallback));
+        }
+
+        return roles;
+    }
+
+    public static bool IsValidPick(byte playerId, ushort roleId)
+    {
+        if (!IsRunning || CurrentPicker != playerId || !PlayerFactions.TryGetValue(playerId, out var faction))
+        {
+            return false;
+        }
+
+        var roleType = (RoleTypes)roleId;
+        if (roleType is RoleTypes.Crewmate or RoleTypes.Impostor)
+        {
+            return roleType == (faction == DraftFaction.Impostor ? RoleTypes.Impostor : RoleTypes.Crewmate);
+        }
+
+        if (AlreadyPicked.Contains(roleId))
+        {
+            return false;
+        }
+
+        var options = OptionGroupSingleton<DraftModeOptions>.Instance;
+        var alignments = options.PoolMode.Value switch
+        {
+            DraftPoolMode.RoleList => GetAlignmentsForRoleListBucket(GetCurrentRoleListBucket()),
+            _ => GetAlignmentsForFaction(faction)
+        };
+
+        if (options.PoolMode.Value == DraftPoolMode.OldDraft && faction == DraftFaction.CrewOther)
+        {
+            alignments.AddRange([RoleAlignment.NeutralBenign, RoleAlignment.NeutralEvil, RoleAlignment.NeutralOutlier]);
+        }
+
+        if (options.PoolMode.Value == DraftPoolMode.MinMax)
+        {
+            alignments = alignments.Where(alignment => GetRemainingSlotsForAlignment(alignment) > 0).ToList();
+        }
+
+        var roles = GetRolesForAlignments(alignments);
+        if (faction != DraftFaction.Impostor)
+        {
+            roles = roles.Where(role => !role.IsImpostor()).ToList();
+        }
+        else
+        {
+            roles = FilterLonerForCurrentPicker(roles);
+        }
+
+        return roles.Any(role => (ushort)role.Role == roleId);
     }
 
     private static List<RoleBehaviour> SelectOldRolesToOffer(bool isImpostor)
     {
-        var myId = PlayerControl.LocalPlayer?.PlayerId ?? 255;
+        var myId = CurrentPicker ?? PlayerControl.LocalPlayer?.PlayerId ?? 255;
         DraftFaction faction;
 
         if (PlayerFactions.TryGetValue(myId, out var assignedFaction))
@@ -796,6 +852,11 @@ public static class DraftSystem
         {
             pool = FilterLonerForRoleList(pool);
         }
+        else if (CurrentPicker.HasValue && PlayerFactions.TryGetValue(CurrentPicker.Value, out var faction) &&
+                 faction != DraftFaction.Impostor)
+        {
+            pool = pool.Where(role => !role.IsImpostor()).ToList();
+        }
 
         return SelectRolesWithGuaranteedFirst(pool, RolesToShow);
     }
@@ -862,7 +923,7 @@ public static class DraftSystem
         {
             var role = RoleManager.Instance.GetRole((RoleTypes)roleId);
 
-            if (role is ITownOfUsRole touRole && predicate(touRole.RoleAlignment))
+            if (role != null && predicate(role.GetRoleAlignment()))
             {
                 count++;
             }
@@ -924,9 +985,13 @@ public static class DraftSystem
 
         var bucket = GetRoleListBucketForPickIndex(slotIndex);
 
-        if (PlayerFactions.TryGetValue(picker, out var faction) &&
-            faction == DraftFaction.CrewOther &&
-            IsImpostorBucket(bucket))
+        if (PlayerFactions.TryGetValue(picker, out var faction) && faction == DraftFaction.Impostor &&
+            !IsImpostorBucket(bucket))
+        {
+            return DraftRoleListOption.ImpRandom;
+        }
+
+        if (faction == DraftFaction.CrewOther && IsImpostorBucket(bucket))
         {
             return DraftRoleListOption.CrewRandom;
         }
@@ -1117,7 +1182,7 @@ public static class DraftSystem
 
     public static RoleBehaviour? PickRandomRole(bool isImpostor, List<RoleBehaviour>? offeredPool = null)
     {
-        var freshOffer = SelectRolesToOffer(isImpostor);
+        var freshOffer = offeredPool ?? SelectRolesToOffer(isImpostor);
 
         if (freshOffer != null && freshOffer.Count > 0)
         {

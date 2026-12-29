@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Patches.Roles.Sonar;
 
-[HarmonyPatch]
+[MiraAPI.Events.RegisterEventContainer]
 public static class SonarBetterSonarPatch
 {
     public static readonly Dictionary<byte, GameObject> TrackerIcons = new();

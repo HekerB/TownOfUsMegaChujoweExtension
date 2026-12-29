@@ -18,20 +18,20 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 
-public sealed class SageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class SageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public override bool IsAffectedByComms => false;
     public DoomableType DoomHintType => DoomableType.Fearmonger;
     public string LocaleKey => "Sage";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public List<string> ComparisonList = new();
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
                MiscUtils.AppendOptionsText(GetType());
     }
 
@@ -39,12 +39,12 @@ public sealed class SageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRol
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.GetParsed("ExtensionRoleSageGaze", "Gaze"),
-            TouLocale.GetParsed("ExtensionRoleSageGazeWikiDescription"),
+            ExtensionLocale.GetParsed("ExtensionRoleSageGaze", "Gaze"),
+            ExtensionLocale.GetParsed("ExtensionRoleSageGazeWikiDescription"),
             TouCrewAssets.GazeSprite),
         new(
-            TouLocale.GetParsed("ExtensionRoleSageIntuit", "Intuit"),
-            TouLocale.GetParsed("ExtensionRoleSageIntuitWikiDescription"),
+            ExtensionLocale.GetParsed("ExtensionRoleSageIntuit", "Intuit"),
+            ExtensionLocale.GetParsed("ExtensionRoleSageIntuitWikiDescription"),
             TouCrewAssets.IntuitSprite)
     ];
 
@@ -135,7 +135,7 @@ public sealed class SageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRol
             ShowNotification(
                 $"<b>{TownOfUsColors.ImpSoft.ToTextColor()}You sense that {players[0]} and {players[1]} are enemies!</color></b>");
             ComparisonList.Add(
-                $"<b>{TownOfUsColors.ImpSoft.ToTextColor()}[R{DeathEventHandlers.CurrentRound}] {players[0]} & {players[1]} - Enemies</color></b>");
+                $"<b>{TownOfUsColors.ImpSoft.ToTextColor()}[R{HudManagerHelper.Instance.CurrentRound}] {players[0]} & {players[1]} - Enemies</color></b>");
         }
         else
         {
@@ -143,7 +143,7 @@ public sealed class SageRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRol
             ShowNotification(
                 $"<b>{Palette.CrewmateBlue.ToTextColor()}You sense that {players[0]} and {players[1]} are friends!</color></b>");
             ComparisonList.Add(
-                $"<b>{Palette.CrewmateBlue.ToTextColor()}[R{DeathEventHandlers.CurrentRound}] {players[0]} & {players[1]} - Friends</color></b>");
+                $"<b>{Palette.CrewmateBlue.ToTextColor()}[R{HudManagerHelper.Instance.CurrentRound}] {players[0]} & {players[1]} - Friends</color></b>");
         }
 
         IntuitTarget = null;

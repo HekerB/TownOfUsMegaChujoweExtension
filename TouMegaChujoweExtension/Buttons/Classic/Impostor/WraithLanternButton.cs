@@ -15,7 +15,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Buttons.Classic.Impostor;
 
-public sealed class WraithLanternButton : TownOfUsRoleButton<WraithRole>
+public sealed class WraithLanternButton : TownOfUsRoleButton<LanternWraithRole>
 {
     private string _placeName = string.Empty;
     private string _returnName = string.Empty;
@@ -52,7 +52,7 @@ public sealed class WraithLanternButton : TownOfUsRoleButton<WraithRole>
         return hits.Length == 0 && noWallConflict && !ModCompatibility.GetPlayerElevator(player).Item1;
     }
 
-    public override string Name => TouLocale.GetParsed("ExtensionRoleWraithLanternPlace", "Lantern");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleWraithLanternPlace", "Lantern");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Wraith;
     public override float Cooldown
@@ -203,7 +203,7 @@ public sealed class WraithLanternButton : TownOfUsRoleButton<WraithRole>
 
             if (EffectActive && WraithLanternSystem.TryGetActivePosition(player.PlayerId, out var pos))
             {
-                WraithRole.RpcWraithReturnLantern(player, pos);
+                LanternWraithRole.RpcWraithReturnLantern(player, pos);
 
                 Timer = Cooldown;
                 EffectActive = false;
@@ -239,7 +239,7 @@ public sealed class WraithLanternButton : TownOfUsRoleButton<WraithRole>
             return;
         }
 
-        WraithRole.RpcWraithPlaceLantern(player, pos);
+        LanternWraithRole.RpcWraithPlaceLantern(player, pos);
     }
 
     public override void OnEffectEnd()
@@ -249,7 +249,7 @@ public sealed class WraithLanternButton : TownOfUsRoleButton<WraithRole>
         var player = PlayerControl.LocalPlayer;
         if (player != null && WraithLanternSystem.TryGetActivePosition(player.PlayerId, out var pos))
         {
-            WraithRole.RpcWraithBreakLantern(player, pos);
+            LanternWraithRole.RpcWraithBreakLantern(player, pos);
         }
     }
 
@@ -257,12 +257,12 @@ public sealed class WraithLanternButton : TownOfUsRoleButton<WraithRole>
     {
         if (string.IsNullOrEmpty(_placeName))
         {
-            _placeName = TouLocale.GetParsed("ExtensionRoleWraithLanternPlace", "Lantern");
+            _placeName = ExtensionLocale.GetParsed("ExtensionRoleWraithLanternPlace", "Lantern");
         }
 
         if (string.IsNullOrEmpty(_returnName))
         {
-            _returnName = TouLocale.GetParsed("ExtensionRoleWraithLanternReturn", "Return");
+            _returnName = ExtensionLocale.GetParsed("ExtensionRoleWraithLanternReturn", "Return");
         }
     }
 }

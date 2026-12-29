@@ -9,7 +9,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class AstralOptions : AbstractOptionGroup<AstralRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleAstral", "Astral");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleAstral", "Astral");
     public override uint GroupPriority => 5;
 
 

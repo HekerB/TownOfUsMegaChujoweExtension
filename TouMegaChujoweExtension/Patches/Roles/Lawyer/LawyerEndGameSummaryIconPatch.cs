@@ -45,8 +45,10 @@ public static class LawyerEndGameSummaryIconPatch
 
         var tag = $" <b>{TownOfUsColors.Lawyer.ToTextColor()}<size=60%>{Symbol}</size></color></b>";
 
-        foreach (var record in EndGameData.PlayerRecords)
+        var records = EndGameData.PlayerRecords;
+        for (var index = 0; index < records.Count; index++)
         {
+            var record = records[index];
             if (record == null)
             {
                 continue;
@@ -62,7 +64,7 @@ public static class LawyerEndGameSummaryIconPatch
                 continue;
             }
 
-            record.PlayerName += tag;
+            records[index] = record with { PlayerName = record.PlayerName + tag };
         }
     }
 }

@@ -6,9 +6,9 @@ using TownOfUs.Modules.Localization;
 
 namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
-public sealed class WraithOptions : AbstractOptionGroup<WraithRole>
+public sealed class WraithOptions : AbstractOptionGroup<LanternWraithRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleWraith", "Wraith");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleWraith", "Wraith");
 
     [ModdedNumberOption("ExtensionOptionWraithDashCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float DashCooldown { get; set; } = 30f;

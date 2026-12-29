@@ -22,11 +22,11 @@ public sealed class VoodooScheduledCurseModifier(VoodooEffect curseType) : BaseM
             return;
         }
 
-        var message = TouLocale.GetParsed(
+        var message = ExtensionLocale.GetParsed(
             "ExtensionVoodooMuteScheduledAlert",
             "The Voodoo Master has charmed you. Only you know about this curse. During the next meeting you cannot chat, but you can still vote.");
         var title =
-            $"{Palette.ImpostorRed.ToTextColor()}{TouLocale.Get("ExtensionVoodooMuteScheduledTitle", "Voodoo Charm")}</color>";
+            $"{Palette.ImpostorRed.ToTextColor()}{MiraLocaleManager.Get("ExtensionVoodooMuteScheduledTitle", "Voodoo Charm")}</color>";
 
         RoleAlertUtils.ShowRoleAlert(
             $"<b>{Palette.ImpostorRed.ToTextColor()}{message.Replace("\n", " ")}</color></b>",

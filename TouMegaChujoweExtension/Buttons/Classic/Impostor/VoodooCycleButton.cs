@@ -12,7 +12,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Impostor;
 
 public sealed class VoodooCycleButton : TownOfUsRoleButton<VoodooMasterRole>
 {
-    public override string Name => TouLocale.Get("ExtensionRoleVoodooMasterCycle", "Change");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleVoodooMasterCycle", "Change");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => Palette.ImpostorRed;
     public override float Cooldown => 0.5f;

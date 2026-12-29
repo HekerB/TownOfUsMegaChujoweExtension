@@ -42,7 +42,7 @@ public static class LoverChatPatches
             {
                 // Note: AddTeamChat might be in TownOfUs.Utilities.MiscUtils
                 TownOfUs.Utilities.MiscUtils.AddTeamChat(PlayerControl.LocalPlayer.Data,
-                    $"<color=#{TownOfUsColors.Lover.ToHtmlStringRGBA()}>{TouLocale.GetParsed("LoverChatTitle").Replace("<player>", PlayerControl.LocalPlayer.Data.PlayerName)}</color>",
+                    $"<color=#{TownOfUsColors.Lover.ToHtmlStringRGBA()}>{ExtensionLocale.GetParsed("LoverChatTitle").Replace("<player>", PlayerControl.LocalPlayer.Data.PlayerName)}</color>",
                     "You are under control! Your message cannot be sent.", blackoutText: false, bubbleType: BubbleType.Lover, onLeft: false);
             }
             else

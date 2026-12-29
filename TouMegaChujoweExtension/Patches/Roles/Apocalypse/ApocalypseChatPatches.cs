@@ -1,3 +1,4 @@
+using TownOfUs.Modules;
 using MiraAPI.GameOptions;
 using Reactor.Networking.Attributes;
 using TouMegaChujoweExtension.Modules;
@@ -28,7 +29,7 @@ public static class ApocalypseChatPatches
             return;
         }
 
-        var isDeadAndKnows = DeathHandlerModifier.IsFullyDead(localPlayer) &&
+        var isDeadAndKnows = DeathHistoryUtils.IsFullyDead(localPlayer) &&
                              OptionGroupSingleton<TownOfUs.Options.GeneralOptions>.Instance.TheDeadKnow;
         var canSee = player.AmOwner || ApocalypseUtils.IsApocalypsePlayer(localPlayer) || isDeadAndKnows;
         if (!canSee)
@@ -36,7 +37,7 @@ public static class ApocalypseChatPatches
             return;
         }
 
-        var title = $"<color=#{ColorUtility.ToHtmlStringRGBA(TouExtensionColors.Famine)}>{player.Data.PlayerName} ({TouLocale.Get("ExtensionApocalypseChatTitle", "Apocalypse")})</color>";
+        var title = $"<color=#{ColorUtility.ToHtmlStringRGBA(TouExtensionColors.Famine)}>{player.Data.PlayerName} ({MiraLocaleManager.Get("ExtensionApocalypseChatTitle", "Apocalypse")})</color>";
         MiscUtils.AddTeamChat(player.Data, title, text, bubbleType: BubbleType.Other, onLeft: !player.AmOwner);
 
         if (MeetingHud.Instance == null)

@@ -28,8 +28,8 @@ public sealed class AstralPhaseButton : TownOfUsRoleButton<AstralRole>
     private bool _isPhasing;
 
     public override string Name => _isPhasing
-        ? TouLocale.Get("ExtensionRoleAstralMaterialize", "Materialize")
-        : TouLocale.Get("ExtensionRoleAstralPhase", "Phase");
+        ? MiraLocaleManager.Get("ExtensionRoleAstralMaterialize", "Materialize")
+        : MiraLocaleManager.Get("ExtensionRoleAstralPhase", "Phase");
 
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Astral;
@@ -192,8 +192,8 @@ public sealed class AstralPhaseButton : TownOfUsRoleButton<AstralRole>
         }
 
         OverrideName(_isPhasing
-            ? TouLocale.Get("ExtensionRoleAstralMaterialize", "Materialize")
-            : TouLocale.Get("ExtensionRoleAstralPhase", "Phase"));
+            ? MiraLocaleManager.Get("ExtensionRoleAstralMaterialize", "Materialize")
+            : MiraLocaleManager.Get("ExtensionRoleAstralPhase", "Phase"));
 
         if (EffectActive && Timer <= 3f && Button.gameObject.activeInHierarchy)
         {

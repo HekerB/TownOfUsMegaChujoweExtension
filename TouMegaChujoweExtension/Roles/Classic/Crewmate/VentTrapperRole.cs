@@ -20,19 +20,19 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 
-public sealed class TrapperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class VentTrapperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public override bool IsAffectedByComms => false;
 
     public DoomableType DoomHintType => DoomableType.Trickster;
     public string LocaleKey => "Trapper";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Vent Trapper");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     [HideFromIl2Cpp]
@@ -43,8 +43,8 @@ public sealed class TrapperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUs
             return
             [
                 new(
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}Trap", "Trap"),
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}TrapWikiDescription"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Trap", "Trap"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TrapWikiDescription"),
                     TouCrewAssets.TrapSprite)
             ];
         }
@@ -76,7 +76,7 @@ public sealed class TrapperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUs
     [MethodRpc((uint)ExtensionRpc.TrapperPlaceTrap)]
     public static void RpcTrapperPlaceTrap(PlayerControl trapper, int ventId)
     {
-        if (trapper == null || trapper.Data?.Role is not TrapperRole)
+        if (trapper == null || trapper.Data?.Role is not VentTrapperRole)
         {
             return;
         }
@@ -86,8 +86,8 @@ public sealed class TrapperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUs
         if (trapper.AmOwner)
         {
             var vent = Helpers.GetVentById(ventId);
-            var room = vent != null ? MiscUtils.GetRoomName(vent.transform.position) : TouLocale.Get("Unknown", "Unknown");
-            var msg = TouLocale.GetParsed("ExtensionRoleTrapperPlaced", "Trapped a vent in <room>!", new()
+            var room = vent != null ? MiscUtils.GetRoomName(vent.transform.position) : MiraLocaleManager.Get("Unknown", "Unknown");
+            var msg = ExtensionLocale.GetParsed("ExtensionRoleTrapperPlaced", "Trapped a vent in <room>!", new()
             {
                 ["<room>"] = room
             });
@@ -155,8 +155,8 @@ public sealed class TrapperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUs
                 }
             }
 
-            var room = vent != null ? MiscUtils.GetRoomName(vent.transform.position) : TouLocale.Get("Unknown", "Unknown");
-            var msg = TouLocale.GetParsed("ExtensionRoleTrapperTriggered", "Your trap was triggered in <room>!", new()
+            var room = vent != null ? MiscUtils.GetRoomName(vent.transform.position) : MiraLocaleManager.Get("Unknown", "Unknown");
+            var msg = ExtensionLocale.GetParsed("ExtensionRoleTrapperTriggered", "Your trap was triggered in <room>!", new()
             {
                 ["<room>"] = room
             });
@@ -186,8 +186,8 @@ public sealed class TrapperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUs
         Coroutines.Start(MiscUtils.CoFlash(TouExtensionColors.Trapper));
         TouAudio.PlaySound(TouAudio.DiscoveredSound);
 
-        var room = vent != null ? MiscUtils.GetRoomName(vent.transform.position) : TouLocale.Get("Unknown", "Unknown");
-        var msg = TouLocale.GetParsed("ExtensionRoleTrapperCaught", "You were caught in a trap in <room>!", new()
+        var room = vent != null ? MiscUtils.GetRoomName(vent.transform.position) : MiraLocaleManager.Get("Unknown", "Unknown");
+        var msg = ExtensionLocale.GetParsed("ExtensionRoleTrapperCaught", "You were caught in a trap in <room>!", new()
         {
             ["<room>"] = room
         });
@@ -208,17 +208,17 @@ public sealed class TrapperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUs
 
         if (myTraps.Count != 0)
         {
-            stringB.AppendLine(System.Globalization.CultureInfo.InvariantCulture, $"\n<b>{TouLocale.GetParsed("ExtensionRoleTrapperTabHeader", "Active Traps:")}</b>");
+            stringB.AppendLine(System.Globalization.CultureInfo.InvariantCulture, $"\n<b>{ExtensionLocale.GetParsed("ExtensionRoleTrapperTabHeader", "Active Traps:")}</b>");
             var roundsLast = (int)OptionGroupSingleton<TrapperOptions>.Instance.TrapRoundsLast;
             foreach (var trap in myTraps)
             {
                 var vent = Helpers.GetVentById(trap.Key);
-                var room = vent != null ? MiscUtils.GetRoomName(vent.transform.position) : TouLocale.Get("Unknown", "Unknown");
-                var ventLabel = TouLocale.GetParsed("ExtensionRoleTrapperVentLabelTabText", "<room> Vent")
+                var room = vent != null ? MiscUtils.GetRoomName(vent.transform.position) : MiraLocaleManager.Get("Unknown", "Unknown");
+                var ventLabel = ExtensionLocale.GetParsed("ExtensionRoleTrapperVentLabelTabText", "<room> Vent")
                     .Replace("<room>", room);
                 var roundsText = roundsLast <= 0
                     ? string.Empty
-                    : $": {TouLocale.GetParsed("ExtensionRoleTrapperVentRoundsTabText", "<rounds> Round(s) Remaining").Replace("<rounds>", trap.Value.ToString(System.Globalization.CultureInfo.InvariantCulture))}";
+                    : $": {ExtensionLocale.GetParsed("ExtensionRoleTrapperVentRoundsTabText", "<rounds> Round(s) Remaining").Replace("<rounds>", trap.Value.ToString(System.Globalization.CultureInfo.InvariantCulture))}";
                 stringB.AppendLine(System.Globalization.CultureInfo.InvariantCulture, $"<b><size=70%>{ventLabel}{roundsText}</size></b>");
             }
         }

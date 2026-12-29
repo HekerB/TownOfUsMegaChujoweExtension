@@ -1,3 +1,4 @@
+using TownOfUs.Modules;
 using AmongUs.GameOptions;
 using Il2CppInterop.Runtime.Attributes;
 using MiraAPI.GameOptions;
@@ -24,28 +25,28 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
-public sealed class PopeRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class PopeRole(IntPtr cppPtr) : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Fearmonger;
     public string LocaleKey => "Pope";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") +
                MiscUtils.AppendOptionsText(GetType());
     }
 
     [HideFromIl2Cpp]
     public List<CustomButtonWikiDescription> Abilities =>
     [
-        new(TouLocale.GetParsed($"ExtensionRole{LocaleKey}Canonize", "Give Cream Cake"),
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}CanonizeWikiDescription"),
+        new(ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Canonize", "Give Cream Cake"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}CanonizeWikiDescription"),
             TouNeutAssets.ChefServeCakeSprite),
-        new(TouLocale.GetParsed($"ExtensionRole{LocaleKey}Judgement", "Sanctify"),
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}JudgementWikiDescription"),
+        new(ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Judgement", "Sanctify"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}JudgementWikiDescription"),
             TouExtensionNeuAssets.PopeJudgementButtonSprite)
     ];
 
@@ -66,7 +67,7 @@ public sealed class PopeRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole
 
     public void OffsetButtons()
     {
-        var canVent = LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = LocalSettingsTabSingleton<TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var canonize = MiraAPI.Hud.CustomButtonSingleton<PopeCanonizeButton>.Instance;
         var judgement = MiraAPI.Hud.CustomButtonSingleton<PopeJudgementButton>.Instance;
 
@@ -105,7 +106,7 @@ public sealed class PopeRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole
     {
         var stringB = ITownOfUsRole.SetNewTabText(this);
         var alivePlayers = PlayerControl.AllPlayerControls.ToArray()
-            .Where(x => !DeathHandlerModifier.IsFullyDead(x)).ToList();
+            .Where(x => !DeathHistoryUtils.IsFullyDead(x)).ToList();
 
         var canonized = alivePlayers
             .Where(p => p.HasModifier<PopeCanonizedModifier>())
@@ -118,14 +119,14 @@ public sealed class PopeRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole
         if (EveryoneCanonized())
         {
             stringB.Append(TownOfUsPlugin.Culture,
-                $"\n<b>{TouLocale.Get("ExtensionRolePopeTabAllCanonized")}</b>");
+                $"\n<b>{MiraLocaleManager.Get("ExtensionRolePopeTabAllCanonized")}</b>");
         }
         else
         {
             if (canonized.Count > 0)
             {
                 stringB.Append(TownOfUsPlugin.Culture,
-                    $"\n<b>{TouLocale.Get("ExtensionRolePopeTabCanonizedInfo")}</b>");
+                    $"\n<b>{MiraLocaleManager.Get("ExtensionRolePopeTabCanonizedInfo")}</b>");
                 foreach (var player in canonized)
                 {
                     stringB.Append(TownOfUsPlugin.Culture,
@@ -134,7 +135,7 @@ public sealed class PopeRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole
             }
 
             stringB.Append(TownOfUsPlugin.Culture,
-                $"\n\n<b>{TouLocale.GetParsed("ExtensionRolePopeTabCounter").Replace("<count>", $"{uncanonized.Count}")}</b>");
+                $"\n\n<b>{ExtensionLocale.GetParsed("ExtensionRolePopeTabCounter").Replace("<count>", $"{uncanonized.Count}")}</b>");
         }
 
         return stringB;

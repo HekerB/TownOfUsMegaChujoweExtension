@@ -32,21 +32,21 @@ using TouMegaChujoweExtension.Buttons.Classic.Impostor;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 
-public sealed class SpeedyRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class SpeedyRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Trickster;
 
     public string LocaleKey => "Speedy";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
-    public string RoleDescription => TouLocale.Get($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}");
+    public string RoleDescription => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     [HideFromIl2Cpp]
     public int KillsCount { get; set; } = 0;
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     public Color RoleColor => TouExtensionColors.Speedy;
@@ -61,11 +61,12 @@ public sealed class SpeedyRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsR
         OptionsScreenshot = TouExtensionBanners.SpeedyBanner
     };
 
+    [HideFromIl2Cpp]
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}Accelerate", "Accelerate"),
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}AccelerateWikiDescription"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Accelerate", "Accelerate"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}AccelerateWikiDescription"),
             TouImpAssets.SprintSprite)
     ];
 

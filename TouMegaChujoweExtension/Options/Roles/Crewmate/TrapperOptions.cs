@@ -6,9 +6,9 @@ using TownOfUs.Modules.Localization;
 
 namespace TouMegaChujoweExtension.Options.Roles.Crewmate;
 
-public sealed class TrapperOptions : AbstractOptionGroup<TrapperRole>
+public sealed class TrapperOptions : AbstractOptionGroup<VentTrapperRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleTrapper", "Trapper");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleTrapper", "Trapper");
 
     [ModdedNumberOption("ExtensionOptionTrapperTrapCooldown", 1f, 60f, 1f, MiraNumberSuffixes.Seconds)]
     public float TrapCooldown { get; set; } = 25f;
@@ -16,12 +16,10 @@ public sealed class TrapperOptions : AbstractOptionGroup<TrapperRole>
     [ModdedNumberOption("ExtensionOptionTrapperMaxTraps", 0f, 15f, 1f, MiraNumberSuffixes.None, "0", true)]
     public float MaxTraps { get; set; } = 3f;
 
-    [ModdedEnumOption("ExtensionOptionTrapperTrapTargets", typeof(VentTrapTargets),
-        ["ExtensionOptionTrapperTrapTargetsEnumImpostors", "ExtensionOptionTrapperTrapTargetsEnumImpostorsAndNeutrals", "ExtensionOptionTrapperTrapTargetsEnumAll"])]
+    [ModdedEnumOption<VentTrapTargets>("ExtensionOptionTrapperTrapTargets", allowedValues: null, values: ["ExtensionOptionTrapperTrapTargetsEnumImpostors", "ExtensionOptionTrapperTrapTargetsEnumImpostorsAndNeutrals", "ExtensionOptionTrapperTrapTargetsEnumAll"])]
     public VentTrapTargets TrapTargets { get; set; } = VentTrapTargets.ImpostorsAndNeutrals;
 
-    [ModdedEnumOption("ExtensionOptionTrapperArrowTarget", typeof(TrapperArrowTarget),
-        ["ExtensionOptionTrapperArrowTargetEnumVent", "ExtensionOptionTrapperArrowTargetEnumPerson"])]
+    [ModdedEnumOption<TrapperArrowTarget>("ExtensionOptionTrapperArrowTarget", allowedValues: null, values: ["ExtensionOptionTrapperArrowTargetEnumVent", "ExtensionOptionTrapperArrowTargetEnumPerson"])]
     public TrapperArrowTarget ArrowTarget { get; set; } = TrapperArrowTarget.Vent;
 
     [ModdedNumberOption("ExtensionOptionTrapperTrappeduration", 0.5f, 15f, 0.5f, MiraNumberSuffixes.Seconds)]

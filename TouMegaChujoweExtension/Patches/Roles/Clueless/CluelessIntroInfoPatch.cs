@@ -38,7 +38,7 @@ public static class CluelessIntroInfoPatch
 
             if (modifierText != null)
             {
-                var introBlurb = TouLocale.GetParsed("ExtensionModifierCluelessIntroBlurb");
+                var introBlurb = ExtensionLocale.GetParsed("ExtensionModifierCluelessIntroBlurb");
                 modifierText.text = $"<size={uniModifier.IntroSize}>{introBlurb}</size>";
                 modifierText.color = MiscUtils.GetModifierColour(uniModifier);
             }

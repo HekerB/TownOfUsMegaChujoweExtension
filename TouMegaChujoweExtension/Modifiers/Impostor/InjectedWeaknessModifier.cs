@@ -70,7 +70,7 @@ public sealed class InjectedWeaknessModifier : TimedModifier, IVisualAppearance,
 
     public string GetEffectDescription()
     {
-        return TouLocale.GetParsed("ExtensionInjectorEffectDescriptionWeakness", "0.6x speed");
+        return ExtensionLocale.GetParsed("ExtensionInjectorEffectDescriptionWeakness", "0.6x speed");
     }
 }
 

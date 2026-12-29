@@ -7,7 +7,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Neutral;
 
 public sealed class BerserkerOptions : AbstractOptionGroup<BerserkerRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleBerserker", "Berserker");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleBerserker", "Berserker");
 
     [ModdedNumberOption("ExtensionOptionBerserkerInstantWarChance", 0f, 100f, 5f, MiraNumberSuffixes.Percent)]
     public float InstantWarChance { get; set; } = 0f;
@@ -24,8 +24,7 @@ public sealed class BerserkerOptions : AbstractOptionGroup<BerserkerRole>
     [ModdedToggleOption("ExtensionOptionBerserkerAnnounceWar")]
     public bool AnnounceWarTransformation { get; set; } = true;
 
-    [ModdedEnumOption("ExtensionOptionBerserkerWhoCanVent", typeof(BerserkerVentMode),
-        ["ExtensionOptionBerserkerWhoCanVentNoOne",
+    [ModdedEnumOption<BerserkerVentMode>("ExtensionOptionBerserkerWhoCanVent", allowedValues: null, values: ["ExtensionOptionBerserkerWhoCanVentNoOne",
          "ExtensionOptionBerserkerWhoCanVentBerserker",
          "ExtensionOptionBerserkerWhoCanVentWar",
          "ExtensionOptionBerserkerWhoCanVentBoth"])]

@@ -18,13 +18,13 @@ namespace TouMegaChujoweExtension.Patches.Draft;
 [HarmonyPatch(typeof(RoleListHoverComponent), nameof(RoleListHoverComponent.Update))]
 public static class DraftRoleListHoverPatch
 {
-    private static readonly FieldInfo TooltipInfoRolesField =
+    private static readonly FieldInfo? TooltipInfoRolesField =
         typeof(BucketTooltipData.TooltipInfo).GetField("Roles", BindingFlags.NonPublic | BindingFlags.Instance);
 
     private static BucketTooltipData.RoleEntry[] GetRoles(BucketTooltipData.TooltipInfo info)
     {
         if (TooltipInfoRolesField == null) return [];
-        return (BucketTooltipData.RoleEntry[])TooltipInfoRolesField.GetValue(info);
+        return TooltipInfoRolesField.GetValue(info) as BucketTooltipData.RoleEntry[] ?? [];
     }
 
     private static readonly AccessTools.FieldRef<RoleListHoverComponent, int> LastLineRef =
@@ -68,7 +68,7 @@ public static class DraftRoleListHoverPatch
     private static void UpdateTooltipLinks(RoleListHoverComponent instance) => UpdateTooltipLinksMethod.Invoke(instance, null);
     private static int GetLineUnderMouse(RoleListHoverComponent instance)
     {
-        return (int)GetLineUnderMouseMethod.Invoke(instance, null);
+        return GetLineUnderMouseMethod.Invoke(instance, null) is int line ? line : -1;
     }
 
     private static void RestoreRoleListText(RoleListHoverComponent instance) => RestoreRoleListTextMethod.Invoke(instance, null);
@@ -337,13 +337,13 @@ public static class BuildTooltipTextPatch
 {
     private static readonly Dictionary<string, string> RoleDisplayNameCache = [];
 
-    private static readonly FieldInfo TooltipInfoRolesField =
+    private static readonly FieldInfo? TooltipInfoRolesField =
         typeof(BucketTooltipData.TooltipInfo).GetField("Roles", BindingFlags.NonPublic | BindingFlags.Instance);
 
     private static BucketTooltipData.RoleEntry[] GetRoles(BucketTooltipData.TooltipInfo info)
     {
         if (TooltipInfoRolesField == null) return [];
-        return (BucketTooltipData.RoleEntry[])TooltipInfoRolesField.GetValue(info);
+        return TooltipInfoRolesField.GetValue(info) as BucketTooltipData.RoleEntry[] ?? [];
     }
 
     [HarmonyPrefix]

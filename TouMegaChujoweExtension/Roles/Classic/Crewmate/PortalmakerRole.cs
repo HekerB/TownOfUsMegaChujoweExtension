@@ -22,14 +22,14 @@ using MiraAPI.Hud;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 
-public sealed class PortalmakerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class PortalmakerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Trickster;
 
     public string LocaleKey => "Portalmaker";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Portalmaker");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Portalmaker");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
     public Color RoleColor => TouExtensionColors.Portalmaker;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmateSupport;
@@ -46,18 +46,18 @@ public sealed class PortalmakerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITown
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.Get("ExtensionRolePortalmakerPlace", "Place Portal"),
-            TouLocale.GetParsed("ExtensionRolePortalmakerPlaceWikiDescription"),
+            MiraLocaleManager.Get("ExtensionRolePortalmakerPlace", "Place Portal"),
+            ExtensionLocale.GetParsed("ExtensionRolePortalmakerPlaceWikiDescription"),
             TouExtensionCrewAssets.PortalPlaceButtonSprite),
         new(
-            TouLocale.Get("ExtensionRolePortalmakerTeleport", "Teleport"),
-            TouLocale.GetParsed("ExtensionRolePortalmakerTeleportWikiDescription"),
+            MiraLocaleManager.Get("ExtensionRolePortalmakerTeleport", "Teleport"),
+            ExtensionLocale.GetParsed("ExtensionRolePortalmakerTeleportWikiDescription"),
             TouExtensionCrewAssets.PortalSprite)
     ];
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     public override void Initialize(PlayerControl player)

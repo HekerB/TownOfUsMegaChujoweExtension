@@ -24,7 +24,7 @@ using UnityEngine;
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
 public sealed class InnocentRole(IntPtr cppPtr)
-    : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable, ICrewVariant, IGuessable, IContinuesGame
+    : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable, ICrewVariant, IGuessable, IContinuesGame
 {
     public static Dictionary<byte, InnocentRole> ActiveInnocents { get; } = [];
     public byte? TauntedKillerId { get; set; }
@@ -34,21 +34,22 @@ public sealed class InnocentRole(IntPtr cppPtr)
     public bool AwaitingNextMeetingExile { get; set; }
     public bool WinWindowExpired { get; set; }
     public bool TransformWhenTauntResolved { get; set; }
+    [HideFromIl2Cpp]
     public HashSet<byte> LastTauntVoters { get; } = [];
 
     public DoomableType DoomHintType => DoomableType.Trickster;
     public RoleBehaviour CrewVariant => RoleManager.Instance.GetRole((RoleTypes)RoleId.Get<EngineerTouRole>());
     public bool CanBeGuessed => true;
     public string LocaleKey => "Innocent";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Innocent");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
-    public string GetAdvancedDescription() => TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Innocent");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string GetAdvancedDescription() => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     public Color RoleColor => TouExtensionColors.Innocent;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
     public RoleAlignment RoleAlignment => RoleAlignment.NeutralEvil;
     public bool HasImpostorVision => false;
-    public bool ContinuesGame => TargetVoted && OptionGroupSingleton<InnocentOptions>.Instance.AfterWin.Value != (int)InnocentAfterWin.EndGame;
+    public bool ContinuesGame => TargetVoted && OptionGroupSingleton<InnocentOptions>.Instance.AfterWin.Value != InnocentAfterWin.EndGame;
 
     public CustomRoleConfiguration Configuration => new(this)
     {
@@ -65,8 +66,8 @@ public sealed class InnocentRole(IntPtr cppPtr)
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}Taunt", "Taunt"),
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}TauntWikiDescription"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Taunt", "Taunt"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TauntWikiDescription"),
             TouNeutAssets.JesterHauntSprite)
     ];
 
@@ -75,7 +76,7 @@ public sealed class InnocentRole(IntPtr cppPtr)
         if (playerControl != PlayerControl.LocalPlayer) return;
 
         var task = PlayerTask.GetOrCreateTask<ImportantTextTask>(playerControl, 0);
-        task.Text = $"{TownOfUsColors.Neutral.ToTextColor()}{TouLocale.GetParsed("NeutralEvilTaskHeader")}</color>";
+        task.Text = $"{TownOfUsColors.Neutral.ToTextColor()}{ExtensionLocale.GetParsed("NeutralEvilTaskHeader")}</color>";
         task.name = "NeutralRoleText";
     }
 
@@ -94,7 +95,7 @@ public sealed class InnocentRole(IntPtr cppPtr)
 
         if (!Player.HasModifier<BasicGhostModifier>() &&
             TargetVoted &&
-            OptionGroupSingleton<InnocentOptions>.Instance.AfterWin.Value == (int)InnocentAfterWin.Nothing)
+            OptionGroupSingleton<InnocentOptions>.Instance.AfterWin.Value == InnocentAfterWin.Nothing)
         {
             Player.AddModifier<BasicGhostModifier>();
         }
@@ -110,7 +111,7 @@ public sealed class InnocentRole(IntPtr cppPtr)
 
     public bool WinConditionMet()
     {
-        if (OptionGroupSingleton<InnocentOptions>.Instance.AfterWin.Value != (int)InnocentAfterWin.EndGame)
+        if (OptionGroupSingleton<InnocentOptions>.Instance.AfterWin.Value != InnocentAfterWin.EndGame)
         {
             return false;
         }
@@ -168,7 +169,7 @@ public sealed class InnocentRole(IntPtr cppPtr)
 
     private static ushort GetTransformRoleType()
     {
-        var option = (InnocentTransformRole)OptionGroupSingleton<InnocentOptions>.Instance.TransformAfterTauntsInto.Value;
+        var option = OptionGroupSingleton<InnocentOptions>.Instance.TransformAfterTauntsInto.Value;
         return option switch
         {
             InnocentTransformRole.Amnesiac => RoleId.Get<AmnesiacRole>(),

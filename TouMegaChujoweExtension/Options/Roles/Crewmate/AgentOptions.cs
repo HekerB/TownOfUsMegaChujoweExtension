@@ -16,7 +16,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Crewmate
 
     public sealed class AgentOptions : AbstractOptionGroup<AgentRole>
     {
-        public override string GroupName => TouLocale.Get("ExtensionRoleAgent", "Agent");
+        public override string GroupName => MiraLocaleManager.Get("ExtensionRoleAgent", "Agent");
 
         private static readonly string[] AgentAppearanceNames =
         [
@@ -25,7 +25,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Crewmate
         ];
 
         public ModdedEnumOption<AgentAppearance> AppearsAs { get; } =
-            new("ExtensionOptionAgentAppearsAs", AgentAppearance.Crewpostor, AgentAppearanceNames);
+            new("ExtensionOptionAgentAppearsAs", AgentAppearance.Crewpostor, allowedValues: null, values: AgentAppearanceNames);
 
         [ModdedToggleOption("ExtensionOptionAgentCanVent")]
         public bool CanVent { get; set; } = false;

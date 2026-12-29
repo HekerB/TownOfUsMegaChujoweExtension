@@ -130,8 +130,8 @@ public static class MayorVoteCountPatch
             }
 
             string info = "";
-            var formatKnighted = TouLocale.Get("ExtensionMeetingPresidentBankInfoKnighted");
-            var formatNormal = TouLocale.Get("ExtensionMeetingPresidentBankInfo");
+            var formatKnighted = MiraLocaleManager.Get("ExtensionMeetingPresidentBankInfoKnighted");
+            var formatNormal = MiraLocaleManager.Get("ExtensionMeetingPresidentBankInfo");
 
             var colorTag = TouExtensionColors.President.ToTextColor();
             if (knightBonus > 0 && !string.IsNullOrEmpty(formatKnighted))

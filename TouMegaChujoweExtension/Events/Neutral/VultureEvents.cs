@@ -11,6 +11,7 @@ using TownOfUs.Utilities;
 
 namespace TouMegaChujoweExtension.Events.Neutral;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class VultureEvents
 {
     [RegisterEvent]
@@ -26,7 +27,7 @@ public static class VultureEvents
             if (role.IsWinConditionImpossible())
             {
                 var options = OptionGroupSingleton<VultureOptions>.Instance;
-                var roleType = ((BecomeOptions)options.OnLoseBecomes.Value) switch
+                var roleType = (options.OnLoseBecomes.Value) switch
                 {
                     BecomeOptions.Crew => (ushort)RoleTypes.Crewmate,
                     BecomeOptions.Jester => RoleId.Get<JesterRole>(),

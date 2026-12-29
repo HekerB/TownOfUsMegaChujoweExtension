@@ -16,7 +16,7 @@ public sealed class CharlatanConcealButton : TownOfUsRoleButton<CharlatanRole, D
 {
     private bool _isChanneling;
 
-    public override string Name => TouLocale.GetParsed("ExtensionRoleCharlatanConceal", "Conceal");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleCharlatanConceal", "Conceal");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Charlatan;
     public override float Cooldown

@@ -21,7 +21,7 @@ public sealed class GunGameModifier : BaseModifier, ICachedRole
                            PlayerControl.LocalPlayer.IsImpostor() ||
                            FairyRole.FairySeesRoleVisibilityFlag(Player);
 
-    public CacheRoleGuess GuessMode => (CacheRoleGuess)OptionGroupSingleton<GunGameOptions>.Instance.GunGameGuess.Value;
+    public CacheRoleGuess GuessMode => OptionGroupSingleton<GunGameOptions>.Instance.GunGameGuess.Value;
 
     public RoleBehaviour CachedRole => RoleManager.Instance.GetRole((RoleTypes)RoleId.Get<TouMegaChujoweExtension.Roles.Classic.Impostor.GunGameRole>());
 

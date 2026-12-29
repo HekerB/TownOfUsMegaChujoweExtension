@@ -26,20 +26,20 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
-public sealed class ShroudRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class ShroudRole(IntPtr cppPtr) : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public override void SpawnTaskHeader(PlayerControl playerControl)
     {
         if (playerControl != PlayerControl.LocalPlayer) return;
         var task = PlayerTask.GetOrCreateTask<ImportantTextTask>(playerControl, 0);
-        task.Text = $"{TownOfUsColors.Neutral.ToTextColor()}{TouLocale.GetParsed("NeutralKillingTaskHeader")}</color>";
+        task.Text = $"{TownOfUsColors.Neutral.ToTextColor()}{ExtensionLocale.GetParsed("NeutralKillingTaskHeader")}</color>";
     }
 
     public DoomableType DoomHintType => DoomableType.Relentless;
     public string LocaleKey => "Shroud";
-    public string RoleName => TouLocale.GetParsed("ExtensionRoleShroud");
-    public string RoleDescription => TouLocale.GetParsed("ExtensionRoleShroudIntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed("ExtensionRoleShroudTabDescription");
+    public string RoleName => ExtensionLocale.GetParsed("ExtensionRoleShroud");
+    public string RoleDescription => ExtensionLocale.GetParsed("ExtensionRoleShroudIntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed("ExtensionRoleShroudTabDescription");
 
     public string GetAdvancedDescription() => RoleLongDescription + MiscUtils.AppendOptionsText(GetType());
 
@@ -47,8 +47,8 @@ public sealed class ShroudRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
     public List<CustomButtonWikiDescription> Abilities => new()
     {
         new(
-            TouLocale.GetParsed("ExtensionRoleShroudAbility"),
-            TouLocale.GetParsed("ExtensionRoleShroudAbilityWikiDescription"),
+            ExtensionLocale.GetParsed("ExtensionRoleShroudAbility"),
+            ExtensionLocale.GetParsed("ExtensionRoleShroudAbilityWikiDescription"),
             TouExtensionNeuAssets.ShroudAbilitySprite)
     };
 
@@ -88,7 +88,7 @@ public sealed class ShroudRole(IntPtr cppPtr) : NeutralRole(cppPtr), ITownOfUsRo
         var shrouded = GetCurrentShroudedPlayer();
         if (shrouded != null)
         {
-            sb.Append($"\n<b>{TouLocale.GetParsed("ExtensionRoleShroudShroudedPlayer")}:</b>");
+            sb.Append($"\n<b>{ExtensionLocale.GetParsed("ExtensionRoleShroudShroudedPlayer")}:</b>");
             sb.Append($"\n{Color.white.ToTextColor()}{shrouded.Data.PlayerName}</color>");
         }
         return sb;
@@ -106,7 +106,7 @@ public bool WinConditionMet()
 
     public void OffsetButtons()
     {
-        var canVent = OptionGroupSingleton<ShroudOptions>.Instance.CanVent || LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = OptionGroupSingleton<ShroudOptions>.Instance.CanVent || LocalSettingsTabSingleton<TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var ability = MiraAPI.Hud.CustomButtonSingleton<ShroudAbilityButton>.Instance;
         var kill = MiraAPI.Hud.CustomButtonSingleton<ShroudKillButton>.Instance;
         

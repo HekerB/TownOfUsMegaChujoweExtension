@@ -11,9 +11,8 @@ namespace TouMegaChujoweExtension.Options.Roles.Crewmate;
 
 public sealed class TimeLordExtensionOptions : AbstractOptionGroup
 {
-    public override string GroupName => TownOfUs.Modules.Localization.TouLocale.Get("TOUMCEBetterRolePrefix") + TownOfUs.Modules.Localization.TouLocale.Get("Time Lord");
+    public override string GroupName => MiraLocaleManager.Get("TOUMCEBetterRolePrefix") + MiraLocaleManager.Get("Time Lord");
     public override Color GroupColor => TownOfUsColors.TimeLord;
-    public override bool ShowInModifiersMenu => false;
     public override MenuCategory ParentMenu => MenuCategory.CustomOne;
     public override uint GroupPriority => 107;
 

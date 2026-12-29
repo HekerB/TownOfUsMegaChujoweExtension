@@ -59,7 +59,7 @@ public sealed class InjectedRegenerationModifier : TimedModifier, IInjectedModif
 
     public string GetEffectDescription()
     {
-        return TouLocale.GetParsed("ExtensionInjectorEffectDescriptionRegeneration", "Reduced cooldowns");
+        return ExtensionLocale.GetParsed("ExtensionInjectorEffectDescriptionRegeneration", "Reduced cooldowns");
     }
 }
 

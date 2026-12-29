@@ -19,6 +19,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Events;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class SpitefulEvents
 {
     private static readonly Dictionary<byte, HashSet<byte>> SpitefulVoters = [];
@@ -46,67 +47,6 @@ public static class SpitefulEvents
     public static void RoundStartEventHandler(RoundStartEvent @event)
     {
         SpitefulVoters.Clear();
-
-        var localPlayer = PlayerControl.LocalPlayer;
-        if (localPlayer == null || localPlayer.HasDied() || !localPlayer.AmOwner)
-        {
-            return;
-        }
-
-        var mod = localPlayer.GetModifier<SpitefulEffectModifier>();
-        if (mod == null || mod.EffectType != SpitefulEffectType.IncreasedCooldowns)
-        {
-            return;
-        }
-
-        Coroutines.Start(CoFixSpitefulCooldowns(localPlayer));
-    }
-
-    private static IEnumerator CoFixSpitefulCooldowns(PlayerControl player)
-    {
-        while (MeetingHud.Instance != null || ExileController.Instance != null)
-        {
-            yield return null;
-        }
-
-        yield return new WaitForSeconds(0.1f);
-
-        if (player == null || player.HasDied() || !player.AmOwner)
-        {
-            yield break;
-        }
-
-        var currentMod = player.GetModifier<SpitefulEffectModifier>();
-        if (currentMod == null || currentMod.EffectType != SpitefulEffectType.IncreasedCooldowns)
-        {
-            yield break;
-        }
-
-        var role = player.Data?.Role;
-        if (role == null)
-        {
-            yield break;
-        }
-
-        foreach (var button in CustomButtonManager.Buttons)
-        {
-            if (button == null)
-            {
-                continue;
-            }
-
-            if (!button.Enabled(role))
-            {
-                continue;
-            }
-
-            button.EffectActive = false;
-            
-            float baseCooldown = button.Cooldown;
-            float multiplier = currentMod.CooldownMultiplier;
-            float multipliedCooldown = baseCooldown * multiplier;
-            button.Timer = multipliedCooldown;
-        }
     }
 
     [RegisterEvent]
@@ -172,7 +112,7 @@ public static class SpitefulEvents
         var impact = options.SpitefulImpact.Value;
 
         var effectDescription = GetEffectDescription(effectType, impact);
-        var spitefulName = TouLocale.Get("ExtensionModifierSpiteful");
+        var spitefulName = MiraLocaleManager.Get("ExtensionModifierSpiteful");
         var spitefulColor = (Color)new Color32(255, 100, 0, 255);
 
         var exiledName = exiled.Data.PlayerName;
@@ -224,7 +164,7 @@ public static class SpitefulEvents
 
         if (voter.AmOwner)
         {
-            var notificationText = TouLocale.GetParsed(
+            var notificationText = ExtensionLocale.GetParsed(
                 "ExtensionModifierSpitefulVoterNotification",
                 $"<b>The player you voted for was {spitefulColor.ToTextColor()}{spitefulName}</color>!</b>{Environment.NewLine}<color=#{spitefulColor.ToHtmlStringRGBA()}>{effectDescription}</color>",
                 new Dictionary<string, string>
@@ -248,15 +188,15 @@ public static class SpitefulEvents
         var impactPercent = (int)impact;
         return effectType switch
         {
-            SpitefulEffectType.LowerVision => TouLocale.GetParsed(
+            SpitefulEffectType.LowerVision => ExtensionLocale.GetParsed(
                 "ExtensionModifierSpitefulEffectLowerVisionDescription",
                 $"Your vision is reduced by {impactPercent}%",
                 new Dictionary<string, string> { { "<impact>", impactPercent.ToString(System.Globalization.CultureInfo.InvariantCulture) } }),
-            SpitefulEffectType.Slowness => TouLocale.GetParsed(
+            SpitefulEffectType.Slowness => ExtensionLocale.GetParsed(
                 "ExtensionModifierSpitefulEffectSlownessDescription",
                 $"Your speed is reduced by {impactPercent}%",
                 new Dictionary<string, string> { { "<impact>", impactPercent.ToString(System.Globalization.CultureInfo.InvariantCulture) } }),
-            SpitefulEffectType.IncreasedCooldowns => TouLocale.GetParsed(
+            SpitefulEffectType.IncreasedCooldowns => ExtensionLocale.GetParsed(
                 "ExtensionModifierSpitefulEffectIncreasedCooldownsDescription",
                 $"Your ability cooldowns are increased by {impactPercent}%",
                 new Dictionary<string, string> { { "<impact>", impactPercent.ToString(System.Globalization.CultureInfo.InvariantCulture) } }),

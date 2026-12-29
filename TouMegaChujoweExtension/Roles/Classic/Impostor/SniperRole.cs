@@ -20,17 +20,17 @@ using TouMegaChujoweExtension.Networking;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 
-public sealed class SniperRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class SniperRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Death;
     public string LocaleKey => "Sniper";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Sniper");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Sniper");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     public Color RoleColor => Palette.ImpostorRed;
@@ -49,8 +49,8 @@ public sealed class SniperRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsR
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}Shoot", "Shoot"),
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}ShootWikiDescription"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Shoot", "Shoot"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}ShootWikiDescription"),
             TouExtensionImpAssets.SniperShootButtonSprite)
     ];
 

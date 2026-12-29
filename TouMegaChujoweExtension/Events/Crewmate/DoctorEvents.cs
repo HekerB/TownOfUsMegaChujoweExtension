@@ -25,6 +25,7 @@ using TownOfUs.Modifiers;
 
 namespace TouMegaChujoweExtension.Events.Crewmate;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class DoctorEvents
 {
     private static readonly Dictionary<byte, List<PendingInject>> PendingInjects = [];
@@ -211,7 +212,7 @@ public static class DoctorEvents
             return;
         }
 
-        var baseMessage = TouLocale.GetParsed(notificationKey, notificationKey);
+        var baseMessage = ExtensionLocale.GetParsed(notificationKey, notificationKey);
         var message = string.IsNullOrEmpty(effectDescription) ? baseMessage : $"{baseMessage} ({effectDescription})";
         var doctorColor = ColorUtility.ToHtmlStringRGBA(TouExtensionColors.Doctor);
         var notif = Helpers.CreateAndShowNotification(

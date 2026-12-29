@@ -8,6 +8,7 @@ using TownOfUs.Roles.Neutral;
 
 namespace TouMegaChujoweExtension.Patches.BugFixes;
 
+[MiraAPI.Events.RegisterEventContainer]
 public class LegacyGuessAnimationPatch
 {
     [RegisterEvent]

@@ -26,7 +26,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Neutral;
 
 public sealed class PelicanSwallowButton : TownOfUsRoleButton<PelicanRole, PlayerControl>, IDiseaseableButton
 {
-    public override string Name => TouLocale.GetParsed("ExtensionRolePelicanSwallow", "Swallow");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRolePelicanSwallow", "Swallow");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Pelican;
     public override float Cooldown => Math.Clamp(

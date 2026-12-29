@@ -10,9 +10,8 @@ namespace TouMegaChujoweExtension.Options.Roles.Neutral;
 
 public sealed class ForetellerExtensionOptions : AbstractOptionGroup
 {
-    public override string GroupName => TouLocale.Get("TOUMCEBetterRolePrefix") + TouLocale.Get("TouRoleDoomsayer", "Foreteller");
+    public override string GroupName => MiraLocaleManager.Get("TOUMCEBetterRolePrefix") + MiraLocaleManager.Get("TouRoleDoomsayer", "Foreteller");
     public override Color GroupColor => TownOfUsColors.Doomsayer;
-    public override bool ShowInModifiersMenu => false;
     public override MenuCategory ParentMenu => MenuCategory.CustomOne;
     public override uint GroupPriority => 103;
 

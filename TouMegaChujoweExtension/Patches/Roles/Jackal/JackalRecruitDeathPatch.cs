@@ -42,7 +42,7 @@ public static class JackalRecruitDeathPatch
                     {
                         try
                         {
-                            string alertMsg = string.Format(System.Globalization.CultureInfo.InvariantCulture, TouLocale.Get("ExtensionJackalSidekickDiedAlert"), __instance.Data.PlayerName ?? "Recruit");
+                            string alertMsg = string.Format(System.Globalization.CultureInfo.InvariantCulture, MiraLocaleManager.Get("ExtensionJackalSidekickDiedAlert"), __instance.Data.PlayerName ?? "Recruit");
                             var notification = Helpers.CreateAndShowNotification(
                                 alertMsg, 
                                 TouExtensionColors.Jackal, 

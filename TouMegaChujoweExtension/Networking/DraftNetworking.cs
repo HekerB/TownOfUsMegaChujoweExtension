@@ -122,6 +122,17 @@ public static class DraftNetworking
 
     public static void SendPick(byte playerId, ushort roleId)
     {
+        if (AmongUsClient.Instance.AmHost)
+        {
+            CommitPick(playerId, roleId);
+            return;
+        }
+
+        if (PlayerControl.LocalPlayer == null || PlayerControl.LocalPlayer.PlayerId != playerId)
+        {
+            return;
+        }
+
         var writer = AmongUsClient.Instance.StartRpcImmediately(
             PlayerControl.LocalPlayer.NetId,
             (byte)ExtensionRpc.DraftPick,
@@ -131,12 +142,33 @@ public static class DraftNetworking
         writer.Write(roleId);
 
         AmongUsClient.Instance.FinishRpcImmediately(writer);
+    }
 
+    public static void CommitPick(byte playerId, ushort roleId)
+    {
+        if (!AmongUsClient.Instance.AmHost || !DraftSystem.IsValidPick(playerId, roleId))
+        {
+            return;
+        }
+
+        var writer = AmongUsClient.Instance.StartRpcImmediately(
+            PlayerControl.LocalPlayer.NetId,
+            (byte)ExtensionRpc.DraftPickOrder,
+            SendOption.Reliable, -1);
+
+        writer.Write(playerId);
+        writer.Write(roleId);
+        AmongUsClient.Instance.FinishRpcImmediately(writer);
         ReceivePick(playerId, roleId);
     }
 
     public static void ReceivePick(byte playerId, ushort roleId)
     {
+        if (!DraftSystem.IsRunning || DraftSystem.CurrentPicker != playerId)
+        {
+            return;
+        }
+
         DraftSystem.RegisterPick(playerId, roleId);
 
         DraftLobbyPatch.OnPickReceived(playerId, roleId);

@@ -16,7 +16,7 @@ public sealed class HackerDownloadButton : TownOfUsRoleButton<HackerRole>
     private float _lastDisplayNameUpdate;
     private string _cachedDisplayName = string.Empty;
     private const float DisplayNameUpdateInterval = 0.25f;
-    public override string Name => TouLocale.GetParsed("ExtensionRoleHackerDownload", "Download");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleHackerDownload", "Download");
 
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Hacker;
@@ -186,7 +186,7 @@ public sealed class HackerDownloadButton : TownOfUsRoleButton<HackerRole>
 
     private static string BuildDisplayName(PlayerControl player)
     {
-        var baseName = TouLocale.GetParsed("ExtensionRoleHackerDownload", "Download");
+        var baseName = ExtensionLocale.GetParsed("ExtensionRoleHackerDownload", "Download");
         var locked = HackerSystem.GetLockedSource(player.PlayerId);
         var suffix = locked != HackerInfoSource.None ? locked.ToString() : string.Empty;
 

@@ -12,7 +12,7 @@ namespace TouMegaChujoweExtension.Modifiers.Crewmate;
 
 public sealed class DoctorCanVentModifier : TimedModifier, IWikiDiscoverable
 {
-    public override string ModifierName => TouLocale.Get("ExtensionModifierDoctorCanVent", "Doctor (Can Vent)");
+    public override string ModifierName => MiraLocaleManager.Get("ExtensionModifierDoctorCanVent", "Doctor (Can Vent)");
     public override bool HideOnUi => true;
     public override LoadableAsset<Sprite>? ModifierIcon => null;
 

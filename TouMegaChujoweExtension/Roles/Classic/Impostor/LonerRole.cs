@@ -31,7 +31,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 
-public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable, ITraitorIgnore
+public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable, ITraitorIgnore
 {
     private static readonly HashSet<byte> RecruitedLoners = [];
     private static readonly HashSet<byte> MutatedLoners = [];
@@ -54,7 +54,7 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
         typeof(SniperRole),
         typeof(SpeedyRole),
         typeof(WitchRole),
-        typeof(WraithRole),
+        typeof(LanternWraithRole),
         typeof(TownOfUs.Roles.Impostor.AmbassadorRole),
         typeof(TownOfUs.Roles.Impostor.AmbusherRole),
         typeof(TownOfUs.Roles.Impostor.BlackmailerRole),
@@ -80,9 +80,9 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
     public DoomableType DoomHintType => DoomableType.Trickster;
     public bool IsIgnored => true;
     public string LocaleKey => "Loner";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Loner");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Loner");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public Color RoleColor => Palette.ImpostorRed;
     public ModdedRoleTeams Team => ModdedRoleTeams.Impostor;
@@ -103,7 +103,7 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     [HideFromIl2Cpp]
@@ -121,7 +121,7 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
             ? Mathf.Clamp(CurrentKillCount.GetValueOrDefault(Player.PlayerId), 0, needed)
             : 0;
 
-        stringB.AppendLine("<b>" + TouLocale.GetParsed("ExtensionRoleLonerTabKillsAfterRecruit", "Kills After Recruit: {0} / {1}")
+        stringB.AppendLine("<b>" + ExtensionLocale.GetParsed("ExtensionRoleLonerTabKillsAfterRecruit", "Kills After Recruit: {0} / {1}")
             .Replace("{0}", done.ToString())
             .Replace("{1}", needed.ToString()) + "</b>");
         return stringB;
@@ -190,7 +190,7 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
         foreach (var player in PlayerControl.AllPlayerControls)
         {
             var role = player?.GetRoleWhenAlive();
-            if (IsTrackedImpostorRole(role))
+            if (role != null && IsTrackedImpostorRole(role))
             {
                 UsedImpostorRoleIds.Add((ushort)role.Role);
             }
@@ -256,9 +256,9 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
             target.ChangeRole((ushort)RoleTypes.Impostor, recordRole: false);
         }
 
-        if (options.RecruitedImpostorBecomesAssassin && !target.HasModifier<ImpostorAssassinModifier>())
+        if (options.RecruitedImpostorBecomesAssassin && !target.HasModifier<AssassinModifier>())
         {
-            target.AddModifier<ImpostorAssassinModifier>();
+            target.AddModifier<AssassinModifier>();
         }
 
         if (target.AmOwner)
@@ -363,7 +363,7 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
     [HideFromIl2Cpp]
     private static void RefreshRoleChangeHud(PlayerControl player, bool resetCooldowns)
     {
-        var role = player?.Data?.Role;
+        var role = player.Data?.Role;
         if (role == null)
         {
             return;
@@ -414,7 +414,7 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
 
     private static void ShowMutationNotification(ushort nextRoleId)
     {
-        var roleName = TouLocale.Get("RoleImpostor", "Impostor");
+        var roleName = MiraLocaleManager.Get("RoleImpostor", "Impostor");
         var role = RoleManager.Instance.GetRole((RoleTypes)nextRoleId);
         if (role is ITownOfUsRole touRole)
         {
@@ -430,7 +430,7 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
             : TouExtensionIcons.LonerRoleIcon.LoadAsset();
         var impostorRoleName = $"{Palette.ImpostorRed.ToTextColor()}{roleName}</color>";
 
-        var text = TouLocale.GetParsed("ExtensionRoleLonerMutationNotification", "Your Loner cover broke. You are now <role>!")
+        var text = ExtensionLocale.GetParsed("ExtensionRoleLonerMutationNotification", "Your Loner cover broke. You are now <role>!")
             .Replace("<role>", impostorRoleName);
 
         try
@@ -455,9 +455,9 @@ public sealed class LonerRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
         }
 
         var text = loner.AmOwner
-            ? TouLocale.GetParsed("ExtensionRoleLonerRecruitSuccess", "You recruited <player> as an Impostor!")
+            ? ExtensionLocale.GetParsed("ExtensionRoleLonerRecruitSuccess", "You recruited <player> as an Impostor!")
                 .Replace("<player>", target.Data.PlayerName)
-            : TouLocale.GetParsed("ExtensionRoleLonerRecruited", "You were recruited by the Loner!");
+            : ExtensionLocale.GetParsed("ExtensionRoleLonerRecruited", "You were recruited by the Loner!");
 
         try
         {

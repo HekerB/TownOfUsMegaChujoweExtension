@@ -17,7 +17,8 @@ public sealed class CluelessModifierOptions : AbstractOptionGroup<CluelessModifi
 {
     public override string GroupName => "Clueless";
     public override Color GroupColor => new Color32(20, 45, 120, 255);
-    public override bool ShowInModifiersMenu => true;
+    public override MenuCategory ParentMenu => MenuCategory.Modifiers;
+    public override Func<bool> GroupVisible => () => TownOfUs.Options.RoleOptions.IsClassicRoleAssignment;
     public override uint GroupPriority => 50;
 
     private static readonly string[] CluelessCensorTypeValues =
@@ -29,7 +30,7 @@ public sealed class CluelessModifierOptions : AbstractOptionGroup<CluelessModifi
     ];
 
     public ModdedEnumOption<CluelessCensorType> CluelessCensorType { get; } =
-        new("ExtensionModifierCluelessCensorType", CluelessCensorTypeEnum.Asterisks, CluelessCensorTypeValues);
+        new("ExtensionModifierCluelessCensorType", CluelessCensorTypeEnum.Asterisks, allowedValues: null, values: CluelessCensorTypeValues);
 }
 
 

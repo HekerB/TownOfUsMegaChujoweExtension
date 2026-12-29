@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public class KamikazeOptions : AbstractOptionGroup<KamikazeRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleKamikaze");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleKamikaze");
 
     [ModdedNumberOption("ExtensionOptionKamikazeDetonateRadius", 0.05f, 1f, 0.05f, MiraNumberSuffixes.Multiplier, "0.00")]
     public float DetonateRadius { get; set; } = 0.2f;

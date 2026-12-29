@@ -45,7 +45,7 @@ public static class HackerJamPatches
     {
         if (HackerSystem.IsJammed)
         {
-            __instance.StatusText.text = TouLocale.GetParsed("ExtensionRoleHackerJamActivated", "SYSTEM JAMMED");
+            __instance.StatusText.text = ExtensionLocale.GetParsed("ExtensionRoleHackerJamActivated", "SYSTEM JAMMED");
             __instance.NumberText.text = string.Empty;
             __instance.ButtonActive = false;
             __instance.state = 3; // Blocked state

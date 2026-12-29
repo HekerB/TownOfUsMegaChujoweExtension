@@ -10,7 +10,7 @@ namespace TouMegaChujoweExtension.Modifiers.Crewmate;
 
 public sealed class DoctorVisionBoostModifier : TimedModifier
 {
-    public override string ModifierName => TouLocale.Get("ExtensionModifierDoctorVisionBoost", "Vision Boost");
+    public override string ModifierName => MiraLocaleManager.Get("ExtensionModifierDoctorVisionBoost", "Vision Boost");
     public override bool HideOnUi => true;
 
     private readonly float _duration;
@@ -54,7 +54,7 @@ public sealed class DoctorVisionBoostModifier : TimedModifier
 
 public sealed class DoctorRegenerationModifier : TimedModifier
 {
-    public override string ModifierName => TouLocale.Get("ExtensionModifierDoctorRegeneration", "Regeneration");
+    public override string ModifierName => MiraLocaleManager.Get("ExtensionModifierDoctorRegeneration", "Regeneration");
     public override bool HideOnUi => true;
 
     private readonly float _duration;

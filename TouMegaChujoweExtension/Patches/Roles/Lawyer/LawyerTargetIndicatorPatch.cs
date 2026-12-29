@@ -56,7 +56,7 @@ public static class LawyerClientIntroPatch
             return;
         }
 
-        var lawyerInfo = TouLocale.GetParsed("ExtensionRoleLawyerClientDescription")
+        var lawyerInfo = ExtensionLocale.GetParsed("ExtensionRoleLawyerClientDescription")
             .Replace("<lawyer>", lawyer.Data.PlayerName);
         var color = TownOfUsColors.Lawyer.ToHtmlStringRGBA();
 
@@ -108,7 +108,7 @@ public static class LawyerClientIntroBeginPatch
             yield break;
         }
 
-        var lawyerInfo = TouLocale.GetParsed("ExtensionRoleLawyerClientDescription")
+        var lawyerInfo = ExtensionLocale.GetParsed("ExtensionRoleLawyerClientDescription")
             .Replace("<lawyer>", lawyer.Data.PlayerName);
         var color = TownOfUsColors.Lawyer.ToHtmlStringRGBA();
 
@@ -263,7 +263,7 @@ public static class LawyerNeutralKillerIntroPatch
             return;
         }
 
-        __instance.TeamTitle.text = TouLocale.Get("NeutralKeyword").ToUpperInvariant();
+        __instance.TeamTitle.text = MiraLocaleManager.Get("NeutralKeyword").ToUpperInvariant();
         __instance.TeamTitle.color = new Color32(138, 138, 138, 255);
 
         __instance.ImpostorText.gameObject.SetActive(true);
@@ -342,7 +342,7 @@ public static class LawyerClientTabTextPatch
             return;
         }
 
-        var lawyerInfo = TouLocale.GetParsed("ExtensionRoleLawyerClientTabDescription")
+        var lawyerInfo = ExtensionLocale.GetParsed("ExtensionRoleLawyerClientTabDescription")
             .Replace("<lawyer>", lawyer.Data.PlayerName);
         var color = TownOfUsColors.Lawyer.ToHtmlStringRGBA();
 

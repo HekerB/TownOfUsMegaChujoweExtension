@@ -9,7 +9,7 @@ namespace TouMegaChujoweExtension.Options;
 
 public sealed class DraftCrewmateSettingsOptions : AbstractOptionGroup
 {
-    public override string GroupName => TouLocale.Get("ExtensionDraftCrewmateSettingsGroup", "Draft Crewmate Settings");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionDraftCrewmateSettingsGroup", "Draft Crewmate Settings");
     public override uint GroupPriority => 101;
     public override Color GroupColor => Palette.CrewmateRoleHeaderBlue;
     public override Func<bool> GroupVisible => () => OptionGroupSingleton<DraftModeOptions>.Instance.IsMinMaxDraft;
@@ -23,7 +23,7 @@ public sealed class DraftCrewmateSettingsOptions : AbstractOptionGroup
 
 public sealed class DraftImpostorSettingsOptions : AbstractOptionGroup
 {
-    public override string GroupName => TouLocale.Get("ExtensionDraftImpostorSettingsGroup", "Draft Impostor Settings");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionDraftImpostorSettingsGroup", "Draft Impostor Settings");
     public override uint GroupPriority => 102;
     public override Color GroupColor => Palette.ImpostorRoleHeaderRed;
     public override Func<bool> GroupVisible => () => OptionGroupSingleton<DraftModeOptions>.Instance.IsMinMaxDraft;
@@ -37,7 +37,7 @@ public sealed class DraftImpostorSettingsOptions : AbstractOptionGroup
 
 public sealed class DraftNeutralSettingsOptions : AbstractOptionGroup
 {
-    public override string GroupName => TouLocale.Get("ExtensionDraftNeutralSettingsGroup", "Draft Neutral Settings");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionDraftNeutralSettingsGroup", "Draft Neutral Settings");
     public override uint GroupPriority => 103;
     public override Color GroupColor => TownOfUsColors.Neutral;
     public override Func<bool> GroupVisible => () => OptionGroupSingleton<DraftModeOptions>.Instance.IsMinMaxDraft;

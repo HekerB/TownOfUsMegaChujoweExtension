@@ -130,10 +130,10 @@ public static class DraftRoleListHudPatch
 
     private static string BuildDraftStatusLine(bool enabled)
     {
-        var title = TouLocale.Get("ExtensionDraftModeGroupName", "Draft Mode");
+        var title = MiraLocaleManager.Get("ExtensionDraftModeGroupName", "Draft Mode");
         var status = enabled
-            ? TouLocale.Get("ExtensionDraftModeEnabled", "Enabled")
-            : TouLocale.Get("ExtensionDraftModeDisabled", "Disabled");
+            ? MiraLocaleManager.Get("ExtensionDraftModeEnabled", "Enabled")
+            : MiraLocaleManager.Get("ExtensionDraftModeDisabled", "Disabled");
         var builder = new StringBuilder(DraftStatusMarker);
         var separatorIndex = title.LastIndexOf(' ');
 
@@ -203,19 +203,19 @@ public static class DraftRoleListHudPatch
             var slots = GetRoleListSlots(OptionGroupSingleton<DraftRoleListSettingsOptions>.Instance);
             var slotCount = GetVisibleRoleListSlotCount(slots);
 
-            AppendTitle(builder, $"{TouLocale.Get("ExtensionRoleListTitle", "Set Role List")} ({slotCount}/{GetLobbyCapacity()})");
+            AppendTitle(builder, $"{MiraLocaleManager.Get("ExtensionRoleListTitle", "Set Role List")} ({slotCount}/{GetLobbyCapacity()})");
             AppendRoleListPreview(builder, slots, slotCount);
             return;
         }
 
         if (poolMode == DraftPoolMode.MinMax)
         {
-            AppendTitle(builder, TouLocale.Get("ExtensionFactionListTitle", "Faction List"));
+            AppendTitle(builder, MiraLocaleManager.Get("ExtensionFactionListTitle", "Faction List"));
             AppendMinMaxPreview(builder);
             return;
         }
 
-        AppendTitle(builder, TouLocale.Get("ExtensionOldDraftSettingsTitle", "Draft Mode Settings (Old)"));
+        AppendTitle(builder, MiraLocaleManager.Get("ExtensionOldDraftSettingsTitle", "Draft Mode Settings (Old)"));
         AppendOldDraftSettingsPreview(builder);
     }
 
@@ -235,20 +235,20 @@ public static class DraftRoleListHudPatch
 
         builder.Append("<color=#");
         builder.Append(neutralColor);
-        builder.Append('>').Append(TouLocale.Get("Neutral", "Neutral")).Append("</color> ")
-            .Append(TouLocale.Get("ExtensionDraftModeOther", "Other")).Append(' ');
-        builder.Append("<color=#FFD700>").Append(TouLocale.Get("ExtensionDraftModeMin", "Min")).Append("</color> ");
+        builder.Append('>').Append(MiraLocaleManager.Get("Neutral", "Neutral")).Append("</color> ")
+            .Append(MiraLocaleManager.Get("ExtensionDraftModeOther", "Other")).Append(' ');
+        builder.Append("<color=#FFD700>").Append(MiraLocaleManager.Get("ExtensionDraftModeMin", "Min")).Append("</color> ");
         builder.Append(Mathf.RoundToInt(options.MinOtherNeutrals.Value));
-        builder.Append(" <color=#FFD700>").Append(TouLocale.Get("ExtensionDraftModeMax", "Max")).Append("</color> ");
+        builder.Append(" <color=#FFD700>").Append(MiraLocaleManager.Get("ExtensionDraftModeMax", "Max")).Append("</color> ");
         builder.Append(Mathf.RoundToInt(options.MaxOtherNeutrals.Value));
         builder.AppendLine();
         builder.Append("<color=#");
         builder.Append(neutralColor);
-        builder.Append('>').Append(TouLocale.Get("Neutral", "Neutral")).Append("</color> ")
-            .Append(TouLocale.Get("ExtensionDraftModeKilling", "Killing")).Append(' ');
-        builder.Append("<color=#FFD700>").Append(TouLocale.Get("ExtensionDraftModeMin", "Min")).Append("</color> ");
+        builder.Append('>').Append(MiraLocaleManager.Get("Neutral", "Neutral")).Append("</color> ")
+            .Append(MiraLocaleManager.Get("ExtensionDraftModeKilling", "Killing")).Append(' ');
+        builder.Append("<color=#FFD700>").Append(MiraLocaleManager.Get("ExtensionDraftModeMin", "Min")).Append("</color> ");
         builder.Append(Mathf.RoundToInt(options.MinNeutralKilling.Value));
-        builder.Append(" <color=#FFD700>").Append(TouLocale.Get("ExtensionDraftModeMax", "Max")).Append("</color> ");
+        builder.Append(" <color=#FFD700>").Append(MiraLocaleManager.Get("ExtensionDraftModeMax", "Max")).Append("</color> ");
         builder.Append(Mathf.RoundToInt(options.MaxNeutralKilling.Value));
         builder.AppendLine();
     }
@@ -291,7 +291,7 @@ public static class DraftRoleListHudPatch
 
     private static void AppendLocalizedCount(StringBuilder builder, string color, string key, string fallback, int count)
     {
-        AppendColoredLine(builder, color, $"{TouLocale.Get(key, fallback)}: {count}");
+        AppendColoredLine(builder, color, $"{MiraLocaleManager.Get(key, fallback)}: {count}");
     }
 
     private static void AppendColoredLine(StringBuilder builder, string color, string line)
@@ -320,8 +320,8 @@ public static class DraftRoleListHudPatch
     {
         if (slot == DraftRoleListOption.CrewNeu)
         {
-            return $"<color=#8CFFFF>{TouLocale.Get("ExtensionDraftHudCrewmate", "Crewmate")}</color> + " +
-                   $"<color=#B8B8B8>{TouLocale.Get("Neutral", "Neutral")}</color>";
+            return $"<color=#8CFFFF>{MiraLocaleManager.Get("ExtensionDraftHudCrewmate", "Crewmate")}</color> + " +
+                   $"<color=#B8B8B8>{MiraLocaleManager.Get("Neutral", "Neutral")}</color>";
         }
 
         if (RoleListSlotTextCache.TryGetValue(slot, out var cached))

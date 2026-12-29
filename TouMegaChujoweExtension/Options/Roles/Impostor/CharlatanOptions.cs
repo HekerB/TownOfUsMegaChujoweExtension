@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class CharlatanOptions : AbstractOptionGroup<CharlatanRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleCharlatan", "Charlatan");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleCharlatan", "Charlatan");
 
     [ModdedNumberOption("ExtensionOptionCharlatanConcealCooldown", 10f, 60f, 0.5f, MiraNumberSuffixes.Seconds)]
     public float ConcealCooldown { get; set; } = 10f;
@@ -19,7 +19,7 @@ public sealed class CharlatanOptions : AbstractOptionGroup<CharlatanRole>
     [ModdedNumberOption("ExtensionOptionCharlatanConcealDelay", 0f, 15f, 0.5f, MiraNumberSuffixes.Seconds)]
     public float ConcealDelay { get; set; } = 2.5f;
 
-    [ModdedEnumOption("ExtensionOptionCharlatanConcealReportRange", typeof(ReportRangeType), ["ExtensionOptionCharlatanConcealReportRangeEnumExtremelyShort", "ExtensionOptionCharlatanConcealReportRangeEnumVeryShort", "ExtensionOptionCharlatanConcealReportRangeEnumShort"])]
+    [ModdedEnumOption<ReportRangeType>("ExtensionOptionCharlatanConcealReportRange", allowedValues: null, values: ["ExtensionOptionCharlatanConcealReportRangeEnumExtremelyShort", "ExtensionOptionCharlatanConcealReportRangeEnumVeryShort", "ExtensionOptionCharlatanConcealReportRangeEnumShort"])]
     public ReportRangeType ConcealReportRange { get; set; } = ReportRangeType.VeryShort;
 
     [ModdedToggleOption("ExtensionOptionCharlatanResetKillConcealCooldownsTogether")]

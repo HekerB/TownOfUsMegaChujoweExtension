@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class BurrowerOptions : AbstractOptionGroup<BurrowerRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleBurrower", "Burrower");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleBurrower", "Burrower");
 
     [ModdedNumberOption("ExtensionOptionBurrowerUndergroundSpeed", 1.05f, 2.5f, 0.05f, MiraNumberSuffixes.Multiplier, "0.00")]
     public float UndergroundSpeed { get; set; } = 1.25f;

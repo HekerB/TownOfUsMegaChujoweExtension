@@ -20,17 +20,17 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 
-public sealed class InverterRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class InverterRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Trickster;
     public string LocaleKey => "Inverter";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Inverter");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Inverter");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
     public string RoleLongDescription
     {
         get
         {
-            var baseDesc = TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+            var baseDesc = ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
             var victim = PlayerControl.AllPlayerControls.ToArray().FirstOrDefault(p => p.PlayerId == LastDisorientedPlayerId);
             if (victim != null && victim.TryGetModifier<InverterDisorientedModifier>(out var modifier))
             {
@@ -63,14 +63,14 @@ public sealed class InverterRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfU
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}Disorient", "Disorient"),
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}DisorientWikiDescription"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Disorient", "Disorient"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}DisorientWikiDescription"),
             TouExtensionImpAssets.InverterDisorientButtonSprite)
     ];
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription")
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription")
             + MiscUtils.AppendOptionsText(GetType());
     }
 

@@ -16,7 +16,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Impostor;
 
 public sealed class SpeedyAccelerateButton : TownOfUsRoleButton<SpeedyRole>
 {
-    public override string Name => TouLocale.GetParsed("ExtensionRoleSpeedyAccelerate", "Accelerate");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleSpeedyAccelerate", "Accelerate");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Speedy;
     public override float Cooldown

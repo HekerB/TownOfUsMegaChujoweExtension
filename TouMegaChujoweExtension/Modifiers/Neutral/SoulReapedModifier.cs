@@ -12,7 +12,7 @@ namespace TouMegaChujoweExtension.Modifiers.Neutral;
 
 public sealed class SoulReapedModifier(byte soulCollectorId, int markedRound, int durationRounds) : BaseRevealModifier
 {
-    public override string ModifierName => TouLocale.Get("ExtensionModifierSoulCollectorReaped", "Reaped");
+    public override string ModifierName => MiraLocaleManager.Get("ExtensionModifierSoulCollectorReaped", "Reaped");
     public override bool HideOnUi => true;
     public override string ExtraNameText { get; set; } = $" {TouExtensionColors.SoulCollector.ToTextColor()}{{}}</color>";
     public override Color? NameColor { get; set; } = TouExtensionColors.SoulCollector;
@@ -28,7 +28,7 @@ public sealed class SoulReapedModifier(byte soulCollectorId, int markedRound, in
             return false;
         }
 
-        var roundsElapsed = DeathEventHandlers.CurrentRound - MarkedRound + 1;
+        var roundsElapsed = HudManagerHelper.Instance.CurrentRound - MarkedRound + 1;
         return roundsElapsed > DurationRounds;
     }
 
@@ -43,6 +43,6 @@ public sealed class SoulReapedModifier(byte soulCollectorId, int markedRound, in
                   localPlayer != null &&
                   !localPlayer.HasDied() &&
                   localPlayer.PlayerId == SoulCollectorId &&
-                  localPlayer.IsRole<SoulCollectorRole>();
+                  localPlayer.IsRole<SoulReaperRole>();
     }
 }

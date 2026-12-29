@@ -46,7 +46,7 @@ public static class LawyerVoteBlockPatch
         }
 
         var localPlayerId = PlayerControl.LocalPlayer.PlayerId;
-        var targetPlayerId = __instance.TargetPlayerId;
+        var targetPlayerId = __instance.PlayerId;
 
         var isObjected = LawyerEvents.IsObjectedVoter(localPlayerId);
         
@@ -57,7 +57,7 @@ public static class LawyerVoteBlockPatch
                 
                 if (originalVote == targetPlayerId)
                 {
-                    var msg = TouLocale.Get("ExtensionLawyerCannotVoteSamePerson");
+                    var msg = MiraLocaleManager.Get("ExtensionLawyerCannotVoteSamePerson");
 
                     var notif = Helpers.CreateAndShowNotification(
                         $"<b>{Color.white.ToTextColor()}{msg}</color></b>",

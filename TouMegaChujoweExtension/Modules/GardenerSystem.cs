@@ -25,6 +25,7 @@ using TouMegaChujoweExtension.Assets;
 
 namespace TouMegaChujoweExtension.Modules;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class GardenerSystem
 {
     private static readonly Dictionary<byte, ActiveGarden> ActiveGardens = [];
@@ -171,17 +172,17 @@ public static class GardenerSystem
             if (options.Feedback)
             {
                 msg = killed
-                   ? TouLocale.GetParsed("ExtensionGardenerAttackKilledFeedback", $"Player {targetName} was eliminated in your garden!").Replace("{0}", targetName)
-                   : TouLocale.GetParsed("ExtensionGardenerAttackBlockedFeedback", $"Player {targetName} was attacked in your garden!").Replace("{0}", targetName);
+                   ? ExtensionLocale.GetParsed("ExtensionGardenerAttackKilledFeedback", $"Player {targetName} was eliminated in your garden!").Replace("{0}", targetName)
+                   : ExtensionLocale.GetParsed("ExtensionGardenerAttackBlockedFeedback", $"Player {targetName} was attacked in your garden!").Replace("{0}", targetName);
             }
             else
             {
                 msg = killed
-                   ? TouLocale.Get("ExtensionGardenerAttackKilled", "Someone was killed in your garden!")
-                   : TouLocale.Get("ExtensionGardenerAttackBlocked", "An attack was blocked in your garden!");
+                   ? MiraLocaleManager.Get("ExtensionGardenerAttackKilled", "Someone was killed in your garden!")
+                   : MiraLocaleManager.Get("ExtensionGardenerAttackBlocked", "An attack was blocked in your garden!");
             }
 
-            var title = $"<color=#{TouExtensionColors.Gardener.ToHtmlStringRGBA()}>{TouLocale.Get("ExtensionRoleGardenerFeedbackTitle", "Gardener Feedback")}</color>";
+            var title = $"<color=#{TouExtensionColors.Gardener.ToHtmlStringRGBA()}>{MiraLocaleManager.Get("ExtensionRoleGardenerFeedbackTitle", "Gardener Feedback")}</color>";
             MiscUtils.AddFakeChat(PlayerControl.LocalPlayer.Data, title, msg, false, true);
         }
     }

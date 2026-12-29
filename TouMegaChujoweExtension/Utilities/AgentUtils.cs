@@ -67,12 +67,12 @@ public static class AgentUtils
 
     public static string GetAnonymousImpostorChatTitle(PlayerControl? sender)
     {
-        return TouLocale.GetParsed("ImpostorChatTitle").Replace("<player>", GetAnonymousImpostorAlias(sender));
+        return ExtensionLocale.GetParsed("ImpostorChatTitle").Replace("<player>", GetAnonymousImpostorAlias(sender));
     }
 
     public static string GetAnonymousImpostorAlias(PlayerControl? sender)
     {
-        var impostor = TouLocale.Get("ImpostorKeyword", "Impostor");
+        var impostor = MiraLocaleManager.Get("ImpostorKeyword", "Impostor");
         if (sender == null)
         {
             return impostor;
@@ -119,12 +119,12 @@ public static class AgentUtils
     {
         var fakeRole = GetFakeCrewRole(agent);
         var roleColor = fakeRole?.TeamColor ?? Palette.CrewmateBlue;
-        var roleName = fakeRole?.GetRoleName() ?? TouLocale.Get("RoleCrewmate", "Crewmate");
+        var roleName = fakeRole?.GetRoleName() ?? MiraLocaleManager.Get("RoleCrewmate", "Crewmate");
         var result = $"<size=80%>{roleColor.ToTextColor()}{roleName}</color></size>";
 
         if (AppearsAsCrewpostor)
         {
-            var crewpostorName = TouLocale.Get("TouModifierCrewpostorShortName", "Imp");
+            var crewpostorName = MiraLocaleManager.Get("TouModifierCrewpostorShortName", "Imp");
             result += $"<size=80%><color=#FFFFFF> (<color=#D64042>{crewpostorName}</color>)</color></size>";
         }
 

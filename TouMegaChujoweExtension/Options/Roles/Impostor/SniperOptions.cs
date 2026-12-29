@@ -9,7 +9,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class SniperOptions : AbstractOptionGroup<SniperRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleSniper", "Sniper");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleSniper", "Sniper");
 
     [ModdedNumberOption("ExtensionOptionSniperAimDuration", 3f, 20f, 0.5f, MiraNumberSuffixes.Seconds)]
     public float AimDuration { get; set; } = 8f;

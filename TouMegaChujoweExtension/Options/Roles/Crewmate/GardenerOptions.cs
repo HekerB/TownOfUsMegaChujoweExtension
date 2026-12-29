@@ -9,7 +9,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Crewmate;
 
 public sealed class GardenerOptions : AbstractOptionGroup<GardenerRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleGardener", "Gardener");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleGardener", "Gardener");
 
     [ModdedNumberOption("ExtensionOptionGardenerCooldown", 1f, 30f, 1f, MiraNumberSuffixes.Seconds)]
     public float TrapCooldown { get; set; } = 20f;

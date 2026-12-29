@@ -15,7 +15,7 @@ public enum BodyguardShieldVisibility
 
 public sealed class BodyguardOptions : AbstractOptionGroup<BodyguardRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleBodyguard", "Bodyguard");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleBodyguard", "Bodyguard");
 
     [ModdedToggleOption("ExtensionOptionBodyguardDiesAfterKill")]
     public bool DiesAfterKill { get; set; } = true;
@@ -29,16 +29,12 @@ public sealed class BodyguardOptions : AbstractOptionGroup<BodyguardRole>
     [ModdedToggleOption("ExtensionOptionBodyguardGreenNameOnAttacker")]
     public bool GreenNameOnAttacker { get; set; } = true;
 
-    [ModdedEnumOption(
-        "ExtensionOptionBodyguardShowShieldToTarget",
-        typeof(BodyguardShieldVisibility),
-        [
+    [ModdedEnumOption<BodyguardShieldVisibility>("ExtensionOptionBodyguardShowShieldToTarget", allowedValues: null, values: [
             "ExtensionOptionBodyguardShieldEnumBodyguard",
             "ExtensionOptionBodyguardShieldEnumTarget",
             "ExtensionOptionBodyguardShieldEnumTargetAndBodyguard",
             "ExtensionOptionBodyguardShieldEnumEveryone"
-        ]
-    )]
+        ])]
     public BodyguardShieldVisibility ShowShieldTo { get; set; } = BodyguardShieldVisibility.TargetAndBodyguard;
 
     [ModdedNumberOption("ExtensionOptionBodyguardBacklashWindow", 3f, 30f, 1f, MiraNumberSuffixes.Seconds)]

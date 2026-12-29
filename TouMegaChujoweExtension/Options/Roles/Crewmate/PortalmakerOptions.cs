@@ -23,7 +23,7 @@ public enum PortalUsageType
 
 public sealed class PortalmakerOptions : AbstractOptionGroup<PortalmakerRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRolePortalmaker", "Portalmaker");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRolePortalmaker", "Portalmaker");
 
     [ModdedNumberOption("ExtensionOptionPortalmakerCooldown", 5f, 120f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float Cooldown { get; set; } = 15f;
@@ -31,7 +31,7 @@ public sealed class PortalmakerOptions : AbstractOptionGroup<PortalmakerRole>
     [ModdedNumberOption("ExtensionOptionPortalmakerTeleportCooldown", 5f, 120f, 5f, MiraNumberSuffixes.Seconds)]
     public float TeleportCooldown { get; set; } = 20f;
 
-    [ModdedEnumOption("ExtensionOptionPortalmakerTeleportMode", typeof(TeleportMode))]
+    [ModdedEnumOption<TeleportMode>("ExtensionOptionPortalmakerTeleportMode")]
     public TeleportMode Mode { get; set; } = TeleportMode.Interaction;
 
 
@@ -41,6 +41,6 @@ public sealed class PortalmakerOptions : AbstractOptionGroup<PortalmakerRole>
     [ModdedNumberOption("ExtensionOptionPortalmakerUses", 0f, 10f, 2f, MiraNumberSuffixes.None, "0", true)]
     public float PortalUses { get; set; } = 2f;
 
-    [ModdedEnumOption("ExtensionOptionPortalmakerWhoCanUse", typeof(PortalUsageType))]
+    [ModdedEnumOption<PortalUsageType>("ExtensionOptionPortalmakerWhoCanUse")]
     public PortalUsageType WhoCanUse { get; set; } = PortalUsageType.CrewmateOnly;
 }

@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Patches;
 
-[HarmonyPatch(typeof(EmergencyMinigame), nameof(EmergencyMinigame.Update))]
+[MiraAPI.Events.RegisterEventContainer]
 public static class BlockFirstRoundEmergencyPatch
 {
     private const int ReadyState = 0;
@@ -21,10 +21,12 @@ public static class BlockFirstRoundEmergencyPatch
     [RegisterEvent]
     public static void RoundStartEventHandler(RoundStartEvent @event)
     {
-        firstRoundStartedAt = DeathEventHandlers.CurrentRound <= 1 ? Time.time : -1f;
+        firstRoundStartedAt = HudManagerHelper.Instance.CurrentRound <= 1 ? Time.time : -1f;
         appliedCooldown = false;
     }
 
+    [HarmonyPatch(typeof(EmergencyMinigame), nameof(EmergencyMinigame.Update))]
+    [HarmonyPostfix]
     public static void Postfix(EmergencyMinigame __instance)
     {
         if (!OptionGroupSingleton<ExtensionGameMechanicOptions>.Instance.BlockFirstRoundEmergency)
@@ -33,7 +35,7 @@ public static class BlockFirstRoundEmergencyPatch
             return;
         }
 
-        if (DeathEventHandlers.CurrentRound != 1)
+        if (HudManagerHelper.Instance.CurrentRound != 1)
         {
             Reset();
             return;
@@ -68,7 +70,7 @@ public static class BlockFirstRoundEmergencyPatch
     private static void SetCooldown(EmergencyMinigame minigame, float remaining)
     {
         var seconds = Mathf.CeilToInt(remaining).ToString();
-        minigame.StatusText.text = TouLocale.GetParsed(
+        minigame.StatusText.text = ExtensionLocale.GetParsed(
             "ExtensionFirstRoundEmergencyCooldownStatus",
             "Emergency meeting cooldown: <time>s").Replace("<time>", seconds);
         minigame.NumberText.text = string.Empty;

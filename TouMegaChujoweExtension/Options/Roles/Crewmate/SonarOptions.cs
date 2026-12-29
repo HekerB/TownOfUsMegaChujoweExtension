@@ -15,20 +15,18 @@ public enum SonarDisplayMode
 
 public sealed class SonarExtendedOptions : AbstractOptionGroup
 {
-    public override string GroupName => TownOfUs.Modules.Localization.TouLocale.Get("TOUMCEBetterRolePrefix") + TownOfUs.Modules.Localization.TouLocale.Get("Sonar");
+    public override string GroupName => MiraLocaleManager.Get("TOUMCEBetterRolePrefix") + MiraLocaleManager.Get("Sonar");
     public override Color GroupColor => TownOfUsColors.Tracker;
-    public override bool ShowInModifiersMenu => false;
     public override MenuCategory ParentMenu => MenuCategory.CustomOne;
     public override uint GroupPriority => 106;
 
     [ModdedToggleOption("ExtensionOptionBetterSonar")]
     public bool BetterSonar { get; set; } = false;
 
-    public ModdedEnumOption ModeOption { get; } = new(
+    public ModdedEnumOption<SonarDisplayMode> ModeOption { get; } = new(
         "ExtensionOptionBetterSonarMode",
-        (int)SonarDisplayMode.ArrowAndMap,
-        typeof(SonarDisplayMode),
-        [
+        SonarDisplayMode.ArrowAndMap,
+        allowedValues: null, values: [
             "ExtensionOptionBetterSonarModeArrowAndMap",
             "ExtensionOptionBetterSonarModeMapOnly"
         ]

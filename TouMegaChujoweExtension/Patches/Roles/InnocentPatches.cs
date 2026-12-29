@@ -1,3 +1,4 @@
+using TownOfUs.Modules;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
@@ -20,7 +21,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Patches.Roles;
 
-[HarmonyPatch]
+[MiraAPI.Events.RegisterEventContainer]
 public static class InnocentPatches
 {
     [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.CoStartGame))]
@@ -91,15 +92,17 @@ public static class InnocentPatches
             innocent.TransformWhenTauntResolved = false;
             RemoveInnocentTauntMarker(exiled.PlayerId, innocent.Player.PlayerId);
 
-            if (OptionGroupSingleton<InnocentOptions>.Instance.AfterWin.Value == (int)InnocentAfterWin.Nothing)
+            if (OptionGroupSingleton<InnocentOptions>.Instance.AfterWin.Value == InnocentAfterWin.Nothing)
             {
-                DeathHandlerModifier.UpdateDeathHandlerImmediate(
-                    innocent.Player,
-                    TouLocale.Get("DiedToWinning"),
-                    TownOfUs.Events.DeathEventHandlers.CurrentRound,
-                    DeathHandlerOverride.SetFalse,
+                GameHistory.UpdatePlayerDeathData(
+                    player: innocent.Player,
+                    causeOfDeath: MiraLocaleManager.Get("DiedToWinning"),
+                    roundOfDeath: HudManagerHelper.Instance.CurrentRound,
+                    diedThisRound: DeathHandlerOverride.SetFalse,
                     killedBy: innocent.Player.Data.PlayerName,
-                    lockInfo: DeathHandlerOverride.SetTrue);
+                    lockInfo: DeathHandlerOverride.SetTrue,
+                    additionalDelayTime: 0f
+                );
 
                 if (innocent.Player.AmOwner)
                 {
@@ -107,12 +110,12 @@ public static class InnocentPatches
                 }
             }
 
-            if (OptionGroupSingleton<InnocentOptions>.Instance.AfterWin.Value == (int)InnocentAfterWin.Haunt)
+            if (OptionGroupSingleton<InnocentOptions>.Instance.AfterWin.Value == InnocentAfterWin.Haunt)
             {
                 PrepareHauntTargets(innocent, exiled);
             }
 
-            if (OptionGroupSingleton<InnocentOptions>.Instance.AfterWin.Value != (int)InnocentAfterWin.EndGame)
+            if (OptionGroupSingleton<InnocentOptions>.Instance.AfterWin.Value != InnocentAfterWin.EndGame)
             {
                 ShowWinNotification(innocent);
             }
@@ -279,7 +282,7 @@ public static class InnocentPatches
         if (local.PlayerId == innocent.Player.PlayerId)
         {
             var role = $"{TouExtensionColors.Innocent.ToTextColor()}{innocent.RoleName}</color>";
-            var msg = TouLocale.Get("ExtensionRoleInnocentWonSelf", "You have successfully won as the %role%, as your taunted target was exiled!")
+            var msg = MiraLocaleManager.Get("ExtensionRoleInnocentWonSelf", "You have successfully won as the %role%, as your taunted target was exiled!")
                 .Replace("%role%", role);
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
                 $"<b>{msg}</b>",
@@ -290,7 +293,7 @@ public static class InnocentPatches
         else
         {
             var role = $"{TouExtensionColors.Innocent.ToTextColor()}{innocent.RoleName}</color>";
-            var msg = TouLocale.Get("ExtensionRoleInnocentWonOther", "The %role%, %player%, has successfully won, as their taunted target was exiled!")
+            var msg = MiraLocaleManager.Get("ExtensionRoleInnocentWonOther", "The %role%, %player%, has successfully won, as their taunted target was exiled!")
                 .Replace("%role%", role)
                 .Replace("%player%", innocent.Player.Data.PlayerName);
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(

@@ -23,6 +23,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Events.Neutral;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class SoulCollectorEvents
 {
     [RegisterEvent(10000)]
@@ -31,8 +32,8 @@ public static class SoulCollectorEvents
         if (@event.TriggeredByIntro)
         {
             SoulCollectorSystem.Clear();
-            SoulCollectorRole.PendingDeathAnnouncement = false;
-            SoulCollectorRole.DeathAnnounced = false;
+            SoulReaperRole.PendingDeathAnnouncement = false;
+            SoulReaperRole.DeathAnnounced = false;
         }
 
         if (!@event.TriggeredByIntro) return;
@@ -45,9 +46,9 @@ public static class SoulCollectorEvents
         }
 
         foreach (var soulCollector in PlayerControl.AllPlayerControls.ToArray()
-                     .Where(x => x != null && !x.HasDied() && x.Data?.Role is SoulCollectorRole))
+                     .Where(x => x != null && !x.HasDied() && x.Data?.Role is SoulReaperRole))
         {
-            SoulCollectorRole.RpcTransformToDeath(soulCollector);
+            SoulReaperRole.RpcTransformToDeath(soulCollector);
         }
     }
 
@@ -60,7 +61,7 @@ public static class SoulCollectorEvents
             GrantPassiveSouls();
         }
 
-        SoulCollectorRole.ShowPendingDeathAnnouncement();
+        SoulReaperRole.ShowPendingDeathAnnouncement();
     }
 
     [RegisterEvent]
@@ -75,7 +76,7 @@ public static class SoulCollectorEvents
         var soulCollector = MiscUtils.PlayerById(reapedModifier.SoulCollectorId);
         if (soulCollector == null ||
             soulCollector.HasDied() ||
-            soulCollector.Data?.Role is not SoulCollectorRole soulCollectorRole)
+            soulCollector.Data?.Role is not SoulReaperRole soulCollectorRole)
         {
             return;
         }
@@ -95,7 +96,7 @@ public static class SoulCollectorEvents
         }
     }
 
-    private static void CollectDeadReapedTargets(PlayerControl soulCollector, SoulCollectorRole soulCollectorRole)
+    private static void CollectDeadReapedTargets(PlayerControl soulCollector, SoulReaperRole soulCollectorRole)
     {
         var deadReapedTargets = PlayerControl.AllPlayerControls.ToArray()
             .Where(player => player != null &&
@@ -109,7 +110,7 @@ public static class SoulCollectorEvents
             return;
         }
 
-        SoulCollectorRole.RpcSetSouls(soulCollector, soulCollectorRole.SoulsCollected + deadReapedTargets.Length);
+        SoulReaperRole.RpcSetSouls(soulCollector, soulCollectorRole.SoulsCollected + deadReapedTargets.Length);
 
         foreach (var target in deadReapedTargets)
         {
@@ -128,15 +129,15 @@ public static class SoulCollectorEvents
         }
 
         foreach (var soulCollector in PlayerControl.AllPlayerControls.ToArray()
-                     .Where(x => x != null && !x.HasDied() && x.Data?.Role is SoulCollectorRole))
+                     .Where(x => x != null && !x.HasDied() && x.Data?.Role is SoulReaperRole))
         {
-            var role = soulCollector.GetRole<SoulCollectorRole>();
+            var role = soulCollector.GetRole<SoulReaperRole>();
             if (role == null)
             {
                 continue;
             }
 
-            SoulCollectorRole.RpcSetSouls(soulCollector, role.SoulsCollected + passiveSouls);
+            SoulReaperRole.RpcSetSouls(soulCollector, role.SoulsCollected + passiveSouls);
             TryTransformIfReady(soulCollector);
         }
     }
@@ -161,15 +162,15 @@ public static class SoulCollectorEvents
     {
         if (soulCollector == null ||
             soulCollector.HasDied() ||
-            soulCollector.Data?.Role is not SoulCollectorRole soulCollectorRole)
+            soulCollector.Data?.Role is not SoulReaperRole soulCollectorRole)
         {
             return;
         }
 
-        var soulsNeeded = SoulCollectorRole.GetEffectiveSoulGoal(soulCollector);
+        var soulsNeeded = SoulReaperRole.GetEffectiveSoulGoal(soulCollector);
         if (soulsNeeded > 0 && soulCollectorRole.SoulsCollected >= soulsNeeded)
         {
-            SoulCollectorRole.RpcTransformToDeath(soulCollector);
+            SoulReaperRole.RpcTransformToDeath(soulCollector);
         }
     }
 
@@ -180,7 +181,7 @@ public static class SoulCollectorEvents
 
         var victimName = $"{TouExtensionColors.SoulCollector.ToTextColor()}{victim.Data.PlayerName}</color>";
         RoleAlertUtils.ShowRoleAlert(
-            TouLocale.Get("ExtensionRoleSoulCollectorMarkedDiedNotif", "{0}'s soul has been collected!")
+            MiraLocaleManager.Get("ExtensionRoleSoulCollectorMarkedDiedNotif", "{0}'s soul has been collected!")
                 .Replace("{0}", victimName),
             Color.white,
             TouExtensionIcons.SoulCollectorRoleIcon.LoadAsset());
@@ -196,7 +197,7 @@ public static class SoulCollectorEvents
             return;
         }
 
-        if (target.Data?.Role is DeathRole && !source.HasModifier<TownOfUs.Modifiers.IgnoreInvulnerabilityModifier>())
+        if (target.Data?.Role is DeathbringerRole && !source.HasModifier<TownOfUs.Modifiers.IgnoreInvulnerabilityModifier>())
         {
             @event.Cancel();
 
@@ -232,7 +233,7 @@ public static class SoulCollectorEvents
         if (target.PlayerId == source.PlayerId) return;
         if (MeetingHud.Instance || ExileController.Instance) return;
 
-        if (target.Data?.Role is DeathRole && !source.HasModifier<TownOfUs.Modifiers.IgnoreInvulnerabilityModifier>())
+        if (target.Data?.Role is DeathbringerRole && !source.HasModifier<TownOfUs.Modifiers.IgnoreInvulnerabilityModifier>())
         {
             @event.Cancel();
 

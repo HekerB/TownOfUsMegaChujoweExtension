@@ -14,7 +14,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Crewmate;
 
 public sealed class PortalmakerTeleportButton : TownOfUsRoleButton<RoleBehaviour>
 {
-    public override string Name => TouLocale.Get("ExtensionRolePortalmakerTeleport", "Teleport");
+    public override string Name => MiraLocaleManager.Get("ExtensionRolePortalmakerTeleport", "Teleport");
     public override LoadableAsset<Sprite> Sprite => TouExtensionCrewAssets.PortalSprite;
     public override BaseKeybind Keybind => Keybinds.TertiaryAction;
     public override float Cooldown => 0f;

@@ -7,7 +7,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Crewmate;
 
 public sealed class VanisherOptions : AbstractOptionGroup<VanisherRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleVanisher", "Vanisher");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleVanisher", "Vanisher");
 
     [ModdedNumberOption("ExtensionOptionVanisherDuration", 3f, 30f, 1f, MiraNumberSuffixes.Seconds)]
     public float VanishDuration { get; set; } = 12f;

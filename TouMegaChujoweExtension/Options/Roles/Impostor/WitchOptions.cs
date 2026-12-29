@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class WitchOptions : AbstractOptionGroup<WitchRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleWitch", "Witch");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleWitch", "Witch");
 
     [ModdedNumberOption("ExtensionOptionWitchSpellCooldown", 5f, 120f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float SpellCooldown { get; set; } = 32.5f;

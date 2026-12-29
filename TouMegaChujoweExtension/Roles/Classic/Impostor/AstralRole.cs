@@ -32,19 +32,19 @@ using TouMegaChujoweExtension.Buttons.Classic.Impostor;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 
-public sealed class AstralRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class AstralRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Hunter;
     public string LocaleKey => "Astral";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Astral");
-    public string RoleDescription => TouLocale.Get($"ExtensionRole{LocaleKey}IntroBlurb", "Phase through walls and return to your start position.");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription", "Phase through walls and teleport back. You must kill someone to survive!");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Astral");
+    public string RoleDescription => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}IntroBlurb", "Phase through walls and return to your start position.");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription", "Phase through walls and teleport back. You must kill someone to survive!");
 
     public bool KillMadeDuringPhase { get; set; }
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     public Color RoleColor => TouExtensionColors.Astral;
@@ -58,15 +58,16 @@ public sealed class AstralRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsR
         OptionsScreenshot = TouExtensionBanners.AstralBanner
     };
 
+    [HideFromIl2Cpp]
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}Phase", "Phase"),
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}PhaseWikiDescription"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Phase", "Phase"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}PhaseWikiDescription"),
             TouCrewAssets.RewindSprite),
         new(
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}Materialize", "Materialize"),
-            TouLocale.GetParsed($"ExtensionRole{LocaleKey}MaterializeWikiDescription"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Materialize", "Materialize"),
+            ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}MaterializeWikiDescription"),
             TouCrewAssets.RewindSprite)
     ];
 

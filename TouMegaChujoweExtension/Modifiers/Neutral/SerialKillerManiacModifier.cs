@@ -21,7 +21,7 @@ public sealed class SerialKillerManiacModifier(float timerDuration, float cooldo
     private float soundTimer = 1f;
     private bool hasMadeFirstKill;
     private float _timerDuration = timerDuration;
-    public override string ModifierName => TouLocale.Get("ExtensionModifierSerialKillerManiac", "Maniac");
+    public override string ModifierName => MiraLocaleManager.Get("ExtensionModifierSerialKillerManiac", "Maniac");
     public override float Duration => _timerDuration;
     public override bool AutoStart => false;
     public override bool HideOnUi => true;

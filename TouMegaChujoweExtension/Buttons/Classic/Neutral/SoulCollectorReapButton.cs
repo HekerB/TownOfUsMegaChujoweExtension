@@ -18,9 +18,9 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Buttons.Classic.Neutral;
 
-public sealed class SoulCollectorReapButton : TownOfUsRoleButton<SoulCollectorRole, PlayerControl>, IDiseaseableButton
+public sealed class SoulCollectorReapButton : TownOfUsRoleButton<SoulReaperRole, PlayerControl>, IDiseaseableButton
 {
-    public override string Name => TouLocale.Get("ExtensionRoleSoulCollectorReap", "Reap");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleSoulCollectorReap", "Reap");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override Color TextOutlineColor => TouExtensionColors.SoulCollector;
     public override float Cooldown => Math.Clamp(OptionGroupSingleton<SoulCollectorOptions>.Instance.ReapCooldown + MapCooldown, 0f, 120f);
@@ -59,7 +59,7 @@ public sealed class SoulCollectorReapButton : TownOfUsRoleButton<SoulCollectorRo
             return false;
         }
 
-        if (SoulCollectorRole.GetActiveMarkCount(local.PlayerId) >= (int)OptionGroupSingleton<SoulCollectorOptions>.Instance.MaxMarks)
+        if (SoulReaperRole.GetActiveMarkCount(local.PlayerId) >= (int)OptionGroupSingleton<SoulCollectorOptions>.Instance.MaxMarks)
         {
             return false;
         }
@@ -78,7 +78,7 @@ public sealed class SoulCollectorReapButton : TownOfUsRoleButton<SoulCollectorRo
         }
 
         var maxMarks = (int)OptionGroupSingleton<SoulCollectorOptions>.Instance.MaxMarks;
-        var activeMarks = SoulCollectorRole.GetActiveMarkCount(playerControl.PlayerId);
+        var activeMarks = SoulReaperRole.GetActiveMarkCount(playerControl.PlayerId);
         SetUses(Math.Max(0, maxMarks - activeMarks));
     }
 
@@ -90,7 +90,7 @@ public sealed class SoulCollectorReapButton : TownOfUsRoleButton<SoulCollectorRo
             return;
         }
 
-        SoulCollectorRole.RpcReapTarget(player, Target);
+        SoulReaperRole.RpcReapTarget(player, Target);
         Timer = Cooldown;
     }
 }

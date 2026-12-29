@@ -19,7 +19,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Neutral;
 
 public sealed class FamineStarveButton : TownOfUsRoleButton<FamineRole, PlayerControl>, IDiseaseableButton
 {
-    public override string Name => TouLocale.Get("ExtensionRoleFamineStarve", "Starve");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleFamineStarve", "Starve");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Famine;
     public override float Cooldown => Math.Clamp(OptionGroupSingleton<BakerOptions>.Instance.StarveCooldown + MapCooldown, 0f, 120f);

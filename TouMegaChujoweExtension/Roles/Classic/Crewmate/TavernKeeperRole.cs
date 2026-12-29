@@ -29,14 +29,14 @@ using TownOfUs.Utilities;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 
-public sealed class TavernKeeperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class TavernKeeperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public override bool IsAffectedByComms => false;
     public DoomableType DoomHintType => DoomableType.Fearmonger;
     public string LocaleKey => "TavernKeeper";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Tavern Keeper");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb", "Drink with others to protect them and disable their abilities.");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription", "Drink with others to protect them from death and disable their abilities.");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Tavern Keeper");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb", "Drink with others to protect them and disable their abilities.");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription", "Drink with others to protect them from death and disable their abilities.");
     public Color RoleColor => TouExtensionColors.TavernKeeper;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmateProtective;
@@ -101,7 +101,7 @@ public sealed class TavernKeeperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITow
             var target = PlayerControl.AllPlayerControls.ToArray().FirstOrDefault(p => p.PlayerId == LastRoleblockedPlayerId);
             if (target != null && target.HasModifier<RoleblockedModifier>())
             {
-                var drinkingWith = TouLocale.Get("ExtensionRoleTavernKeeperTabCurrentlyRoleblocked", "Drinking With: \\%player\\%")
+                var drinkingWith = MiraLocaleManager.Get("ExtensionRoleTavernKeeperTabCurrentlyRoleblocked", "Drinking With: \\%player\\%")
                     .Replace("\\%player\\%", target.CachedPlayerData.PlayerName);
                 sb.AppendLine();
                 sb.AppendLine($"{NotificationColor.ToTextColor()}<b>{drinkingWith}</b></color>");
@@ -113,15 +113,15 @@ public sealed class TavernKeeperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITow
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + TownOfUs.Utilities.MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + TownOfUs.Utilities.MiscUtils.AppendOptionsText(GetType());
     }
 
     [HideFromIl2Cpp]
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.Get($"ExtensionRole{LocaleKey}Drink", "Drink"),
-            TouLocale.Get($"ExtensionRole{LocaleKey}DrinkWikiDescription", "Drink with a player to protect them from death and disable their abilities for \\%duration\\%s.")
+            MiraLocaleManager.Get($"ExtensionRole{LocaleKey}Drink", "Drink"),
+            MiraLocaleManager.Get($"ExtensionRole{LocaleKey}DrinkWikiDescription", "Drink with a player to protect them from death and disable their abilities for \\%duration\\%s.")
                 .Replace("\\%duration\\%", OptionGroupSingleton<TavernKeeperOptions>.Instance.RoleblockDuration.ToString(CultureInfo.InvariantCulture)),
             TouCrewAssets.CleanseSprite)
     ];
@@ -145,7 +145,7 @@ public sealed class TavernKeeperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITow
         var targetName = target.CachedPlayerData.PlayerName;
 
         var immune = true;
-        if (!target.HasModifier<DrinkImmunityModifier>() && !target.HasModifier<DrunkModifier>() &&
+        if (!target.HasModifier<DrinkImmunityModifier>() && !target.HasModifier<TouMegaChujoweExtension.Modifiers.Game.DrunkModifier>() &&
             !target.HasModifier<RoleblockedModifier>() && !target.IsRole<TavernKeeperRole>())
         {
             immune = false;
@@ -164,7 +164,7 @@ public sealed class TavernKeeperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITow
             var fallback = immune
                 ? "\\%player\\% resisted your drink!"
                 : "\\%player\\% is protected by your drink and cannot use abilities!";
-            var msg = TouLocale.Get(msgKey, fallback).Replace("\\%player\\%", targetName);
+            var msg = MiraLocaleManager.Get(msgKey, fallback).Replace("\\%player\\%", targetName);
             ShowNotification(msg, iconSelf);
         }
 
@@ -172,7 +172,7 @@ public sealed class TavernKeeperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITow
         {
             if (immune)
             {
-                var msg = TouLocale.Get("ExtensionRoleTavernKeeperAlertImmune", "The Tavern Keeper drank with you, but you resisted it!");
+                var msg = MiraLocaleManager.Get("ExtensionRoleTavernKeeperAlertImmune", "The Tavern Keeper drank with you, but you resisted it!");
                 if (alertDelay > 0f)
                 {
                     Reactor.Utilities.Coroutines.Start(ShowDelayedAlert(msg, iconTarget, alertDelay));
@@ -184,7 +184,7 @@ public sealed class TavernKeeperRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITow
             }
             else
             {
-                var msg = TouLocale.Get("ExtensionRoleTavernKeeperAlertRoleblocked", "The Tavern Keeper drank with you and protects you from deaths with a hangover, but you cannot use abilities.");
+                var msg = MiraLocaleManager.Get("ExtensionRoleTavernKeeperAlertRoleblocked", "The Tavern Keeper drank with you and protects you from deaths with a hangover, but you cannot use abilities.");
                 if (alertDelay > 0f)
                 {
                     Reactor.Utilities.Coroutines.Start(ShowDelayedAlert(msg, iconTarget, alertDelay));

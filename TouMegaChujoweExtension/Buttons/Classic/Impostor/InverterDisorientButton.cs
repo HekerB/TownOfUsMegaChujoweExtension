@@ -32,7 +32,7 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
     private ActionButton? _lastButton;
     private CustomPlayerMenu? _activeMenu;
 
-    public override string Name => TouLocale.Get("ExtensionRoleInverterDisorient", "Disorient");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleInverterDisorient", "Disorient");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => Palette.ImpostorRed;
     public override float Cooldown => OptionGroupSingleton<InverterOptions>.Instance.DisorientCooldown;
@@ -169,7 +169,7 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
                 CloseMenu();
             }
 
-            if (Minigame.Instance is not CustomPlayerMenu)
+            if (Minigame.Instance != _activeMenu?.Component)
             {
                 isMenuOpen = false;
             }
@@ -196,7 +196,7 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
                 if (!EffectActive)
                 {
                     EffectActive = true;
-                    OverrideName(TouLocale.Get("ExtensionModifierDisoriented", "Disoriented"));
+                    OverrideName(MiraLocaleManager.Get("ExtensionModifierDisoriented", "Disoriented"));
                 }
                 
                 // Keep the button technically enabled by setting Timer to -1f,
@@ -209,7 +209,7 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
                     Button.SetFillUp(activeMod.TimeRemaining, EffectDuration);
                     
                     var time = activeMod.TimeRemaining;
-                    var format = time <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TownOfUsLocalSettings>.Instance.PreciseCooldownsToggle.Value
+                    var format = time <= 10f && MiraAPI.LocalSettings.LocalSettingsTabSingleton<TownOfUs.TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value
                         ? "0.0"
                         : "0";
                     Button.cooldownTimerText.text = time.ToString(format, System.Globalization.NumberFormatInfo.InvariantInfo);
@@ -244,7 +244,7 @@ public sealed class InverterDisorientButton : TownOfUsRoleButton<InverterRole>
                 if (EffectActive)
                 {
                     EffectActive = false;
-                    OverrideName(TouLocale.Get("ExtensionRoleInverterDisorient", "Disorient"));
+                    OverrideName(MiraLocaleManager.Get("ExtensionRoleInverterDisorient", "Disorient"));
                     Timer = Cooldown;
                     if (Button != null)
                     {

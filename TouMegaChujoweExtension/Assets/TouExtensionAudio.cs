@@ -41,7 +41,7 @@ public static class TouExtensionAudio
     {
         var bundle = AudioBundle.Value;
         return bundle == null
-            ? new LoadableAudioResourceAsset($"{AudioPath}.{resourceFileName}")
+            ? new LoadableAudioResourceAsset($"{AudioPath}.{resourceFileName}", typeof(TouMegaChujoweExtensionPlugin).Assembly)
             : new LoadableBundleAsset<AudioClip>(bundleAssetName, bundle);
     }
 

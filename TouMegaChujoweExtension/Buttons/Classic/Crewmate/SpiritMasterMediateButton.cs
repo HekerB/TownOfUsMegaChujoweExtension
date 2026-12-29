@@ -17,7 +17,7 @@ namespace TouMegaChujoweExtension.Buttons.Crewmate;
 
 public sealed class SpiritMasterMediateButton : TownOfUsRoleButton<SpiritMasterRole>
 {
-    public override string Name => TouLocale.GetParsed("ExtensionRoleSpiritMasterMediate", "Mediate");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleSpiritMasterMediate", "Mediate");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TownOfUsColors.Medium;
     public override float Cooldown => Math.Clamp(OptionGroupSingleton<SpiritMasterOptions>.Instance.MediateCooldown + MapCooldown, 0.001f, 120f);

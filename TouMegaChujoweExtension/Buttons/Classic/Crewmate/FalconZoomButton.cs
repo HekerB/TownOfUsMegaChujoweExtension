@@ -18,7 +18,7 @@ public sealed class FalconZoomButton : TownOfUsRoleButton<FalconRole>
     private IEnumerator? _activeCoroutine;
     private int _lastClickFrame = -1;
 
-    public override string Name => TouLocale.GetParsed("ExtensionRoleFalconZoom", "Zoom Out");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleFalconZoom", "Zoom Out");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Falcon;
     public override float Cooldown => OptionGroupSingleton<FalconOptions>.Instance.ZoomCooldown + MapCooldown;
@@ -136,12 +136,12 @@ public sealed class FalconZoomButton : TownOfUsRoleButton<FalconRole>
 
         if (!_isZoomed && Button != null)
         {
-            OverrideName(TouLocale.GetParsed("ExtensionRoleFalconZoom", "Zoom Out"));
+            OverrideName(ExtensionLocale.GetParsed("ExtensionRoleFalconZoom", "Zoom Out"));
             OverrideSprite(TouExtensionCrewAssets.ZoomOutButtonSprite.LoadAsset());
         }
         else if (_isZoomed && Button != null)
         {
-            OverrideName(TouLocale.GetParsed("ExtensionRoleFalconZoomIn", "Zoom In"));
+            OverrideName(ExtensionLocale.GetParsed("ExtensionRoleFalconZoomIn", "Zoom In"));
             OverrideSprite(TouExtensionCrewAssets.ZoomInButtonSprite.LoadAsset());
         }
     }

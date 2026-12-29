@@ -26,7 +26,7 @@ using UnityEngine;
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
 public sealed class BerserkerRole(IntPtr cppPtr)
-    : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable, IUnguessable
+    : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable, IUnguessable
 {
     public static bool PendingWarAnnouncement { get; set; }
     public static bool WarAnnounced { get; set; }
@@ -42,13 +42,13 @@ public sealed class BerserkerRole(IntPtr cppPtr)
 
     public DoomableType DoomHintType => DoomableType.Fearmonger;
     public string LocaleKey => IsWar ? "War" : "Berserker";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", IsWar ? "War" : "Berserker");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", IsWar ? "War" : "Berserker");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     [HideFromIl2Cpp]
@@ -78,7 +78,7 @@ public sealed class BerserkerRole(IntPtr cppPtr)
         }
 
         var task = PlayerTask.GetOrCreateTask<ImportantTextTask>(playerControl, 0);
-        task.Text = $"{TownOfUsColors.Neutral.ToTextColor()}{TouLocale.GetParsed("NeutralKillingTaskHeader")}</color>";
+        task.Text = $"{TownOfUsColors.Neutral.ToTextColor()}{ExtensionLocale.GetParsed("NeutralKillingTaskHeader")}</color>";
     }
 
     [HideFromIl2Cpp]
@@ -88,9 +88,9 @@ public sealed class BerserkerRole(IntPtr cppPtr)
         {
             var warBuilder = new StringBuilder();
             warBuilder.AppendLine(TownOfUsPlugin.Culture,
-                $"{RoleColor.ToTextColor()}{TouLocale.Get("YouAre")}<b> {RoleName},\n<size=80%>{RoleDescription}</size></b></color>");
+                $"{RoleColor.ToTextColor()}{MiraLocaleManager.Get("YouAre")}<b> {RoleName},\n<size=80%>{RoleDescription}</size></b></color>");
             warBuilder.AppendLine(TownOfUsPlugin.Culture,
-                $"<size=60%>{TouLocale.Get("Alignment")}: <b>{MiscUtils.GetParsedRoleAlignment(RoleAlignment, true)}</b></size>");
+                $"<size=60%>{MiraLocaleManager.Get("Alignment")}: <b>{MiscUtils.GetParsedRoleAlignment(RoleAlignment, true)}</b></size>");
             warBuilder.Append("<size=70%>");
             warBuilder.AppendLine(TownOfUsPlugin.Culture, $"{RoleLongDescription}");
             return warBuilder;
@@ -105,7 +105,7 @@ public sealed class BerserkerRole(IntPtr cppPtr)
 
         var needed = (int)options.KillsNeededToTransform;
         builder.AppendLine(TownOfUsPlugin.Culture,
-            $"{TouExtensionColors.Berserker.ToTextColor()}{TouLocale.Get("ExtensionRoleBerserkerKillsTab", "Kills to become War")}: <b>{KillCount}/{needed}</b></color>");
+            $"{TouExtensionColors.Berserker.ToTextColor()}{MiraLocaleManager.Get("ExtensionRoleBerserkerKillsTab", "Kills to become War")}: <b>{KillCount}/{needed}</b></color>");
         return builder;
     }
 
@@ -140,7 +140,7 @@ public sealed class BerserkerRole(IntPtr cppPtr)
 
     public void OffsetButtons()
     {
-        var canVent = CanVentByState() || LocalSettingsTabSingleton<TownOfUsLocalSettings>.Instance.OffsetButtonsToggle.Value;
+        var canVent = CanVentByState() || LocalSettingsTabSingleton<TouLocalTabButtons>.Instance.OffsetButtonsToggle.Value;
         var kill = MiraAPI.Hud.CustomButtonSingleton<BerserkerKillButton>.Instance;
         if (kill != null)
         {
@@ -339,8 +339,8 @@ public sealed class BerserkerRole(IntPtr cppPtr)
 
         PendingWarAnnouncement = false;
         WarAnnounced = true;
-        var msg = TouLocale.GetParsed("ExtensionRoleBerserkerWarAnnouncement", "War has consumed the battlefield.\\%nl\\%\\%color=#EEEEEEFF\\%War\\%/color\\%, Horseman of the Apocalypse, has emerged!");
-        var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TouExtensionColors.War)}>{TouLocale.Get("ExtensionRoleBerserkerWarAnnouncementTitle", "War Warning")}</color>";
+        var msg = ExtensionLocale.GetParsed("ExtensionRoleBerserkerWarAnnouncement", "War has consumed the battlefield.\\%nl\\%\\%color=#EEEEEEFF\\%War\\%/color\\%, Horseman of the Apocalypse, has emerged!");
+        var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TouExtensionColors.War)}>{MiraLocaleManager.Get("ExtensionRoleBerserkerWarAnnouncementTitle", "War Warning")}</color>";
 
         TouMegaChujoweExtension.Modules.RoleAlertUtils.ShowRoleAlert(
             $"<b>{msg.Replace("\n", " ")}</b>",

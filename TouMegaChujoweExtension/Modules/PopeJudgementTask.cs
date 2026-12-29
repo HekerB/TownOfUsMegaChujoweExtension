@@ -51,9 +51,9 @@ public sealed class PopeJudgementTask(nint cppPtr) : PlayerTask(cppPtr)
         _ogShakePeriod = HudManager.Instance.PlayerCam.shakePeriod;
         DataManager.Settings.Gameplay.ScreenShake = true;
 
-        var text = TouLocale.GetParsed("ExtensionRolePopeWarningNotif")
+        var text = ExtensionLocale.GetParsed("ExtensionRolePopeWarningNotif")
             .Replace("<role>",
-                $"{TouExtensionColors.Pope.ToTextColor()}{TouLocale.Get("ExtensionRolePope")}</color>");
+                $"{TouExtensionColors.Pope.ToTextColor()}{MiraLocaleManager.Get("ExtensionRolePope")}</color>");
 
         var notif1 = Helpers.CreateAndShowNotification(
             text.Replace("<time>",

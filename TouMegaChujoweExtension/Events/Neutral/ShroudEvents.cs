@@ -7,6 +7,7 @@ using TownOfUs.Utilities;
 
 namespace TouMegaChujoweExtension.Events.Neutral;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class ShroudEvents
 {
     [RegisterEvent(1)]

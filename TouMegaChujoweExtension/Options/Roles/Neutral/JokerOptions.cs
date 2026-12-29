@@ -14,7 +14,7 @@ public enum JokerWinOptions
 
 public sealed class JokerOptions : AbstractOptionGroup<JokerRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleJoker", "Joker");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleJoker", "Joker");
 
     [ModdedNumberOption("ExtensionOptionJokerKillsToWin", 1f, 10f, 1f, MiraNumberSuffixes.None)]
     public float KillsToWin { get; set; } = 3f;
@@ -31,8 +31,7 @@ public sealed class JokerOptions : AbstractOptionGroup<JokerRole>
     [ModdedToggleOption("ExtensionOptionJokerMoveWithTablet")]
     public bool MoveWithTablet { get; set; } = false;
 
-    [ModdedEnumOption("ExtensionOptionJokerWinMode", typeof(JokerWinOptions),
-        ["JokerWinOptionsSoloWin",
+    [ModdedEnumOption<JokerWinOptions>("ExtensionOptionJokerWinMode", allowedValues: null, values: ["JokerWinOptionsSoloWin",
          "JokerWinOptionsWinWithWinners"])]
     public JokerWinOptions WinMode { get; set; } = JokerWinOptions.SoloWin;
 }

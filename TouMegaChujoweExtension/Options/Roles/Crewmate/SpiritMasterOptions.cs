@@ -9,7 +9,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Crewmate;
 
 public sealed class SpiritMasterOptions : AbstractOptionGroup<SpiritMasterRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleSpiritMaster", "Spirit Master");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleSpiritMaster", "Spirit Master");
 
     [ModdedNumberOption("ExtensionOptionSpiritMasterMediateCooldown", 0f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float MediateCooldown { get; set; } = 10f;
@@ -26,7 +26,7 @@ public sealed class SpiritMasterOptions : AbstractOptionGroup<SpiritMasterRole>
     ];
 
     public ModdedEnumOption<SpiritMasterVisibility> ArrowVisibility { get; } =
-        new("ExtensionOptionSpiritMasterArrowVisibility", SpiritMasterVisibility.Both, ArrowVisibilityValues);
+        new("ExtensionOptionSpiritMasterArrowVisibility", SpiritMasterVisibility.Both, allowedValues: null, values: ArrowVisibilityValues);
 
     private static readonly string[] RevealedTargetValues =
     [
@@ -37,7 +37,7 @@ public sealed class SpiritMasterOptions : AbstractOptionGroup<SpiritMasterRole>
     ];
 
     public ModdedEnumOption<SpiritMasterRevealedTargets> WhoIsRevealed { get; } =
-        new("ExtensionOptionSpiritMasterWhoIsRevealed", SpiritMasterRevealedTargets.OldestDead, RevealedTargetValues);
+        new("ExtensionOptionSpiritMasterWhoIsRevealed", SpiritMasterRevealedTargets.OldestDead, allowedValues: null, values: RevealedTargetValues);
 }
 
 public enum SpiritMasterRevealedTargets

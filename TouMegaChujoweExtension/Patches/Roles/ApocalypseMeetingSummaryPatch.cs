@@ -50,14 +50,14 @@ public static class ApocalypseMeetingSummaryPatch
 
     private static string GetSummaryLine(PlayerControl localPlayer)
     {
-        var soulCollectorRole = localPlayer.GetRole<SoulCollectorRole>();
+        var soulCollectorRole = localPlayer.GetRole<SoulReaperRole>();
         var soulOptions = OptionGroupSingleton<SoulCollectorOptions>.Instance;
         if (soulCollectorRole != null && soulOptions != null)
         {
-            var soulsNeeded = SoulCollectorRole.GetEffectiveSoulGoal(localPlayer);
-            var activeMarks = SoulCollectorRole.GetActiveMarkCount(localPlayer.PlayerId);
+            var soulsNeeded = SoulReaperRole.GetEffectiveSoulGoal(localPlayer);
+            var activeMarks = SoulReaperRole.GetActiveMarkCount(localPlayer.PlayerId);
             var maxMarks = (int)soulOptions.MaxMarks;
-            var soulText = TouLocale.Get(
+            var soulText = MiraLocaleManager.Get(
                     "ExtensionRoleSoulCollectorMeetingSummary",
                     "Souls Claimed: {0} / {1} | Reap Marks: {2} / {3}")
                 .Replace("{0}", soulCollectorRole.SoulsCollected.ToString(CultureInfo.InvariantCulture))
@@ -76,7 +76,7 @@ public static class ApocalypseMeetingSummaryPatch
                                  !player.HasDied() &&
                                  player.HasModifier<BakerBreadModifier>());
             var breadNeeded = BakerRole.GetEffectiveBreadNeeded(localPlayer);
-            var bakerText = TouLocale.Get(
+            var bakerText = MiraLocaleManager.Get(
                     "ExtensionRoleBakerMeetingSummary",
                     "Bread Given: {0} / {1}")
                 .Replace("{0}", breadCount.ToString(CultureInfo.InvariantCulture))
@@ -93,8 +93,8 @@ public static class ApocalypseMeetingSummaryPatch
                                  !player.HasDied() &&
                                  player.HasModifier<FamineStarvedModifier>());
             var famineText = famineRole.CanStarveAnyone
-                ? TouLocale.Get("ExtensionRoleFamineMeetingSummaryUnlocked", "Famine Evolved: the hunger spreads to all.")
-                : TouLocale.Get("ExtensionRoleFamineMeetingSummary", "Marked for Famine: {0}")
+                ? MiraLocaleManager.Get("ExtensionRoleFamineMeetingSummaryUnlocked", "Famine Evolved: the hunger spreads to all.")
+                : MiraLocaleManager.Get("ExtensionRoleFamineMeetingSummary", "Marked for Famine: {0}")
                     .Replace("{0}", starvingCount.ToString(CultureInfo.InvariantCulture));
 
             return $"{TouExtensionColors.Famine.ToTextColor()}{famineText}</color>";
@@ -106,13 +106,13 @@ public static class ApocalypseMeetingSummaryPatch
         {
             if (berserkerRole.IsWar)
             {
-                var warText = TouLocale.Get("ExtensionRoleWarMeetingSummary", "War Evolved: the battlefield is yours.");
+                var warText = MiraLocaleManager.Get("ExtensionRoleWarMeetingSummary", "War Evolved: the battlefield is yours.");
                 return $"{TouExtensionColors.War.ToTextColor()}{warText}</color>";
             }
 
             var needed = (int)berserkerOptions.KillsNeededToTransform;
             var kills = Math.Min(berserkerRole.KillCount, needed);
-            var berserkerText = TouLocale.Get("ExtensionRoleBerserkerMeetingSummary", "Kills to become War: {0} / {1}")
+            var berserkerText = MiraLocaleManager.Get("ExtensionRoleBerserkerMeetingSummary", "Kills to become War: {0} / {1}")
                 .Replace("{0}", kills.ToString(CultureInfo.InvariantCulture))
                 .Replace("{1}", needed.ToString(CultureInfo.InvariantCulture));
 
@@ -122,14 +122,14 @@ public static class ApocalypseMeetingSummaryPatch
         var warRole = localPlayer.GetRole<WarRole>();
         if (warRole != null)
         {
-            var warText = TouLocale.Get("ExtensionRoleWarMeetingSummary", "War Evolved: the battlefield is yours.");
+            var warText = MiraLocaleManager.Get("ExtensionRoleWarMeetingSummary", "War Evolved: the battlefield is yours.");
             return $"{TouExtensionColors.War.ToTextColor()}{warText}</color>";
         }
 
-        var deathRole = localPlayer.GetRole<DeathRole>();
+        var deathRole = localPlayer.GetRole<DeathbringerRole>();
         if (deathRole != null)
         {
-            var deathText = TouLocale.Get("ExtensionRoleDeathMeetingSummary", "Death Evolved: no soul escapes.");
+            var deathText = MiraLocaleManager.Get("ExtensionRoleDeathMeetingSummary", "Death Evolved: no soul escapes.");
             return $"{TouExtensionColors.Death.ToTextColor()}{deathText}</color>";
         }
 

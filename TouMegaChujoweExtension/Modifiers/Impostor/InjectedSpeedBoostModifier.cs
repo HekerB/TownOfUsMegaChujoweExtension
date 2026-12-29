@@ -20,8 +20,8 @@ public sealed class InjectedSpeedBoostModifier(float duration, InjectorEffectDur
     {
         if (isInjected) return "Injected (Speed Boost)";
         return durationType == InjectorEffectDurationType.AllGame
-            ? TouLocale.Get("ModifierNameSpeedBoost", "Speed boost")
-            : TouLocale.Get("ModifierNameTemporarySpeedBoost", "Temporary speed boost");
+            ? MiraLocaleManager.Get("ModifierNameSpeedBoost", "Speed boost")
+            : MiraLocaleManager.Get("ModifierNameTemporarySpeedBoost", "Temporary speed boost");
     }
 
     public Guid InjectionId { get; set; }
@@ -74,7 +74,7 @@ public sealed class InjectedSpeedBoostModifier(float duration, InjectorEffectDur
 
     public string GetEffectDescription()
     {
-        return TouLocale.GetParsed("ExtensionInjectorEffectDescriptionSpeedBoost", "1.5x speed");
+        return ExtensionLocale.GetParsed("ExtensionInjectorEffectDescriptionSpeedBoost", "1.5x speed");
     }
 }
 

@@ -22,7 +22,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Neutral;
 
 public sealed class BakerGiveButton : TownOfUsRoleButton<BakerRole, PlayerControl>
 {
-    public override string Name => TouLocale.Get("ExtensionRoleBakerGive", "Give");
+    public override string Name => MiraLocaleManager.Get("ExtensionRoleBakerGive", "Give");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Baker;
     public override float Cooldown => Math.Clamp(OptionGroupSingleton<BakerOptions>.Instance.GiveCooldown + MapCooldown, 0f, 120f);

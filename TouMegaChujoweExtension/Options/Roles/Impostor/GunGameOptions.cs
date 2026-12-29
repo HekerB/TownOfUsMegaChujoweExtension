@@ -10,12 +10,11 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class GunGameOptions : AbstractOptionGroup<GunGameRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleGunGame", "Gun Game");
-    public ModdedEnumOption GunGameGuess { get; } = new(
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleGunGame", "Gun Game");
+    public ModdedEnumOption<CacheRoleGuess> GunGameGuess { get; } = new(
         "ExtensionOptionGunGameGuessAs",
-        (int)CacheRoleGuess.ActiveOrCachedRole,
-        typeof(CacheRoleGuess),
-        [
+        CacheRoleGuess.ActiveOrCachedRole,
+        allowedValues: null, values: [
             "ExtensionOptionGunGameGuessAsEnumGunGame",
             "ExtensionOptionGunGameGuessAsEnumCurrentRole",
             "ExtensionOptionGunGameGuessAsEnumGunGameOrCurrentRole"

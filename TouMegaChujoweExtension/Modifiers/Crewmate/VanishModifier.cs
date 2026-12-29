@@ -62,7 +62,7 @@ public sealed class VanishModifier : ConcealedModifier, IVisualAppearance
         {
             var button = CustomButtonSingleton<VanisherVanishButton>.Instance;
             button.OverrideSprite(TouCrewAssets.CrewUnswoopSprite.LoadAsset());
-            button.OverrideName(TouLocale.Get("ExtensionRoleVanisherUnvanish", "Unvanish"));
+            button.OverrideName(MiraLocaleManager.Get("ExtensionRoleVanisherUnvanish", "Unvanish"));
         }
     }
 
@@ -94,7 +94,7 @@ public sealed class VanishModifier : ConcealedModifier, IVisualAppearance
         {
             var button = CustomButtonSingleton<VanisherVanishButton>.Instance;
             button.OverrideSprite(TouCrewAssets.CrewSwoopSprite.LoadAsset());
-            button.OverrideName(TouLocale.Get("ExtensionRoleVanisherVanish", "Vanish"));
+            button.OverrideName(MiraLocaleManager.Get("ExtensionRoleVanisherVanish", "Vanish"));
 
             if (MeetingHud.Instance == null)
             {

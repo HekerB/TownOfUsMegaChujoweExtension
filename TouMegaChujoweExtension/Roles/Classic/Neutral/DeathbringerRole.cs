@@ -17,31 +17,31 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Neutral;
 
-public sealed class DeathRole(IntPtr cppPtr)
-    : NeutralRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IUnguessable
+public sealed class DeathbringerRole(IntPtr cppPtr)
+    : NeutralRole(cppPtr), IExtensionRole, IWikiDiscoverable, IUnguessable
 {
     public const string DeathReason = "ExtensionDeathClaimed";
 
     [HideFromIl2Cpp]
     public bool Announced
     {
-        get => SoulCollectorRole.DeathAnnounced;
-        set => SoulCollectorRole.DeathAnnounced = value;
+        get => SoulReaperRole.DeathAnnounced;
+        set => SoulReaperRole.DeathAnnounced = value;
     }
 
     public string LocaleKey => "Death";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Death");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Deathbringer");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
-    public string YouAreText => TouLocale.Get("YouAre");
-    public string YouWereText => TouLocale.Get("YouWere");
+    public string YouAreText => MiraLocaleManager.Get("YouAre");
+    public string YouWereText => MiraLocaleManager.Get("YouWere");
     public bool IsGuessable => false;
-    public RoleBehaviour AppearAs => RoleManager.Instance.GetRole((RoleTypes)RoleId.Get<SoulCollectorRole>());
+    public RoleBehaviour AppearAs => RoleManager.Instance.GetRole((RoleTypes)RoleId.Get<SoulReaperRole>());
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription");
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription");
     }
 
     [HideFromIl2Cpp]
@@ -51,8 +51,8 @@ public sealed class DeathRole(IntPtr cppPtr)
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.Get("ExtensionRoleSoulCollectorReap", "Reap"),
-            TouLocale.Get("ExtensionRoleDeathReapWikiDescription", "Kill a player and leave a blackened unreportable body."),
+            MiraLocaleManager.Get("ExtensionRoleSoulCollectorReap", "Reap"),
+            MiraLocaleManager.Get("ExtensionRoleDeathReapWikiDescription", "Kill a player and leave a blackened unreportable body."),
             TouNeutAssets.ReapSprite)
     ];
 
@@ -84,8 +84,8 @@ public sealed class DeathRole(IntPtr cppPtr)
             return;
         }
 
-        var msg = TouLocale.GetParsed("ExtensionRoleSoulCollectorDeathAnnouncement", "The final soul has been claimed.\\%nl\\%\\%color=#202020FF\\%Death\\%/color\\%, Horseman of the Apocalypse, has emerged!");
-        var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TownOfUsColors.SoulCollector)}>{TouLocale.Get("ExtensionRoleSoulCollectorDeathAnnouncementTitle", "Death Warning")}</color>";
+        var msg = ExtensionLocale.GetParsed("ExtensionRoleSoulCollectorDeathAnnouncement", "The final soul has been claimed.\\%nl\\%\\%color=#202020FF\\%Death\\%/color\\%, Horseman of the Apocalypse, has emerged!");
+        var title = $"<color=#{UnityEngine.ColorUtility.ToHtmlStringRGBA(TownOfUsColors.SoulCollector)}>{MiraLocaleManager.Get("ExtensionRoleSoulCollectorDeathAnnouncementTitle", "Death Warning")}</color>";
 
         try
         {
@@ -181,7 +181,7 @@ public sealed class DeathRole(IntPtr cppPtr)
         }
 
         var deathCount = PlayerControl.AllPlayerControls.ToArray()
-            .Count(x => x != null && !x.HasDied() && x.Data?.Role is DeathRole);
+            .Count(x => x != null && !x.HasDied() && x.Data?.Role is DeathbringerRole);
 
         if (MiscUtils.KillersAliveCount > deathCount)
         {
@@ -238,7 +238,7 @@ public sealed class DeathRole(IntPtr cppPtr)
         if (death == null ||
             target == null ||
             target.HasDied() ||
-            death.Data?.Role is not DeathRole ||
+            death.Data?.Role is not DeathbringerRole ||
             ApocalypseUtils.AreAllied(death, target))
         {
             return;
@@ -258,7 +258,7 @@ public sealed class DeathRole(IntPtr cppPtr)
     public static void RpcMarkDeathBody(PlayerControl death, byte targetId)
     {
         var target = MiscUtils.PlayerById(targetId);
-        if (death == null || target == null || death.Data?.Role is not DeathRole || ApocalypseUtils.AreAllied(death, target))
+        if (death == null || target == null || death.Data?.Role is not DeathbringerRole || ApocalypseUtils.AreAllied(death, target))
         {
             return;
         }
@@ -273,7 +273,7 @@ public sealed class DeathRole(IntPtr cppPtr)
         stringB.AppendLine(TownOfUsPlugin.Culture,
             $"{RoleColor.ToTextColor()}{YouAreText}<b> {RoleName},\n<size=80%>{RoleDescription}</size></b></color>");
         stringB.AppendLine(TownOfUsPlugin.Culture,
-            $"<size=60%>{TouLocale.Get("Alignment")}: <b>{MiscUtils.GetParsedRoleAlignment(RoleAlignment, true)}</b></size>");
+            $"<size=60%>{MiraLocaleManager.Get("Alignment")}: <b>{MiscUtils.GetParsedRoleAlignment(RoleAlignment, true)}</b></size>");
         stringB.Append("<size=70%>");
         stringB.AppendLine(TownOfUsPlugin.Culture, $"{RoleLongDescription}");
 

@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Neutral;
 
 public sealed class BountyHunterOptions : AbstractOptionGroup<BountyHunterRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleBountyHunter", "Bounty Hunter");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleBountyHunter", "Bounty Hunter");
 
     public ModdedNumberOption KillCooldown { get; } =
         new("ExtensionOptionBHKillCooldown", 30f, 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds);
@@ -24,7 +24,7 @@ public sealed class BountyHunterOptions : AbstractOptionGroup<BountyHunterRole>
 
     public ModdedEnumOption<BountyHunterArrowRange> ArrowRange { get; } =
         new("ExtensionOptionBHArrowRange", BountyHunterArrowRange.Short,
-            ["ExtensionOptionBHArrowRangeShort",
+            allowedValues: null, values: ["ExtensionOptionBHArrowRangeShort",
              "ExtensionOptionBHArrowRangeMedium",
              "ExtensionOptionBHArrowRangeLong",
              "ExtensionOptionBHArrowRangeInfinite"])
@@ -35,8 +35,7 @@ public sealed class BountyHunterOptions : AbstractOptionGroup<BountyHunterRole>
     public ModdedNumberOption TargetsToKill { get; } =
         new("ExtensionOptionBHTargetsToKill", 3f, 1f, 5f, 1f, MiraNumberSuffixes.None);
 
-    [ModdedEnumOption("ExtensionOptionBHWinMode", typeof(BountyHunterWinMode),
-        ["ExtensionOptionBHWinModeEnumSoloWin",
+    [ModdedEnumOption<BountyHunterWinMode>("ExtensionOptionBHWinMode", allowedValues: null, values: ["ExtensionOptionBHWinModeEnumSoloWin",
          "ExtensionOptionBHWinModeEnumLeavesInVictory"])]
     public BountyHunterWinMode WinMode { get; set; } = BountyHunterWinMode.SoloWin;
 }

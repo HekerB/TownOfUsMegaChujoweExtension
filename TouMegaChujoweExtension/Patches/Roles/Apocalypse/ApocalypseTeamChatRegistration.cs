@@ -1,3 +1,4 @@
+using TownOfUs.Modules;
 using MiraAPI.GameOptions;
 using TouMegaChujoweExtension.Modules;
 using TouMegaChujoweExtension.Options;
@@ -34,7 +35,7 @@ public static class ApocalypseTeamChatRegistration
                 return localPlayer != null && ApocalypseUtils.IsApocalypsePlayer(localPlayer);
             },
             SendMessage = (sender, message) => ApocalypseChatPatches.RpcSendApocalypseChat(sender, message),
-            GetDisplayText = () => TouLocale.Get("ExtensionApocalypseChatDisplayName", "Apocalypse Chat"),
+            GetDisplayText = () => MiraLocaleManager.Get("ExtensionApocalypseChatDisplayName", "Apocalypse Chat"),
             DisplayTextColor = TouExtensionColors.Famine,
             BackgroundColor = new Color(0.12f, 0.18f, 0.1f, 0.9f),
             CanDeadPlayerSee = deadPlayer =>
@@ -45,7 +46,7 @@ public static class ApocalypseTeamChatRegistration
                 }
 
                 return deadPlayer != null &&
-                       (ApocalypseUtils.IsApocalypsePlayer(deadPlayer) || DeathHandlerModifier.IsFullyDead(deadPlayer));
+                       (ApocalypseUtils.IsApocalypsePlayer(deadPlayer) || DeathHistoryUtils.IsFullyDead(deadPlayer));
             }
         };
 

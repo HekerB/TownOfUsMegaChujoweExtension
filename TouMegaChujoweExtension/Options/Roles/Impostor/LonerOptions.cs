@@ -9,7 +9,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class LonerOptions : AbstractOptionGroup<LonerRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleLoner", "Loner");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleLoner", "Loner");
 
     [ModdedToggleOption("ExtensionOptionLonerChangeRoleAfterKills")]
     public bool ChangeRoleAfterKills { get; set; } = false;

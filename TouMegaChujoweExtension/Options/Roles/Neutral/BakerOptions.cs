@@ -8,7 +8,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Neutral;
 
 public sealed class BakerOptions : AbstractOptionGroup<BakerRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleBaker", "Baker");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleBaker", "Baker");
 
     [ModdedNumberOption("ExtensionOptionBakerInstantFamineChance", 0f, 100f, 5f, MiraNumberSuffixes.Percent)]
     public float InstantFamineChance { get; set; } = 0f;

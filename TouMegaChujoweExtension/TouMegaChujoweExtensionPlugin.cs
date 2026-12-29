@@ -40,9 +40,9 @@ public partial class TouMegaChujoweExtensionPlugin : BasePlugin, IMiraPlugin
         ? "TOU Mega Ch**owe Extension"
         : "TOU Mega Chujowe Extension";
 
-    public string CustomOptionMenuNameOne => TownOfUs.Modules.Localization.TouLocale.Get("TOUMCETabOptionBetterRoles");
+    public string CustomOptionMenuNameOne => MiraLocaleManager.Get("TOUMCETabOptionBetterRoles");
 
-    public string CustomOptionMenuOneDescription => TownOfUs.Modules.Localization.TouLocale.Get("TOUMCETabOptionBetterRolesDesc");
+    public string CustomOptionMenuOneDescription => MiraLocaleManager.Get("TOUMCETabOptionBetterRolesDesc");
 
     public static bool IsDevBuild => false;
 
@@ -77,6 +77,8 @@ public partial class TouMegaChujoweExtensionPlugin : BasePlugin, IMiraPlugin
             .Replace("ToU: Chujowe", "ToU: Ch**owe");
     }
 
+    public bool ForceRegisterEvents => false;
+
     public ConfigFile GetConfigFile() => Config;
 
     public static Harmony Harmony { get; private set; } = null!;
@@ -95,7 +97,6 @@ public partial class TouMegaChujoweExtensionPlugin : BasePlugin, IMiraPlugin
         IL2CPPChainloader.Instance.Finished += Patches.Roles.Jackal.JackalTeamChatRegistration.Register;
         IL2CPPChainloader.Instance.Finished += Patches.Roles.Apocalypse.ApocalypseTeamChatRegistration.Register;
         // IL2CPPChainloader.Instance.Finished += Patches.Roles.Agent.AgentTeamChatRegistration.Register;
-        IL2CPPChainloader.Instance.Finished += Patches.Roles.Pelican.PelicanTargetBlockPatches.Init;
         IL2CPPChainloader.Instance.Finished += RegisterPerfectCommsIntegrationIfLoaded;
         IL2CPPChainloader.Instance.Finished += () => ExtensionModNewsFetcher.CheckForNews();
 
@@ -234,7 +235,10 @@ public partial class TouMegaChujoweExtensionPlugin : BasePlugin, IMiraPlugin
     {
         try
         {
-            return type.GetCustomAttributes(typeof(HarmonyPatch), true).Length > 0;
+            return type.IsDefined(typeof(HarmonyPatch), true) ||
+                   (type.IsDefined(typeof(MiraAPI.Events.RegisterEventContainerAttribute), false) &&
+                    type.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
+                        .Any(method => method.IsDefined(typeof(HarmonyPatch), false)));
         }
         catch
         {

@@ -1,3 +1,4 @@
+using TownOfUs.Modules;
 using Hazel;
 using Il2CppInterop.Runtime.Injection;
 using MiraAPI.GameEnd;
@@ -79,13 +80,16 @@ public sealed class PopeJudgementSystem(nint cppPtr) : Il2CppSystem.Object(cppPt
                                          .Where(x => !x.HasDied() && x.PlayerId != pope.PlayerId))
                             {
                                 player.Die(DeathReason.Kill, false);
-                                DeathHandlerModifier.UpdateDeathHandlerImmediate(player,
-                                    TouLocale.Get("ExtensionDiedToPopeJudgement", "Sanctified"),
-                                    DeathEventHandlers.CurrentRound,
-                                    DeathHandlerOverride.SetTrue,
-                                    TouLocale.GetParsed("ExtensionDiedByStringBasic", "Killed by <player>")
+                                GameHistory.UpdatePlayerDeathData(
+                                    player: player,
+                                    causeOfDeath: MiraLocaleManager.Get("ExtensionDiedToPopeJudgement", "Sanctified"),
+                                    roundOfDeath: HudManagerHelper.Instance.CurrentRound,
+                                    diedThisRound: DeathHandlerOverride.SetTrue,
+                                    killedBy: ExtensionLocale.GetParsed("ExtensionDiedByStringBasic", "Killed by <player>")
                                         .Replace("<player>", pope.Data.PlayerName),
-                                    lockInfo: DeathHandlerOverride.SetTrue);
+                                    lockInfo: DeathHandlerOverride.SetTrue,
+                                    additionalDelayTime: 0f
+                                );
                             }
                         }
                     }

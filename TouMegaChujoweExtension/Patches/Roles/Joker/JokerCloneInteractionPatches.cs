@@ -32,6 +32,7 @@ public static class JokerCloneInteractionPatches
         "BerserkerRole",
         "BountyHunterRole",
         "DeathRole",
+        "DeathbringerRole",
         "DeputyRole",
         "DoppelgangerRole",
         "FamineRole",
@@ -48,6 +49,7 @@ public static class JokerCloneInteractionPatches
         "SheriffRole",
         "ShroudRole",
         "SoulCollectorRole",
+        "SoulReaperRole",
         "VampireHunterRole",
         "VampireRole",
         "VeteranRole",
@@ -694,7 +696,7 @@ public static class JokerCloneInteractionPatches
     }
 }
 
-[HarmonyPatch(typeof(HudManagerPatches), nameof(HudManagerPatches.UpdateCamouflageComms))]
+[HarmonyPatch(typeof(HudManagerHelper), nameof(HudManagerHelper.UpdateCamouflageComms))]
 public static class JokerCloneCamoCommsPatch
 {
     public static void Postfix()

@@ -36,7 +36,7 @@ public enum InjectorEffectType
 
 public sealed class InjectorOptions : AbstractOptionGroup<InjectorRole>, IWikiOptionsSummaryProvider
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleInjector", "Injector");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleInjector", "Injector");
 
     [ModdedNumberOption("ExtensionOptionInjectorInjectCooldown", 5f, 120f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float InjectCooldown { get; set; } = 25f;
@@ -55,7 +55,7 @@ public sealed class InjectorOptions : AbstractOptionGroup<InjectorRole>, IWikiOp
     ];
 
     public ModdedEnumOption<InjectorEffectDurationType> EffectDurationType { get; } =
-        new("ExtensionOptionInjectorEffectDurationType", InjectorEffectDurationType.SetTime, EffectDurationTypeValues);
+        new("ExtensionOptionInjectorEffectDurationType", InjectorEffectDurationType.SetTime, allowedValues: null, values: EffectDurationTypeValues);
 
     public ModdedNumberOption EffectDurationOption { get; } = new("ExtensionOptionInjectorEffectDuration", 45f, 5f, 200f, 5f, MiraNumberSuffixes.Seconds)
     {

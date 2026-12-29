@@ -10,6 +10,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Events.Neutral;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class PopeEvents
 {
     public static void CheckCanonized(PlayerControl source, PlayerControl target)

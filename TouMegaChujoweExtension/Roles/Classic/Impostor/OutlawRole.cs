@@ -11,17 +11,17 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 
-public sealed class OutlawRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class OutlawRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Death;
     public string LocaleKey => "Outlaw";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Outlaw");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb", "Double the trouble");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription", "Kill two players in quick succession");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Outlaw");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb", "Double the trouble");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription", "Kill two players in quick succession");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription",
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription",
             "The Outlaw can perform a double kill. After killing a player, they have a short window to kill a second player without cooldown. If the window expires, the normal kill cooldown applies.") +
                MiscUtils.AppendOptionsText(GetType());
     }

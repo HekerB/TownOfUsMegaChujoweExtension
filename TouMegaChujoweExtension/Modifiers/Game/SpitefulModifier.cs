@@ -13,27 +13,28 @@ namespace TouMegaChujoweExtension.Modifiers.Game;
 
 public sealed class SpitefulModifier : UniversalGameModifier, IWikiDiscoverable
 {
-    public override string LocaleKey => "Spiteful";
-    public override string ModifierName => TouLocale.Get($"ExtensionModifier{LocaleKey}");
-    public override string IntroInfo => TouLocale.GetParsed($"ExtensionModifier{LocaleKey}IntroBlurb");
+    public override string IdPrefix => "TouMegaChujoweExtension.Modifier";
+    public override string IdPart => "Spiteful";
+    public override string ModifierName => MiraLocaleManager.Get($"ExtensionModifier{IdPart}");
+    public override string IntroInfo => ExtensionLocale.GetParsed($"ExtensionModifier{IdPart}IntroBlurb");
     public override LoadableAsset<Sprite>? ModifierIcon => TouExtensionModifierIcons.SpitefulModifierIcon;
 
     public override string GetDescription()
     {
-        return TouLocale.GetParsed($"ExtensionModifier{LocaleKey}TabDescription");
+        return ExtensionLocale.GetParsed($"ExtensionModifier{IdPart}TabDescription");
     }
 
     public string GetAdvancedDescription()
     {
         var options = OptionGroupSingleton<SpitefulModifierOptions>.Instance;
-        var description = TouLocale.GetParsed($"ExtensionModifier{LocaleKey}WikiDescription");
+        var description = ExtensionLocale.GetParsed($"ExtensionModifier{IdPart}WikiDescription");
 
-        var effectTypeName = TouLocale.Get("ExtensionModifierSpitefulEffectType");
+        var effectTypeName = MiraLocaleManager.Get("ExtensionModifierSpitefulEffectType");
         var effectTypeValue = options.SpitefulEffectType.Value switch
         {
-            SpitefulEffectType.LowerVision => TouLocale.Get("ExtensionModifierSpitefulEffectTypeEnumLowerVision"),
-            SpitefulEffectType.Slowness => TouLocale.Get("ExtensionModifierSpitefulEffectTypeEnumSlowness"),
-            SpitefulEffectType.IncreasedCooldowns => TouLocale.Get("ExtensionModifierSpitefulEffectTypeEnumIncreasedCooldowns"),
+            SpitefulEffectType.LowerVision => MiraLocaleManager.Get("ExtensionModifierSpitefulEffectTypeEnumLowerVision"),
+            SpitefulEffectType.Slowness => MiraLocaleManager.Get("ExtensionModifierSpitefulEffectTypeEnumSlowness"),
+            SpitefulEffectType.IncreasedCooldowns => MiraLocaleManager.Get("ExtensionModifierSpitefulEffectTypeEnumIncreasedCooldowns"),
             _ => options.SpitefulEffectType.Value.ToString()
         };
 
@@ -44,12 +45,12 @@ public sealed class SpitefulModifier : UniversalGameModifier, IWikiDiscoverable
 
         if (string.IsNullOrWhiteSpace(optionsText))
         {
-            description += $"\n\n<size=50%> \n</size><b>{TownOfUsColors.Vigilante.ToTextColor()}{TouLocale.Get("Options")}</color></b>";
+            description += $"\n\n<size=50%> \n</size><b>{TownOfUsColors.Vigilante.ToTextColor()}{MiraLocaleManager.Get("Options")}</color></b>";
             description += $"\n{punishmentEffectLine}";
         }
         else if (!alreadyIncluded)
         {
-            var headerText = $"\n<size=50%> \n</size><b>{TownOfUsColors.Vigilante.ToTextColor()}{TouLocale.Get("Options")}</color></b>";
+            var headerText = $"\n<size=50%> \n</size><b>{TownOfUsColors.Vigilante.ToTextColor()}{MiraLocaleManager.Get("Options")}</color></b>";
             var headerIndex = optionsText.IndexOf(headerText, StringComparison.Ordinal);
 
             if (headerIndex >= 0)
@@ -61,7 +62,7 @@ public sealed class SpitefulModifier : UniversalGameModifier, IWikiDiscoverable
             }
             else
             {
-                description += $"\n\n<size=50%> \n</size><b>{TownOfUsColors.Vigilante.ToTextColor()}{TouLocale.Get("Options")}</color></b>";
+                description += $"\n\n<size=50%> \n</size><b>{TownOfUsColors.Vigilante.ToTextColor()}{MiraLocaleManager.Get("Options")}</color></b>";
                 description += $"\n{punishmentEffectLine}";
                 description += optionsText;
             }

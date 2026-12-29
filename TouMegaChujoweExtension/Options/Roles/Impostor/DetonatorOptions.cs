@@ -12,7 +12,7 @@ namespace TouMegaChujoweExtension.Options.Roles.Impostor;
 
 public sealed class DetonatorOptions : AbstractOptionGroup<DetonatorRole>
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleDetonator", "Detonator");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleDetonator", "Detonator");
 
     [ModdedNumberOption("ExtensionOptionDetonatorManualDetonateDelay", 0f, 30f, 1f, MiraNumberSuffixes.Seconds)]
     public float ManualDetonateDelay { get; set; } = 10f;

@@ -1,3 +1,4 @@
+using TownOfUs.Modules;
 using MiraAPI.Events.Vanilla.Meeting.Voting;
 using MiraAPI.Events.Vanilla.Meeting;
 using MiraAPI.Events.Vanilla.Player;
@@ -12,6 +13,7 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Events.Neutral;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class LawyerEvents
 {
     public static readonly Dictionary<byte, byte> ObjectedVoterOriginalVotes = [];
@@ -70,11 +72,14 @@ public static class LawyerEvents
 
                 if (OptionGroupSingleton<LawyerOptions>.Instance.GetVotedOutWithClient)
                 {
-                    DeathHandlerModifier.UpdateDeathHandlerImmediate(lawyer.Player,
-                        TouLocale.Get("ExtensionLawyerDiedWithClient"),
-                        DeathEventHandlers.CurrentRound,
-                        DeathHandlerOverride.SetFalse,
-                        lockInfo: DeathHandlerOverride.SetTrue);
+                    GameHistory.UpdatePlayerDeathData(
+                        player: lawyer.Player,
+                        causeOfDeath: MiraLocaleManager.Get("ExtensionLawyerDiedWithClient"),
+                        roundOfDeath: HudManagerHelper.Instance.CurrentRound,
+                        diedThisRound: DeathHandlerOverride.SetFalse,
+                        lockInfo: DeathHandlerOverride.SetTrue,
+                        additionalDelayTime: 0f
+                    );
                     lawyer.Player.Exiled();
                 }
 

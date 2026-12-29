@@ -15,19 +15,19 @@ using UnityEngine;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Impostor;
 
-public sealed class WitchRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class WitchRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     private static readonly List<PlayerControl> _pendingNotifications = new();
 
     public DoomableType DoomHintType => DoomableType.Trickster;
     public string LocaleKey => "Witch";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     public Color RoleColor => TouExtensionColors.Witch;
@@ -49,8 +49,8 @@ public sealed class WitchRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
         {
             return new List<CustomButtonWikiDescription>
             {
-                new(TouLocale.GetParsed($"ExtensionRole{LocaleKey}Spell", "Spell"),
-                    TouLocale.GetParsed($"ExtensionRole{LocaleKey}SpellWikiDescription"),
+                new(ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}Spell", "Spell"),
+                    ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}SpellWikiDescription"),
                     TouExtensionImpAssets.SpellButtonSprite)
             };
         }
@@ -174,7 +174,7 @@ public sealed class WitchRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
         }
 
         var witchColor = ColorUtility.ToHtmlStringRGBA(TouExtensionColors.Witch);
-        var title = $"<color=#{witchColor}>{TouLocale.Get("ExtensionRoleWitch", "Witch")}</color>";
+        var title = $"<color=#{witchColor}>{MiraLocaleManager.Get("ExtensionRoleWitch", "Witch")}</color>";
 
         string message;
         if (newlySpellboundPlayers.Count > 1)
@@ -191,7 +191,7 @@ public sealed class WitchRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
             }).Where(s => !string.IsNullOrEmpty(s)));
 
 
-            var baseMessage = TouLocale.GetParsed("ExtensionWitchSpellNotificationMultiple",
+            var baseMessage = ExtensionLocale.GetParsed("ExtensionWitchSpellNotificationMultiple",
                 $"Multiple players have been cursed:\n&lt;players&gt;\nVote out or kill the Witch to save them!");
 
 
@@ -206,7 +206,7 @@ public sealed class WitchRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
             var sp = newlySpellboundPlayers[0];
             if (sp == null || sp.Player == null || sp.Player.Data == null) return;
             var remainingInt = Mathf.RoundToInt(sp.MeetingsRemaining);
-            var baseMessage = TouLocale.GetParsed("ExtensionWitchSpellNotification",
+            var baseMessage = ExtensionLocale.GetParsed("ExtensionWitchSpellNotification",
                 $"&lt;player&gt; has been cursed! They have &lt;meetings&gt; meeting(s) left. Vote out or kill the Witch to save them!");
 
 
@@ -287,7 +287,7 @@ public sealed class WitchRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
         WitchSpellboundIndicatorPatch.UpdateRoleNameTextPostfix();
         if (MeetingHud.Instance != null)
         {
-            var pva = MeetingHud.Instance.playerStates.FirstOrDefault(x => x.TargetPlayerId == targetId);
+            var pva = MeetingHud.Instance.playerStates.FirstOrDefault(x => x.PlayerId == targetId);
             if (pva != null) pva.NameText.color = Color.white;
         }
     }
@@ -318,7 +318,7 @@ public sealed class WitchRole(IntPtr cppPtr) : ImpostorRole(cppPtr), ITownOfUsRo
             {
                 foreach (var pva in MeetingHud.Instance.playerStates)
                 {
-                    var pc = MiscUtils.PlayerById(pva.TargetPlayerId);
+                    var pc = MiscUtils.PlayerById(pva.PlayerId);
                     if (pc != null && !pc.HasModifier<WitchSpellboundModifier>())
                     {
                         pva.NameText.color = Color.white;

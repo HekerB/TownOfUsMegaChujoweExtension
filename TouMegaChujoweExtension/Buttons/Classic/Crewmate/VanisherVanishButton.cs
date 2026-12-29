@@ -14,7 +14,7 @@ namespace TouMegaChujoweExtension.Buttons.Classic.Crewmate;
 public sealed class VanisherVanishButton : TownOfUsRoleButton<VanisherRole>
 {
     public override Color TextOutlineColor => TouExtensionColors.Vanisher;
-    public override string Name => TouLocale.GetParsed("ExtensionRoleVanisherVanish", "Vanish");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleVanisherVanish", "Vanish");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override float Cooldown => Math.Clamp(OptionGroupSingleton<VanisherOptions>.Instance.VanishCooldown + MapCooldown, 5f, 120f);
     public override float EffectDuration => OptionGroupSingleton<VanisherOptions>.Instance.VanishDuration;

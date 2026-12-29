@@ -22,7 +22,7 @@ public sealed class CharlatanDeceiveButton : TownOfUsRoleButton<CharlatanRole, D
     private Vector3 _defaultButtonLocalPos;
     private bool _hasCapturedButtonPos;
 
-    public override string Name => TouLocale.GetParsed("ExtensionRoleCharlatanDeceive", "Deceive");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleCharlatanDeceive", "Deceive");
     public override BaseKeybind Keybind => Keybinds.TertiaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Charlatan;
     public override bool Enabled(RoleBehaviour? role) => base.Enabled(role) && OptionGroupSingleton<CharlatanOptions>.Instance.DeceiveEnabled;

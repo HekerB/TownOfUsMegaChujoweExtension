@@ -28,7 +28,7 @@ public enum DoctorEffectType
 
 public sealed class DoctorOptions : AbstractOptionGroup<DoctorRole>, IWikiOptionsSummaryProvider
 {
-    public override string GroupName => TouLocale.Get("ExtensionRoleDoctor", "Doctor");
+    public override string GroupName => MiraLocaleManager.Get("ExtensionRoleDoctor", "Doctor");
 
     [ModdedNumberOption("ExtensionOptionDoctorInjectCooldown", 5f, 120f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float InjectCooldown { get; set; } = 30f;
@@ -44,7 +44,7 @@ public sealed class DoctorOptions : AbstractOptionGroup<DoctorRole>, IWikiOption
     ];
 
     public ModdedEnumOption<DoctorEffectDurationType> EffectDurationType { get; } =
-        new("ExtensionOptionDoctorEffectDurationType", DoctorEffectDurationType.SetTime, EffectDurationTypeValues);
+        new("ExtensionOptionDoctorEffectDurationType", DoctorEffectDurationType.SetTime, allowedValues: null, values: EffectDurationTypeValues);
 
     public ModdedNumberOption EffectDurationOption { get; } = new("ExtensionOptionDoctorEffectDuration", 30f, 5f, 200f, 5f, MiraNumberSuffixes.Seconds)
     {

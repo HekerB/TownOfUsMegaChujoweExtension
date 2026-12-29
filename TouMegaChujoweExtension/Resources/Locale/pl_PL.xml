@@ -44,7 +44,7 @@
   <string name="TouRoleRevealerMessageTitle">Raport z pulapek</string>
 
   <!-- Trapper Role -->
-  <string name="ExtensionRoleTrapper">Sidlarz</string>
+  <string name="ExtensionRoleTrapper">Sidlarz wentylacyjny</string>
   <string name="ExtensionRoleTrapperIntroBlurb">Zastawiaj sidla w wentylacji, by unieruchamiac innych.</string>
   <string name="ExtensionRoleTrapperTabDescription">Zabezpieczaj wentylacje na mapie.\%nl\%Gracze korzystajacy z nich zostana uwiezieni.</string>
   <string name="ExtensionRoleTrapperWikiDescription">Sidlarz to rola Zalogi zdolna do sabotowania wentylacji. Kazdy, kto sprobuje skorzystac z zaminowanego ventu, zostanie ogluszony, a Sidlarz otrzyma alert.</string>
@@ -384,7 +384,7 @@
   <string name="ExtensionWitchSpellNotificationMultiple">Wielu graczy zostalo przekletych:\n&lt;players&gt;\nZabijcie Wiedzme!</string>
 
   <!-- Wraith Role -->
-  <string name="ExtensionRoleWraith">Upior</string>
+  <string name="ExtensionRoleWraith">Upiór Latarni</string>
   <string name="ExtensionRoleWraithIntroBlurb">Teleportuj sie do lampionow i atakuj z cienia.</string>
   <string name="ExtensionRoleWraithTabDescription">Dashuj, by zwiekszyc predkosc.\%nl\%Stawiaj Lampiony i teleportuj sie do nich.</string>
   <string name="ExtensionRoleWraithWikiDescription">Upior to Impostor skupiony na mobilnosci. Moze sie teleportowac do swoich lampionow.</string>
@@ -1041,7 +1041,7 @@
   <string name="DiedToBodyguard">Poswiecenie</string>
   
   <!-- Drunk Modifier -->
-  <string name="ExtensionModifierDrunk">Pijak</string>
+  <string name="ExtensionModifierDrunk">Pijak (czasowy)</string>
   <string name="ExtensionModifierDrunkIntroBlurb">Twoje sterowanie jest odwrocone!</string>
   <string name="ExtensionModifierDrunkTabDescription">Masz odwrocone sterowanie przez &lt;meetings&gt; narad.</string>
   <string name="ExtensionModifierDrunkWikiDescription">Modyfikator, ktory odwraca kierunki ruchu gracza.</string>
@@ -1573,7 +1573,7 @@
   <string name="ExtensionRoleWarSpreeKill">Seryjny Atak</string>
   <string name="ExtensionRoleFamine">Glod</string>
   <string name="ExtensionRoleFamineIntroBlurb">Jezdziec Apokalipsy!</string>
-  <string name="ExtensionRoleFamineTabDescription">Przemieniony Piekarz.\%nl\%Zaglodzeni umieraja przy naradzie.\%nl\%Gdy nakarmieni zgina, glodzisz kazdego.\%nl\%Glod jest niesmiertelny.</string>
+  <string name="ExtensionRoleFamineTabDescription">Przemieniony Piekarz.\%nl\%Zaglodzeni umieraja przy naradzie.\%nl\%Gdy nakarmieni zgina, glodzisz kazdego.\%nl\%Glod jest nieśmiertelny.</string>
   <string name="ExtensionRoleFamineWikiDescription">Skazuje graczy na smierc z glodu.</string>
   <string name="ExtensionRoleFamineMeetingSummary">Naznaczeni Glodem: {0}</string>
   <string name="ExtensionRoleFamineMeetingSummaryUnlocked">Glod przebudzony: nikt nie jest bezpieczny.</string>
@@ -1661,32 +1661,32 @@
   <string name="TouOptionSoulCollectorCanVent">Zniwiarz uzywa rur</string>
 
   <!-- Soul Collector / Death Concept -->
-  <string name="ExtensionRoleSoulCollector">Kolekcjoner Dusz</string>
-  <string name="ExtensionRoleSoulCollectorIntroBlurb">Zbieraj dusze, by przeobrazic sie w Smierc.</string>
-  <string name="ExtensionRoleSoulCollectorTabDescription">Oznaczaj graczy i zbieraj ich dusze, by stac sie \%color=#202020FF\%Smiercia\%/color\%.</string>
+  <string name="ExtensionRoleSoulCollector">Żniwiarz Dusz</string>
+  <string name="ExtensionRoleSoulCollectorIntroBlurb">Zbieraj dusze, by przeobrazić się w Niosącego Śmierć.</string>
+  <string name="ExtensionRoleSoulCollectorTabDescription">Oznaczaj graczy i zbieraj ich dusze, by stać się \%color=#202020FF\%Niosącym Śmierć\%/color\%.</string>
   <string name="ExtensionRoleSoulCollectorWikiDescription">Zbiera dusze oznaczonych graczy, ktorzy polegli.</string>
   <string name="ExtensionRoleSoulCollectorReap">Zniwa</string>
   <string name="ExtensionRoleSoulCollectorReapWikiDescription">Oznacz gracza do zebrania duszy.</string>
   <string name="ExtensionRoleSoulCollectorMeetingSummary">Zebrane dusze: {0} / {1} | Znaki zniw: {2} / {3}</string>
   <string name="ExtensionRoleSoulCollectorMarkedDiedNotif">Dusza {0} zebrana!</string>
-  <string name="ExtensionRoleSoulCollectorDeathAnnouncement">Smierc przybyla! \%color=#202020FF\%Smierc\%/color\% powstal!</string>
-  <string name="ExtensionRoleSoulCollectorDeathAnnouncementTitle">ALARM: SMIERC</string>
+  <string name="ExtensionRoleSoulCollectorDeathAnnouncement">Niosący Śmierć przybył! \%color=#202020FF\%Niosący Śmierć\%/color\% powstał!</string>
+  <string name="ExtensionRoleSoulCollectorDeathAnnouncementTitle">Alarm Żniwiarza Dusz</string>
   <string name="TouRolePestilenceAnnounceMessage">Plaga przybyla! \%role\% powstal!</string>
-  <string name="ExtensionRoleDeath">Smierc</string>
+  <string name="ExtensionRoleDeath">Niosący Śmierć</string>
   <string name="ExtensionRoleDeathIntroBlurb">Jestes Jezdzcem Apokalipsy!</string>
-  <string name="ExtensionRoleDeathTabDescription">Ostateczna forma. Twoje ofiary sa nieuchwytne.\%nl\%Smierc jest niesmiertelna.</string>
+  <string name="ExtensionRoleDeathTabDescription">Ostateczna forma. Twoje ofiary są nieuchwytne.\%nl\%Niosący Śmierć jest nieśmiertelny.</string>
   <string name="ExtensionRoleDeathWikiDescription">Zabija bez animacji i dowodow.</string>
-  <string name="ExtensionRoleDeathMeetingSummary">Smierc przebudzona: zadna dusza nie ucieknie.</string>
+  <string name="ExtensionRoleDeathMeetingSummary">Niosący Śmierć przebudzony. Żadna dusza nie ucieknie.</string>
   <string name="DiedToExtensionDeathClaimed">Zabrany</string>
-  <string name="ExtensionOptionSoulCollectorInstantDeathChance">Szansa na instant Smierc</string>
+  <string name="ExtensionOptionSoulCollectorInstantDeathChance">Szansa na natychmiastową przemianę</string>
   <string name="ExtensionOptionSoulCollectorReapCooldown">Cooldown Zniw</string>
   <string name="ExtensionOptionSoulCollectorSoulGoal">Dusze do transformacji</string>
   <string name="ExtensionOptionSoulCollectorMaxMarks">Limit oznaczen</string>
   <string name="ExtensionOptionSoulCollectorRoundsToDie">Trwalosc znaku (rundy)</string>
   <string name="ExtensionOptionSoulCollectorPassiveSoulsPerMeeting">Pasywne dusze co narade</string>
-  <string name="ExtensionOptionSoulCollectorAnnounceDeath">Oglos przybycie Smierci</string>
-  <string name="ExtensionOptionSoulCollectorDeathKillCooldown">Cooldown Smierci</string>
-  <string name="ExtensionOptionSoulCollectorDeathCanVent">Smierc uzywa rur</string>
+  <string name="ExtensionOptionSoulCollectorAnnounceDeath">Ogłoś przemianę Niosącego Śmierć</string>
+  <string name="ExtensionOptionSoulCollectorDeathKillCooldown">Czas odnowienia zabójstwa Niosącego Śmierć</string>
+  <string name="ExtensionOptionSoulCollectorDeathCanVent">Niosący Śmierć może używać wentylacji</string>
   <string name="ExtensionModifierSoulCollectorReaped">Naznaczony</string>
   <!-- Innocent -->
   <string name="ExtensionRoleInnocent">Prowokator</string>
@@ -1799,5 +1799,61 @@
   <string name="ExtensionOptionAgentCanVent">Moze korzystac z wentylacji</string>
   <string name="ExtensionOptionAgentCanUseImpostorChat">Moze korzystac z czatu Impostorow</string>
   <string name="ExtensionOptionAgentImpostorsCanKillEachOther">Impostorzy moga sie zabijac</string>
+  <string name="ExtensionDraftCrewNeutral">&lt;color=#8CFFFF&gt;Załogant&lt;/color&gt; + &lt;color=#B8B8B8&gt;Neutralny&lt;/color&gt;</string>
+  <string name="ExtensionDraftOptionSlot1">Slot 1</string>
+  <string name="ExtensionDraftOptionSlot2">Slot 2</string>
+  <string name="ExtensionDraftOptionSlot3">Slot 3</string>
+  <string name="ExtensionDraftOptionSlot4">Slot 4</string>
+  <string name="ExtensionDraftOptionSlot5">Slot 5</string>
+  <string name="ExtensionDraftOptionSlot6">Slot 6</string>
+  <string name="ExtensionDraftOptionSlot7">Slot 7</string>
+  <string name="ExtensionDraftOptionSlot8">Slot 8</string>
+  <string name="ExtensionDraftOptionSlot9">Slot 9</string>
+  <string name="ExtensionDraftOptionSlot10">Slot 10</string>
+  <string name="ExtensionDraftOptionSlot11">Slot 11</string>
+  <string name="ExtensionDraftOptionSlot12">Slot 12</string>
+  <string name="ExtensionDraftOptionSlot13">Slot 13</string>
+  <string name="ExtensionDraftOptionSlot14">Slot 14</string>
+  <string name="ExtensionDraftOptionSlot15">Slot 15</string>
+  <string name="ExtensionDraftOptionSlot16">Slot 16</string>
+  <string name="ExtensionDraftOptionSlot17">Slot 17</string>
+  <string name="ExtensionDraftOptionSlot18">Slot 18</string>
+  <string name="ExtensionDraftOptionSlot19">Slot 19</string>
+  <string name="ExtensionDraftOptionSlot20">Slot 20</string>
+  <string name="ExtensionDraftOptionSlot21">Slot 21</string>
+  <string name="ExtensionDraftOptionSlot22">Slot 22</string>
+  <string name="ExtensionDraftOptionSlot23">Slot 23</string>
+  <string name="ExtensionDraftOptionSlot24">Slot 24</string>
+  <string name="ExtensionDraftOptionSlot25">Slot 25</string>
+  <string name="ExtensionDraftOptionSlot26">Slot 26</string>
+  <string name="ExtensionDraftOptionSlot27">Slot 27</string>
+  <string name="ExtensionDraftOptionSlot28">Slot 28</string>
+  <string name="ExtensionDraftOptionSlot29">Slot 29</string>
+  <string name="ExtensionDraftOptionSlot30">Slot 30</string>
+  <string name="ExtensionDraftOptionSlot31">Slot 31</string>
+  <string name="ExtensionDraftOptionSlot32">Slot 32</string>
+  <string name="ExtensionDraftOptionSlot33">Slot 33</string>
+  <string name="ExtensionDraftOptionSlot34">Slot 34</string>
+  <string name="ExtensionDraftOptionSlot35">Slot 35</string>
+  <string name="ExtensionOptionArcanistWeight00">&lt;color=#33CCFF&gt;Głupiec&lt;/color&gt; (Zostań Jesterem)</string>
+  <string name="ExtensionOptionArcanistWeight01">&lt;color=#FF3333&gt;Mag&lt;/color&gt; (Oślepienie załogi na 10 s)</string>
+  <string name="ExtensionOptionArcanistWeight02">&lt;color=#33CCFF&gt;Kapłanka&lt;/color&gt; (Zostań Foretellerem)</string>
+  <string name="ExtensionOptionArcanistWeight03">&lt;color=#82E0AA&gt;Cesarzowa&lt;/color&gt; (+1 głos)</string>
+  <string name="ExtensionOptionArcanistWeight04">&lt;color=#D63031&gt;Cesarz&lt;/color&gt; (Efekt upojenia)</string>
+  <string name="ExtensionOptionArcanistWeight05">&lt;color=#33CCFF&gt;Kapłan&lt;/color&gt; (Zostań neutralnym pokojowym)</string>
+  <string name="ExtensionOptionArcanistWeight07">&lt;color=#33FF33&gt;Rydwan&lt;/color&gt; (Szybkość na 30 s)</string>
+  <string name="ExtensionOptionArcanistWeight08">&lt;color=#82E0AA&gt;Siła&lt;/color&gt; (-20% czasu odnowienia)</string>
+  <string name="ExtensionOptionArcanistWeight09">&lt;color=#82E0AA&gt;Pustelnik&lt;/color&gt; (Stałe zwiększenie szybkości)</string>
+  <string name="ExtensionOptionArcanistWeight10">&lt;color=#33CCFF&gt;Koło Fortuny&lt;/color&gt; (NK 50% / Amnesiac 50%)</string>
+  <string name="ExtensionOptionArcanistWeight11">&lt;color=#D63031&gt;Sprawiedliwość&lt;/color&gt; (Ujawnia Cię wszystkim)</string>
+  <string name="ExtensionOptionArcanistWeight12">&lt;color=#33CCFF&gt;Wisielec&lt;/color&gt; (Zostań Bounty Hunterem)</string>
+  <string name="ExtensionOptionArcanistWeight13">&lt;color=#D63031&gt;Śmierć&lt;/color&gt; (50% szans na śmierć)</string>
+  <string name="ExtensionOptionArcanistWeight14">&lt;color=#D63031&gt;Umiarkowanie&lt;/color&gt; (+20% czasu odnowienia)</string>
+  <string name="ExtensionOptionArcanistWeight16">&lt;color=#D63031&gt;Wieża&lt;/color&gt; (Stałe spowolnienie)</string>
+  <string name="ExtensionOptionArcanistWeight17">&lt;color=#82E0AA&gt;Gwiazda&lt;/color&gt; (Stałe zwiększenie wizji)</string>
+  <string name="ExtensionOptionArcanistWeight18">&lt;color=#FF3333&gt;Księżyc&lt;/color&gt; (Oślepienie na 30 s)</string>
+  <string name="ExtensionOptionArcanistWeight19">&lt;color=#33FF33&gt;Słońce&lt;/color&gt; (Zwiększenie wizji na 30 s)</string>
+  <string name="ExtensionOptionArcanistWeight20">&lt;color=#33CCFF&gt;Sąd Ostateczny&lt;/color&gt; (Zostań Papieżem)</string>
+  <string name="ExtensionOptionArcanistWeight21">&lt;color=#82E0AA&gt;Świat&lt;/color&gt; (Otrzymaj Death Note)</string>
 </resources>
 

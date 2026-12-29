@@ -17,7 +17,7 @@ public sealed class InverterDisorientedModifier : TimedModifier, IVisualAppearan
         this.duration = duration;
     }
 
-    public override string ModifierName => TouLocale.Get("ExtensionModifierDisoriented", "Disoriented");
+    public override string ModifierName => MiraLocaleManager.Get("ExtensionModifierDisoriented", "Disoriented");
     public override bool HideOnUi => true;
     public override LoadableAsset<Sprite>? ModifierIcon => null;
     public override float Duration => duration;

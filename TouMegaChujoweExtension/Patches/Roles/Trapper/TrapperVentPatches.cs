@@ -50,13 +50,13 @@ public static class TrapperVentPatches
         }
 
         var trapper = MiscUtils.PlayerById(trapperId);
-        if (trapper == null || trapper.Data?.Role is not TrapperRole)
+        if (trapper == null || trapper.Data?.Role is not VentTrapperRole)
         {
             VentTrapSystem.Remove(ventId);
             return;
         }
 
-        TrapperRole.RpcTrapperTriggerTrap(trapper, ventId, ventingPlayer.PlayerId);
+        VentTrapperRole.RpcTrapperTriggerTrap(trapper, ventId, ventingPlayer.PlayerId);
     }
 }
 

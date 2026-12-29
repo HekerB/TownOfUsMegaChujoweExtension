@@ -21,13 +21,13 @@ using TouMegaChujoweExtension.Assets;
 
 namespace TouMegaChujoweExtension.Roles.Classic.Crewmate;
 
-public sealed class GardenerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfUsRole, IWikiDiscoverable, IDoomable
+public sealed class GardenerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IExtensionRole, IWikiDiscoverable, IDoomable
 {
     public DoomableType DoomHintType => DoomableType.Insight;
     public string LocaleKey => "Gardener";
-    public string RoleName => TouLocale.Get($"ExtensionRole{LocaleKey}", "Gardener");
-    public string RoleDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
-    public string RoleLongDescription => TouLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
+    public string RoleName => MiraLocaleManager.Get($"ExtensionRole{LocaleKey}", "Gardener");
+    public string RoleDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}IntroBlurb");
+    public string RoleLongDescription => ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}TabDescription");
     public Color RoleColor => TouExtensionColors.Gardener;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmateProtective;
@@ -44,14 +44,14 @@ public sealed class GardenerRole(IntPtr cppPtr) : CrewmateRole(cppPtr), ITownOfU
     public List<CustomButtonWikiDescription> Abilities =>
     [
         new(
-            TouLocale.Get("ExtensionRoleGardenerGarden", "Garden"),
-            TouLocale.GetParsed("ExtensionRoleGardenerGardenWikiDescription"),
+            MiraLocaleManager.Get("ExtensionRoleGardenerGarden", "Garden"),
+            ExtensionLocale.GetParsed("ExtensionRoleGardenerGardenWikiDescription"),
             TouExtensionCrewAssets.GardenerButtonSprite)
     ];
 
     public string GetAdvancedDescription()
     {
-        return TouLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
+        return ExtensionLocale.GetParsed($"ExtensionRole{LocaleKey}WikiDescription") + MiscUtils.AppendOptionsText(GetType());
     }
 
     public override void Initialize(PlayerControl player)

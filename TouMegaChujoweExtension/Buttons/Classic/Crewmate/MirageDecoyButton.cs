@@ -31,7 +31,7 @@ public sealed class MirageDecoyButton : TownOfUsRoleButton<MirageRole>
     private float _destroyUnlockAt;
     private bool _isProcessingClick;
 
-    public override string Name => TouLocale.GetParsed("ExtensionRoleMirageDecoyPrime", "Prime");
+    public override string Name => ExtensionLocale.GetParsed("ExtensionRoleMirageDecoyPrime", "Prime");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TouExtensionColors.Mirage;
     public override float Cooldown => Math.Clamp(OptionGroupSingleton<MirageOptions>.Instance.DecoyCooldown + MapCooldown, 5f, 120f);
@@ -149,13 +149,13 @@ public sealed class MirageDecoyButton : TownOfUsRoleButton<MirageRole>
         switch (_stage)
         {
             case Stage.Prime:
-                OverrideName(TouLocale.GetParsed("ExtensionRoleMirageDecoyPrime", "Prime"));
+                OverrideName(ExtensionLocale.GetParsed("ExtensionRoleMirageDecoyPrime", "Prime"));
                 break;
             case Stage.Place:
-                OverrideName(TouLocale.GetParsed("ExtensionRoleMirageDecoyPlace", "Place"));
+                OverrideName(ExtensionLocale.GetParsed("ExtensionRoleMirageDecoyPlace", "Place"));
                 break;
             case Stage.Destroy:
-                OverrideName(TouLocale.GetParsed("ExtensionRoleMirageDecoyDestroy", "Destroy"));
+                OverrideName(ExtensionLocale.GetParsed("ExtensionRoleMirageDecoyDestroy", "Destroy"));
                 break;
         }
 

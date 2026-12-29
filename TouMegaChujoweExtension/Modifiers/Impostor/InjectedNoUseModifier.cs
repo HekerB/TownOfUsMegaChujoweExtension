@@ -61,7 +61,7 @@ public sealed class InjectedNoUseModifier : DisabledModifier, IInjectedModifier
 
     public string GetEffectDescription()
     {
-        return TouLocale.GetParsed("ExtensionInjectorEffectDescriptionNoUse", "Cannot use abilities");
+        return ExtensionLocale.GetParsed("ExtensionInjectorEffectDescriptionNoUse", "Cannot use abilities");
     }
 }
 

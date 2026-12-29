@@ -22,7 +22,7 @@ public sealed class SpiritMasterMediatedModifier(byte spiritMasterId) : BaseModi
     private SpiritMasterRole? _spiritMaster;
     private PlayerControl? _spiritMasterPlayer;
 
-    public override string ModifierName => TouLocale.Get("ExtensionModifierSpiritMasterMediated", "Mediated");
+    public override string ModifierName => MiraLocaleManager.Get("ExtensionModifierSpiritMasterMediated", "Mediated");
     public override bool HideOnUi => true;
     public byte SpiritMasterId { get; } = spiritMasterId;
 

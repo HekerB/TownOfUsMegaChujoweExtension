@@ -10,6 +10,7 @@ using TouMegaChujoweExtension.Modules;
 
 namespace TouMegaChujoweExtension.Events.Crewmate;
 
+[MiraAPI.Events.RegisterEventContainer]
 public static class GardenerEvents
 {
     [RegisterEvent]
